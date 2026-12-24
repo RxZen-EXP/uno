@@ -23,6 +23,16 @@ input{font-family:inherit;user-select:text;-webkit-user-select:text}
 #bg span:nth-child(3){width:34vmax;height:34vmax;background:#27c26c;left:8vmax;bottom:-18vmax;animation-delay:-10s}
 #bg span:nth-child(4){width:28vmax;height:28vmax;background:#ffc61a;right:10vmax;bottom:-12vmax;animation-delay:-3s;opacity:.33}
 #bg span:nth-child(5){width:24vmax;height:24vmax;background:#b26bff;left:38vmax;top:20vmax;animation-delay:-13s;opacity:.22}
+#bg::before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0 7%,rgba(255,255,255,.05) 9% 11%,transparent 13% 21%,rgba(255,255,255,.04) 23% 25%,transparent 27% 39%,rgba(255,255,255,.05) 41% 43%,transparent 45% 57%,rgba(255,255,255,.04) 59% 61%,transparent 63% 75%,rgba(255,255,255,.05) 77% 79%,transparent 81%);animation:spinSlow 90s linear infinite}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 38%,rgba(4,5,18,.6) 100%)}
+#bg b{position:absolute;color:#fff;font-weight:400;font-size:.9rem;opacity:.55;animation:twinkle 3.4s ease-in-out infinite;z-index:1}
+#bg b:nth-of-type(1){left:12%;top:18%;animation-delay:-.4s}
+#bg b:nth-of-type(2){left:84%;top:14%;font-size:1.25rem;animation-delay:-1.4s;color:#ffd84a}
+#bg b:nth-of-type(3){left:72%;top:72%;animation-delay:-2.3s}
+#bg b:nth-of-type(4){left:6%;top:70%;font-size:1.15rem;animation-delay:-1s;color:#9fd0ff}
+#bg b:nth-of-type(5){left:46%;top:8%;font-size:.75rem;animation-delay:-2.8s}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0deg)}50%{opacity:.9;transform:scale(1.15) rotate(25deg)}}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vmax,4vmax) scale(1.12)}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 #banner{position:fixed;z-index:60;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;padding:.5rem .6rem .5rem 1.1rem;border-radius:999px;background:linear-gradient(180deg,#ffe06a,#ffb300);color:#2b1c00;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.6);animation:bannerIn .45s cubic-bezier(.2,1.4,.4,1) both;max-width:94vw}
@@ -33,10 +43,12 @@ input{font-family:inherit;user-select:text;-webkit-user-select:text}
 #app{position:relative;z-index:1;height:100%}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;animation:screenIn .28s ease both}
 @keyframes screenIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
-.btn{font-weight:800;font-size:1.05rem;padding:.72em 1.4em;border-radius:999px;background:#3b3f7a;box-shadow:0 5px 0 rgba(0,0,0,.32),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .1s,box-shadow .1s,filter .15s;letter-spacing:.02em;white-space:nowrap}
+.btn{position:relative;overflow:hidden;font-weight:800;font-size:1.05rem;padding:.72em 1.4em;border-radius:999px;background:#3b3f7a;box-shadow:0 5px 0 rgba(0,0,0,.32),inset 0 2px 0 rgba(255,255,255,.25);transition:transform .1s,box-shadow .1s,filter .15s;letter-spacing:.02em;white-space:nowrap}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.32)}
 .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn::after{content:"";position:absolute;top:-20%;left:-70%;width:45%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-22deg);transition:left .5s ease;pointer-events:none}
+.btn:hover::after{left:130%}
 .btn.red{background:linear-gradient(180deg,#ff5b6b,#e8293f)}
 .btn.blue{background:linear-gradient(180deg,#4b90ff,#1e5fe0)}
 .btn.green{background:linear-gradient(180deg,#3fdc86,#17a455)}
@@ -44,8 +56,13 @@ input{font-family:inherit;user-select:text;-webkit-user-select:text}
 .btn.ghost{background:rgba(255,255,255,.12);box-shadow:0 4px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.22)}
 .btn.small{font-size:.92rem;padding:.5em 1.05em}
 .btn.big{font-size:1.45rem;padding:.6em 1.6em}
-.menu-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1rem,3vh,2.2rem);padding:1.2rem;position:relative}
+.menu-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.65rem,2.1vh,1.5rem);padding:1.2rem;position:relative}
 .logo-wrap{position:relative;text-align:center}
+.logo-wrap::before{content:"";position:absolute;left:50%;top:46%;width:130%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,255,255,.2),rgba(255,198,26,.08) 45%,transparent 68%);filter:blur(8px);pointer-events:none;z-index:0}
+.sparkle{position:absolute;color:#ffd84a;text-shadow:0 0 10px rgba(255,216,74,.9);font-size:1.4rem;line-height:1;animation:twinkle 2.6s ease-in-out infinite;pointer-events:none}
+.sparkle.sp1{left:9%;top:-10%;color:#fff}
+.sparkle.sp2{right:7%;top:-4%;font-size:1.8rem;animation-delay:-.9s}
+.sparkle.sp3{left:14%;bottom:-12%;font-size:1.05rem;color:#b8e0ff;animation-delay:-1.7s}
 .logo{margin:0;font-size:clamp(4.2rem,17vmin,9rem);line-height:.9;font-weight:800;letter-spacing:-.02em;transform:rotate(-7deg);display:flex;gap:.02em;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35));position:relative;z-index:1}
 .logo span{display:inline-block;-webkit-text-stroke:.09em #fff;paint-order:stroke fill;text-shadow:0 .09em 0 rgba(0,0,0,.28);animation:bob 3s ease-in-out infinite}
 .logo span:nth-child(1){color:#ff3b4e;transform:rotate(-6deg)}
@@ -93,16 +110,18 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .plrow{display:flex;align-items:center;gap:.7rem;background:rgba(255,255,255,.08);border-radius:16px;padding:.5rem .8rem;font-weight:700}
 .plrow .tag{margin-left:auto;font-size:.72rem;font-weight:800;padding:.2em .6em;border-radius:999px;background:#ffc61a;color:#3a2a00}
 .room-actions{display:flex;flex-direction:column;align-items:center;gap:.6rem}
-.ava{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--av,#ff3b4e);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 4px 10px rgba(0,0,0,.3);flex:0 0 auto}
+.ava{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--av,#ff3b4e);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.5),0 4px 10px rgba(0,0,0,.3);flex:0 0 auto}
 #scr-game{display:flex;flex-direction:column;padding:.6rem .8rem .5rem}
-.game-top{display:flex;align-items:center;gap:.6rem;justify-content:space-between;z-index:5}
+.game-top{display:flex;align-items:center;gap:.6rem;justify-content:space-between;z-index:5;padding-right:3.3rem}
 .pill{font-weight:800;font-size:.95rem;padding:.32em .9em;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #turnBar{flex:1;text-align:center;max-width:60vw;margin:0 auto}
 #turnBar.me{background:linear-gradient(180deg,#ffe06a,#ffb300);color:#2b1c00;animation:pulseSoft 1.4s infinite}
 @keyframes pulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-.opps{display:flex;justify-content:center;align-items:flex-start;gap:.6rem;flex-wrap:wrap;padding:.5rem .2rem .1rem;z-index:4}
-.opp{position:relative;display:flex;align-items:center;gap:.5rem;padding:.4rem .7rem .4rem .45rem;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);transition:transform .2s,box-shadow .2s,background .2s}
-.opp.active{background:rgba(255,255,255,.18);box-shadow:0 0 0 3px #ffc61a,0 8px 24px rgba(255,198,26,.35);transform:translateY(3px)}
+.opps{display:flex;justify-content:center;align-items:flex-start;gap:.6rem;flex-wrap:wrap;padding:.5rem .2rem 1.15rem;z-index:4}
+.opp{position:relative;display:flex;align-items:center;gap:.5rem;padding:.4rem .7rem .4rem .45rem;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s,background .2s}
+.opp.active{background:rgba(255,255,255,.2);box-shadow:0 0 0 3px #ffc61a,0 8px 24px rgba(255,198,26,.35);transform:translateY(3px)}
+.opp.active::after{content:"▼";position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);color:#ffc61a;font-size:.85rem;line-height:1;text-shadow:0 2px 4px rgba(0,0,0,.5);animation:bobArrow .8s ease-in-out infinite;z-index:3}
+@keyframes bobArrow{0%,100%{translate:0 0}50%{translate:0 3px}}
 .opp .ava{width:2.3rem;height:2.3rem;font-size:1.3rem}
 .opp-info{display:flex;flex-direction:column;line-height:1.15}
 .opp-name{font-weight:800;font-size:.95rem;max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -117,6 +136,9 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .uno-tag.flat{position:static;transform:none}
 .opp.one .ava{box-shadow:0 0 0 3px #ffc61a,0 0 18px #ffc61a}
 #table{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(1rem,5vw,3.5rem);position:relative;min-height:0;z-index:2}
+#table::before{content:"";position:absolute;left:50%;top:50%;width:min(80vw,600px);height:min(44vh,300px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.11),rgba(8,10,34,.45) 72%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),inset 0 10px 34px rgba(0,0,0,.38),0 0 70px rgba(0,0,0,.28);pointer-events:none}
+#table::after{content:"";position:absolute;left:50%;top:50%;width:min(72vw,540px);height:min(38vh,262px);transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,255,255,.12);pointer-events:none}
+#table > *{position:relative;z-index:1}
 .pile-wrap,.discard-wrap{display:flex;flex-direction:column;align-items:center;gap:.4rem;position:relative}
 .pile-lbl{font-size:.8rem;font-weight:700;color:#c3c9f5;letter-spacing:.05em;text-transform:uppercase}
 #deckPile{position:relative;cursor:pointer;transition:transform .15s}
@@ -139,19 +161,21 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .card.green{--c:#17a455;--ct:#159a4e;background:linear-gradient(160deg,#3fdc86,#14a150)}
 .card.blue{--c:#1e5fe0;--ct:#1e5fe0;background:linear-gradient(160deg,#4f93ff,#1c58d6)}
 .card.wild{--c:#1b1f45;--ct:#fff;background:linear-gradient(160deg,#2c3270,#14173a)}
-.card .cr{position:absolute;top:5%;left:7%;font-weight:800;font-size:calc(var(--cw)*.25);line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.28);letter-spacing:-.02em}
+.card .cr{position:absolute;top:5%;left:7%;font-weight:800;font-size:calc(var(--cw)*.25);line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.28);letter-spacing:-.02em;z-index:4}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.1) 22%,transparent 38%);pointer-events:none;z-index:3;border-radius:inherit}
 .card .cr.b{top:auto;left:auto;bottom:5%;right:7%;transform:rotate(180deg)}
-.card .oval{width:74%;height:52%;border-radius:50%;background:#fff;transform:rotate(-24deg);display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);position:relative;z-index:1;color:var(--ct);font-weight:800;line-height:1;letter-spacing:-.03em}
+.card .oval{width:74%;height:52%;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 0%,#f6f6f6 55%,#e7e7e7 100%);transform:rotate(-24deg);display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.1),inset 0 2px 0 rgba(255,255,255,.9),0 3px 6px rgba(0,0,0,.18);position:relative;z-index:1;color:var(--ct);font-weight:800;line-height:1;letter-spacing:-.03em}
 .card .oval.num{font-size:calc(var(--cw)*.44)}
 .card .oval.txt{font-size:calc(var(--cw)*.3)}
 .card .oval.sym{font-size:calc(var(--cw)*.4)}
 .card .oval.wild-oval{background:conic-gradient(from 45deg,#e8293f 0 25%,#ffc61a 0 50%,#17a455 0 75%,#1e5fe0 0);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45),-1px -1px 0 rgba(0,0,0,.35),1px 1px 0 rgba(0,0,0,.35);font-size:calc(var(--cw)*.33)}
 .card .oval.wild-oval.spark{font-size:calc(var(--cw)*.34)}
 .card.back{background:linear-gradient(160deg,#2c3270,#14173a);display:grid;place-items:center}
-.card.back::before{content:"";position:absolute;inset:11% 8%;border-radius:50%;background:#e8293f;transform:rotate(-24deg);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.card.back{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px),linear-gradient(160deg,#323985,#14173a)}
+.card.back::before{content:"";position:absolute;inset:11% 8%;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ff5d6c,#e8293f 55%,#b31428);transform:rotate(-24deg);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 0 0 calc(var(--cw)*.035) rgba(255,255,255,.92)}
 .card.back .logo-mini{position:relative;z-index:1;font-weight:800;font-style:italic;transform:rotate(-24deg);color:#ffc61a;-webkit-text-stroke:.06em #fff;paint-order:stroke fill;font-size:calc(var(--cw)*.27);letter-spacing:.02em;line-height:1}
 #deckPile .card,#discardPile .card{--cw:clamp(76px,13vmin,110px)}
-.my-area{position:relative;z-index:3}
+.my-area{position:relative;z-index:3;background:linear-gradient(180deg,transparent,rgba(5,7,24,.42));border-radius:30px 30px 0 0}
 .my-row{display:flex;justify-content:center;align-items:center;gap:.8rem;min-height:2.6rem;padding:0 .8rem;position:relative}
 .me-bubble{display:flex;align-items:center;gap:.45rem;font-weight:800;font-size:.9rem;background:rgba(255,255,255,.09);border-radius:999px;padding:.2rem .7rem .2rem .25rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
 .me-bubble .ava{width:1.8rem;height:1.8rem;font-size:1rem}
@@ -205,6 +229,22 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .toast.warn,.toast.err{background:linear-gradient(180deg,#ff5d6c,#d81f35)}
 @keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(-10px)}}
+#soundDock{position:fixed;top:12px;right:12px;z-index:65}
+.round-btn{width:2.6rem;height:2.6rem;border-radius:50%;font-size:1.25rem;display:grid;place-items:center;background:linear-gradient(180deg,#41478f,#232857);box-shadow:0 4px 0 rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.22),0 0 0 2px rgba(255,255,255,.12);transition:transform .1s,filter .15s}
+.round-btn:hover{filter:brightness(1.12)}
+.round-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.38)}
+.round-btn.muted{filter:saturate(0);opacity:.8}
+.sound-bar{display:flex;align-items:center;gap:.6rem;width:min(340px,88vw);padding:.4rem .85rem;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1);font-weight:700;font-size:.88rem;color:#d7dcff}
+.sound-bar input[type=range]{flex:1;min-width:0;width:auto;-webkit-appearance:none;appearance:none;height:8px;padding:0;border-radius:999px;background:linear-gradient(90deg,#ffc61a var(--fill,60%),rgba(255,255,255,.18) var(--fill,60%));box-shadow:none;outline:none;cursor:pointer}
+.sound-bar input[type=range]:focus{box-shadow:none}
+.sound-bar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.35),0 0 0 3px rgba(255,198,26,.85);cursor:pointer}
+.sound-bar input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.35),0 0 0 3px rgba(255,198,26,.85);cursor:pointer}
+.dir-badge{width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);color:#ffd84a;margin-left:.3rem;line-height:1}
+.overlay{background:radial-gradient(ellipse at 50% 35%,rgba(40,44,110,.55),rgba(5,7,24,.78))}
+.result-card::before{content:"";position:absolute;left:50%;top:-70px;width:280px;height:170px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,198,26,.5),transparent 70%);pointer-events:none}
+.result-title{text-shadow:0 4px 0 rgba(0,0,0,.3),0 0 26px rgba(255,198,26,.35)}
+.color-pick{box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35),inset 0 0 0 3px rgba(255,255,255,.28)}
+@media (max-width:620px){#banner{top:58px}.toasts{top:108px}}
 @media (max-height:600px){
   #hand .card{--cw:clamp(46px,11vh,70px)}
   #deckPile .card,#discardPile .card{--cw:clamp(58px,17vh,86px)}
@@ -216,7 +256,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 </style>
 </head>
 <body>
-<div id="bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div id="bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><b>✦</b><b>✦</b><b>✦</b><b>✦</b><b>✦</b></div>
 
 <div id="banner" class="hidden" role="status">
   <span class="banner-dot"></span>
@@ -224,11 +264,13 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
   <button id="bannerBtn" class="btn small">Installer</button>
 </div>
 
+<div id="soundDock"><button id="btnMute" class="round-btn" type="button" title="Son" aria-label="Couper ou activer le son" aria-pressed="false">🔊</button></div>
+
 <main id="app">
   <section id="scr-menu" class="screen">
     <div class="menu-wrap">
       <div class="logo-wrap">
-        <div class="logo-cards" aria-hidden="true"><div class="lc red">+2</div><div class="lc yellow">7</div><div class="lc green">⊘</div><div class="lc blue">⇄</div></div>
+        <div class="logo-cards" aria-hidden="true"><div class="lc red">+2</div><div class="lc yellow">7</div><div class="lc green">⊘</div><div class="lc blue">⇄</div><span class="sparkle sp1">✦</span><span class="sparkle sp2">✦</span><span class="sparkle sp3">✦</span></div>
         <h1 class="logo" aria-label="UNO"><span>U</span><span>N</span><span>O</span><span class="bang">!</span></h1>
         <p class="tagline">Le grand classique, entre potes.</p>
       </div>
@@ -243,6 +285,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
         <button id="btnMulti" class="btn big blue">🌐 Multi <small>code de salle</small></button>
         <button id="btnRules" class="btn ghost">📖 Règles</button>
       </div>
+      <div class="sound-bar"><span>🔈</span><input id="volSlider" type="range" min="0" max="100" value="60" aria-label="Volume"><span id="volLbl">60%</span></div>
       <footer class="menu-foot"><span id="verLabel">v1.0.0</span><span>·</span><span id="updState">…</span></footer>
     </div>
   </section>
@@ -298,7 +341,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
       </div>
       <div class="discard-wrap">
         <div id="discardPile" class="discard-pile"></div>
-        <div class="orb-row"><span id="colorOrb" class="color-orb"></span><span id="colorLbl">Couleur</span></div>
+        <div class="orb-row"><span id="colorOrb" class="color-orb"></span><span id="colorLbl">Couleur</span><span id="dirBadge" class="dir-badge" title="Sens du jeu">↻</span></div>
       </div>
     </div>
     <div class="my-area">
@@ -361,8 +404,8 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 (function(){
 'use strict';
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.0.1';
-const UNO_SELF_HASH = '1c4dff27-1k62';
+const UNO_VERSION = '1.1.0';
+const UNO_SELF_HASH = '4f60d2b0-1vh5';
 const UPDATE_URL = 'https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html';
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -417,6 +460,111 @@ function toast(txt, kind){
   while(box.children.length > 4) box.firstChild.remove();
   setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(), 320); }, 2300);
 }
+
+/* ===== SON (WebAudio, aucun fichier externe) ===== */
+const Sound = (function(){
+  let ctx = null, master = null, musicGain = null, musicTimer = null, step = 0, musicOn = false, active = true, wasUnlocked = false;
+  let muted = store.get('uno.muted') === '1';
+  let vol = store.get('uno.vol') != null ? parseFloat(store.get('uno.vol')) : 0.6;
+  if(!isFinite(vol)) vol = 0.6;
+  vol = Math.max(0, Math.min(1, vol));
+  function ensure(){
+    if(ctx) return ctx;
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = muted ? 0 : vol;
+      master.connect(ctx.destination);
+      musicGain = ctx.createGain();
+      musicGain.gain.value = 0.15;
+      musicGain.connect(master);
+    }catch(e){ ctx = null; }
+    return ctx;
+  }
+  function resume(){ const c = ensure(); if(c && c.state === 'suspended'){ try{ c.resume().catch(()=>{}); }catch(e){} } }
+  function tone(freq, dur, opt){
+    opt = opt || {};
+    const c = ensure(); if(!c) return;
+    try{
+      const t = c.currentTime + (opt.delay || 0);
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = opt.type || 'sine';
+      o.frequency.setValueAtTime(Math.max(20, freq), t);
+      if(opt.to) o.frequency.exponentialRampToValueAtTime(Math.max(20, opt.to), t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(opt.vol != null ? opt.vol : 0.25, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(opt.dest || master);
+      o.start(t); o.stop(t + dur + 0.06);
+    }catch(e){}
+  }
+  function noise(dur, opt){
+    opt = opt || {};
+    const c = ensure(); if(!c) return;
+    try{
+      const t = c.currentTime + (opt.delay || 0);
+      const len = Math.max(1, Math.floor(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for(let i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+      const src = c.createBufferSource(); src.buffer = buf;
+      const f = c.createBiquadFilter(); f.type = opt.type || 'bandpass';
+      f.frequency.setValueAtTime(opt.freq || 1400, t);
+      if(opt.to) f.frequency.exponentialRampToValueAtTime(opt.to, t + dur);
+      const g = c.createGain();
+      g.gain.setValueAtTime(opt.vol != null ? opt.vol : 0.28, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start(t);
+    }catch(e){}
+  }
+  function sfx(name){
+    if(muted) return;
+    const c = ensure(); if(!c) return;
+    resume();
+    switch(name){
+      case 'click': tone(700, 0.055, {type:'triangle', vol:0.12}); break;
+      case 'play': noise(0.11, {freq:2600, to:650, vol:0.26}); tone(540, 0.09, {type:'triangle', to:280, vol:0.16}); break;
+      case 'draw': noise(0.09, {freq:1700, to:3300, vol:0.2}); tone(760, 0.08, {type:'triangle', to:1060, vol:0.13}); break;
+      case 'color': tone(520, 0.09, {type:'sine', to:1040, vol:0.2}); break;
+      case 'deal': for(let i=0;i<5;i++) noise(0.055, {freq:2200, to:1200, vol:0.17, delay:i*0.07}); break;
+      case 'uno': [660, 880, 1175].forEach((f,i)=>tone(f, 0.2, {type:'triangle', vol:0.25, delay:i*0.11})); break;
+      case 'skip': tone(430, 0.17, {type:'sawtooth', to:140, vol:0.18}); break;
+      case 'reverse': tone(520, 0.1, {type:'square', to:780, vol:0.11}); tone(780, 0.12, {type:'square', to:390, vol:0.11, delay:0.1}); break;
+      case 'penalty': tone(180, 0.28, {type:'sawtooth', to:110, vol:0.2}); tone(140, 0.28, {type:'square', vol:0.09, delay:0.05}); break;
+      case 'win': [523, 659, 784, 1047, 1319].forEach((f,i)=>tone(f, 0.34, {type:'triangle', vol:0.25, delay:i*0.11})); noise(0.5, {freq:5000, to:8000, vol:0.07, delay:0.1}); break;
+      case 'lose': [440, 370, 294].forEach((f,i)=>tone(f, 0.3, {type:'triangle', vol:0.19, delay:i*0.14})); break;
+      case 'turn': tone(880, 0.12, {type:'sine', vol:0.17}); tone(1320, 0.14, {type:'sine', vol:0.11, delay:0.09}); break;
+    }
+  }
+  const MELODY = [0,4,7,9,7,4,2,4, 0,4,9,12,9,7,4,2, 0,2,4,7,9,7,4,2, 4,7,9,7,4,2,0,2];
+  const BASS = [0,0,0,2,0,0,4,2];
+  const ROOT = 130.81;
+  const note = semis => ROOT * Math.pow(2, semis/12);
+  function musicStep(){
+    if(!ctx || muted || !active) return;
+    const i = step % MELODY.length;
+    tone(note(MELODY[i]+12), 0.44, {type:'sine', vol:0.1, dest:musicGain});
+    if(i % 4 === 0) tone(note(MELODY[i]+24), 0.6, {type:'triangle', vol:0.045, dest:musicGain});
+    if(i % 2 === 0) tone(note(BASS[(step>>1) % BASS.length]), 0.56, {type:'sine', vol:0.15, dest:musicGain});
+    step++;
+  }
+  function startMusic(){
+    const c = ensure(); if(!c || musicOn) return;
+    musicOn = true;
+    resume();
+    musicTimer = setInterval(musicStep, 300);
+  }
+  function stopMusic(){ musicOn = false; if(musicTimer) clearInterval(musicTimer); musicTimer = null; }
+  function apply(){ const c = ensure(); if(!c) return; try{ master.gain.setTargetAtTime(muted ? 0 : vol, c.currentTime, 0.03); }catch(e){ master.gain.value = muted ? 0 : vol; } }
+  function unlock(){ wasUnlocked = true; const c = ensure(); if(c){ resume(); startMusic(); } }
+  function setMuted(m){ muted = !!m; store.set('uno.muted', muted ? '1' : '0'); apply(); if(typeof syncSoundUI === 'function') syncSoundUI(); }
+  function setVol(v){ v = parseFloat(v); if(!isFinite(v)) return; vol = Math.max(0, Math.min(1, v)); store.set('uno.vol', String(vol)); apply(); if(typeof syncSoundUI === 'function') syncSoundUI(); }
+  function setActive(on){ active = !!on; if(!active) stopMusic(); else if(wasUnlocked) startMusic(); }
+  return { sfx, unlock, setMuted, setVol, setActive, get muted(){ return muted; }, get vol(){ return vol; } };
+})();
 
 /* ===== MOTEUR UNO ===== */
 let _cid = 0;
@@ -693,6 +841,8 @@ let soloBots = 3;
 let pickerOpen = false;
 let colorPendingCard = null;
 let lastResultKey = '';
+let lastRoundSeen = null;
+let lastMyTurn = false;
 let myName = store.get('uno.name') || '';
 const solo = {state:null, timer:null};
 const multi = {mode:null, peer:null, conn:null, conns:{}, code:'', players:[], state:null, started:false, busy:false, timer:null, myId:'host', name:''};
@@ -749,11 +899,16 @@ function layoutHand(){
 function handleEvents(ev, v){
   const nameOf = id => { const p = v.players.find(x=>x.id===id); return p ? p.name : '?'; };
   for(const e of ev){
-    if(e.type==='play') toast(nameOf(e.pid)+' joue : '+cardName(e.card));
-    else if(e.type==='draw') toast(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte');
-    else if(e.type==='uno') toast(nameOf(e.pid)+' dit UNO !', 'uno');
-    else if(e.type==='penalty') toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn');
+    if(e.type==='play'){
+      toast(nameOf(e.pid)+' joue : '+cardName(e.card));
+      Sound.sfx(e.card.value==='skip' ? 'skip' : e.card.value==='rev' ? 'reverse' : 'play');
+    }
+    else if(e.type==='draw'){ toast(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte'); Sound.sfx('draw'); }
+    else if(e.type==='uno'){ toast(nameOf(e.pid)+' dit UNO !', 'uno'); Sound.sfx('uno'); }
+    else if(e.type==='penalty'){ toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn'); Sound.sfx('penalty'); }
     else if(e.type==='msg') toast(e.txt);
+    else if(e.type==='color') Sound.sfx('color');
+    else if(e.type==='win') Sound.sfx(e.pid===v.myId ? 'win' : 'lose');
   }
 }
 function renderGame(v, ev){
@@ -762,6 +917,7 @@ function renderGame(v, ev){
   const me = v.myId;
   const curP = v.players[v.current];
   const myTurn = v.phase!=='gameover' && !!curP && curP.id===me;
+  if(v.round !== lastRoundSeen){ lastRoundSeen = v.round; Sound.sfx('deal'); }
   const playableIds = new Set();
   if(myTurn && v.phase==='play'){
     for(const c of v.myHand){
@@ -807,6 +963,8 @@ function renderGame(v, ev){
   const orb = $('#colorOrb');
   if(v.activeColor){ orb.style.setProperty('--orb', COLOR_HEX[v.activeColor]); orb.textContent=''; $('#colorLbl').textContent = COLOR_FR[v.activeColor]; }
   else { orb.style.setProperty('--orb', '#4a4f8a'); orb.textContent='?'; $('#colorLbl').textContent = 'Couleur'; }
+  const db = $('#dirBadge');
+  if(db){ db.textContent = v.dir === 1 ? '↻' : '↺'; db.title = v.dir === 1 ? 'Sens horaire' : 'Sens anti-horaire'; }
 
   const mi = v.players.findIndex(p=>p.id===me);
   const myCnt = v.counts[me] != null ? v.counts[me] : v.myHand.length;
@@ -841,6 +999,9 @@ function renderGame(v, ev){
   if(pickerOpen && !needPick && !colorPendingCard) closeColorPicker();
 
   if(ev && ev.length) handleEvents(ev, v);
+  const nowMyTurn = myTurn && v.phase==='play';
+  if(nowMyTurn && !lastMyTurn) Sound.sfx('turn');
+  lastMyTurn = nowMyTurn;
 
   if(v.phase==='gameover') showResult(v); else hideResult();
 }
@@ -958,7 +1119,7 @@ function startSolo(n){
   const all = [{id:'me',name:'Toi',isBot:false},{id:'b0',name:'Lulu',isBot:true},{id:'b1',name:'Max',isBot:true},{id:'b2',name:'Zoé',isBot:true}];
   const players = all.slice(0, 1+n);
   solo.state = newRound(players, {round:1, scores:{}, starter:Math.floor(Math.random()*players.length)});
-  gameView = null; lastTopId = null;
+  gameView = null; lastTopId = null; lastRoundSeen = null; lastMyTurn = false;
   hideResult(); closeColorPicker(); show('game');
   renderSoloState([]);
   scheduleBot();
@@ -1171,7 +1332,7 @@ function hostStart(){
   clearTimeout(multi.timer);
   multi.started = true;
   multi.state = newRound(multi.players.map(p=>({id:p.id,name:p.name,isBot:false})), {round:1, scores:{}, starter:Math.floor(Math.random()*multi.players.length)});
-  gameView = null; lastTopId = null;
+  gameView = null; lastTopId = null; lastRoundSeen = null; lastMyTurn = false;
   hideResult(); closeColorPicker();
   show('game');
   hostBroadcast([]);
@@ -1273,7 +1434,7 @@ function leaveMulti(){
   }
   cleanupMultiState();
   if(appMode==='host' || appMode==='guest') appMode = null;
-  gameView = null; lastTopId = null;
+  gameView = null; lastTopId = null; lastRoundSeen = null; lastMyTurn = false;
   hideResult(); closeColorPicker();
   const bc = $('#btnCreate'), bj = $('#btnJoin');
   if(bc) bc.disabled = false;
@@ -1281,6 +1442,7 @@ function leaveMulti(){
 }
 function quitGame(){
   closeColorPicker(); hideResult();
+  lastRoundSeen = null; lastMyTurn = false;
   if(appMode==='solo'){
     clearTimeout(solo.timer); solo.state = null; appMode = null; gameView = null;
     show('menu');
@@ -1336,6 +1498,16 @@ async function installUpdate(){
     const msg = e && e.message==='storage' ? 'stockage local indisponible' : 'erreur réseau';
     toast('Installation impossible : '+msg, 'err');
   }
+}
+
+/* ===== SON : INTERFACE ===== */
+function syncSoundUI(){
+  const b = $('#btnMute');
+  if(b){ b.textContent = Sound.muted ? '🔇' : '🔊'; b.classList.toggle('muted', Sound.muted); b.setAttribute('aria-pressed', Sound.muted ? 'true' : 'false'); }
+  const s = $('#volSlider');
+  if(s){ const pct = Math.round(Sound.vol*100); s.value = String(pct); s.style.setProperty('--fill', pct+'%'); }
+  const l = $('#volLbl');
+  if(l) l.textContent = Sound.muted ? 'muet' : Math.round(Sound.vol*100)+'%';
 }
 
 /* ===== LIAISONS UI ===== */
@@ -1400,6 +1572,14 @@ function bind(){
   $('#btnMenu').addEventListener('click', quitGame);
   $('#bannerBtn').addEventListener('click', installUpdate);
 
+  $('#btnMute').addEventListener('click', ()=>{ Sound.setMuted(!Sound.muted); if(!Sound.muted) Sound.sfx('click'); });
+  $('#volSlider').addEventListener('input', e=>{ Sound.setVol((parseInt(e.target.value,10)||0)/100); });
+  document.addEventListener('click', e=>{ const t = e.target; if(t && t.closest && t.closest('button, .chip')) Sound.sfx('click'); }, true);
+  const unlock = ()=>{ Sound.unlock(); window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
+  window.addEventListener('pointerdown', unlock);
+  window.addEventListener('keydown', unlock);
+  document.addEventListener('visibilitychange', ()=>Sound.setActive(!document.hidden));
+
   window.addEventListener('resize', ()=>{ if(screen==='game') layoutHand(); });
   window.addEventListener('beforeunload', ()=>{
     if(appMode==='host' && multi.peer){ for(const k in multi.conns){ try{ multi.conns[k].conn.send({t:'closed'}); }catch(_){} } }
@@ -1410,6 +1590,7 @@ function bind(){
 bind();
 const vl = $('#verLabel'); if(vl) vl.textContent = 'v' + UNO_VERSION;
 const ni = $('#nameInput'); if(ni) ni.value = myName || '';
+syncSoundUI();
 checkUpdate();
 })();
 </script>
