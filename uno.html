@@ -779,6 +779,28 @@ body.day .foot-btn{color:#1d3a6b}
   .color-grid{gap:.5rem}
   .color-pick{padding:.6rem;font-size:1rem}
 }
+/* ===== LOT 10 : TOURNOI, REGLES ILLUSTREES, PARTAGE, HORS-LIGNE ===== */
+.tour-card{max-width:min(460px,94vw);display:flex;flex-direction:column;max-height:92vh}
+.tour-card h2{margin:0 0 .2rem;text-align:center;font-size:1.45rem}
+.tour-card .opt-sub{text-align:center;margin:0 0 .5rem}
+.tour-stages{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0 .9rem;overflow:auto;min-height:0}
+.tour-stage{display:flex;align-items:center;gap:.65rem;background:rgba(255,255,255,.06);border-radius:16px;padding:.5rem .7rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.tour-stage .ts-ico{width:2.2rem;height:2.2rem;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;background:linear-gradient(180deg,#ffe06a,#ffb300);color:#3a2a00}
+.tour-stage .ts-txt{display:flex;flex-direction:column;gap:.05rem;min-width:0;flex:1}
+.tour-stage .ts-txt b{font-size:.95rem}
+.tour-stage .ts-txt em{font-style:normal;font-size:.78rem;font-weight:600;color:#c3c9f5}
+.tour-stage .ts-lv{flex:0 0 auto;font-size:.72rem;font-weight:800;padding:.2em .55em;border-radius:999px;background:rgba(0,0,0,.28);color:#ffe9a8}
+.result-ach .ra-line.tour{background:rgba(63,220,134,.14);color:#9ff5c0;box-shadow:inset 0 0 0 2px rgba(63,220,134,.4)}
+.result-ach .ra-line.tour.ko{background:rgba(255,93,108,.14);color:#ffb3ba;box-shadow:inset 0 0 0 2px rgba(255,93,108,.4)}
+.rules-illus{display:flex;flex-direction:column;gap:.5rem;margin:0 0 1rem}
+.ri-row{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.06);border-radius:16px;padding:.45rem .55rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.ri-cards{display:flex;align-items:center;gap:.28rem;flex:0 0 auto}
+.rules-illus .card{--cw:34px;pointer-events:none}
+.ri-txt{margin:0;font-size:.82rem;font-weight:600;line-height:1.3;color:#e6e9ff}
+.ri-txt b{color:#ffd84a}
+.btn.offline{filter:saturate(.35) brightness(.82)}
+@media (max-width:400px){.rules-illus .card{--cw:29px}.ri-txt{font-size:.78rem}}
+@media (max-height:700px){.rules-illus .card{--cw:30px}}
 </style>
 </head>
 <body>
@@ -820,6 +842,7 @@ body.day .foot-btn{color:#1d3a6b}
           <button id="btnStats" class="btn ghost small">📊 Stats</button>
           <button id="btnAch" class="btn ghost small">🏆 Succès</button>
           <button id="btnRecords" class="btn ghost small">🥇 Records</button>
+          <button id="btnTournoi" class="btn ghost small">🏆 Tournoi</button>
           <button id="btnCoins" class="coin-chip" type="button" title="Tes pièces — clique pour débloquer des éléments">🪙 <b class="coin-count">0</b></button>
         </div>
         <div id="menuRules" class="menu-rules">Partie : Règles classiques</div>
@@ -1036,6 +1059,15 @@ body.day .foot-btn{color:#1d3a6b}
   </div>
 </div>
 
+<div id="tournoi" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Tournoi local">
+  <div class="color-card tour-card">
+    <h2>🏆 Tournoi local</h2>
+    <p class="opt-sub">3 tours contre les bots. Gagne chaque manche pour avancer. Une défaite t'élimine.</p>
+    <div id="tourStages" class="tour-stages"></div>
+    <div class="opt-btns"><button id="tourClose" class="btn ghost small" type="button">Fermer</button><button id="tourStart" class="btn red" type="button">Commencer le tournoi</button></div>
+  </div>
+</div>
+
 <div id="whatsNew" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Quoi de neuf">
   <div class="color-card wn-card">
     <h2 id="wnTitle">Quoi de neuf ?</h2>
@@ -1064,6 +1096,7 @@ body.day .foot-btn{color:#1d3a6b}
     <div id="resultAch" class="result-ach hidden"></div>
     <div class="result-btns">
       <button id="btnAgain" class="btn big red">Rejouer</button>
+      <button id="btnShare" class="btn ghost" type="button">📤 Partager</button>
       <button id="btnMenu" class="btn ghost">Menu</button>
     </div>
   </div>
@@ -1079,7 +1112,8 @@ body.day .foot-btn{color:#1d3a6b}
 
 <div id="rules" class="overlay hidden">
   <div class="rules-card">
-    <h2>Règles express</h2>
+    <h2>Règles illustrées</h2>
+    <div id="rulesIllus" class="rules-illus"></div>
     <ul>
       <li><b>108 cartes</b> : 4 couleurs (rouge, jaune, vert, bleu), un 0 et deux exemplaires de chaque chiffre de 1 à 9, deux Skip, deux Reverse et deux +2 par couleur, plus 4 Jokers et 4 Jokers +4.</li>
       <li><b>But</b> : être le premier à poser sa dernière carte. Chaque joueur commence avec 7 cartes.</li>
@@ -1121,11 +1155,11 @@ body.day .foot-btn{color:#1d3a6b}
 'use strict';
 const SELF_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.9.0';
-const UNO_SELF_HASH = '9f87443c-576k';
+const UNO_VERSION = '1.10.0';
+const UNO_SELF_HASH = '860e26a1-5fo7';
 const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
 const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
-const UNO_CHANGELOG = {"1.9.0":["Les messages flottants passent devant l'écran de victoire.","Un double-clic sur une carte ne joue plus la carte par erreur.","Pseudo limité à 12 caractères, sans caractères spéciaux.","Menus, partie et fenêtres adaptés aux petits écrans en paysage.","Message clair quand l'hôte ferme la salle ou perd la connexion."],"1.8.0":["Bandeau « Quoi de neuf ? » : lis les changements avant d'installer.","Vérification des mises à jour en cours de partie, avec un bouton 🎁 dans la partie.","Bouton « Vérifier les mises à jour » dans le menu.","Retour automatique à la version précédente si la nouvelle version ne démarre pas.","Message clair quand GitHub est injoignable.","Écran de chargement pendant l'installation d'une mise à jour."],"1.7.0":["Pièces à gagner en jouant et éléments à débloquer : avatars, thèmes, dos de cartes.","8 succès à débloquer.","Classement local des 10 meilleures manches."],"1.6.0":["Bots Facile, Normal et Expert avec prénoms et avatars variés.","Mode défi : gagner avec un nombre de cartes limité.","Tutoriel interactif au premier lancement.","Statistiques locales : parties, manches, meilleur score."]};
+const UNO_CHANGELOG = {"1.10.0":["Tournoi local : 3 tours contre les bots (Facile, Normal, Expert) et succès Champion du tournoi.","Règles illustrées avec des cartes : poser, +2/+4, Skip/Reverse, Joker, Flip, 7-0.","Bouton Partager sur l'écran de résultat (partage mobile ou copie du score).","Mode hors-ligne : solo, tournoi, défis, perso, stats et succès marchent sans Internet ; multi et mises à jour affichent un message clair."],"1.9.0":["Les messages flottants passent devant l'écran de victoire.","Un double-clic sur une carte ne joue plus la carte par erreur.","Pseudo limité à 12 caractères, sans caractères spéciaux.","Menus, partie et fenêtres adaptés aux petits écrans en paysage.","Message clair quand l'hôte ferme la salle ou perd la connexion."],"1.8.0":["Bandeau « Quoi de neuf ? » : lis les changements avant d'installer.","Vérification des mises à jour en cours de partie, avec un bouton 🎁 dans la partie.","Bouton « Vérifier les mises à jour » dans le menu.","Retour automatique à la version précédente si la nouvelle version ne démarre pas.","Message clair quand GitHub est injoignable.","Écran de chargement pendant l'installation d'une mise à jour."],"1.7.0":["Pièces à gagner en jouant et éléments à débloquer : avatars, thèmes, dos de cartes.","8 succès à débloquer.","Classement local des 10 meilleures manches."],"1.6.0":["Bots Facile, Normal et Expert avec prénoms et avatars variés.","Mode défi : gagner avec un nombre de cartes limité.","Tutoriel interactif au premier lancement.","Statistiques locales : parties, manches, meilleur score."]};
 function parseChangelog(txt){ const m = String(txt).match(/const UNO_CHANGELOG = (\{[\s\S]*?\});/); if(!m) return {}; try{ const o = JSON.parse(m[1]); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
 function b64Utf8(b64){
   const bin = atob(String(b64).replace(/\s+/g,''));
@@ -1820,6 +1854,7 @@ let pickerOpen = false;
 let colorPendingCard = null;
 let lastResultKey = '';
 let lastSelAt = 0, lastActKey = '', lastActAt = 0;
+let lastResultView = null;
 let lastRoundSeen = null;
 let lastMyTurn = false;
 let selectedCardId = null;
@@ -1843,6 +1878,7 @@ let myBack = store.get('uno.back') || 'classic';
 if(CARD_BACKS.indexOf(myBack) < 0) myBack = 'classic';
 let myDay = store.get('uno.daynight') === 'jour' ? 'jour' : 'nuit';
 const solo = {state:null, timer:null, challengeOn:false, challengeLimit:7, challengeFailed:false};
+const tour = {on:false, stage:0, stages:[{name:'Quart de finale', bots:1, level:'facile'}, {name:'Demi-finale', bots:2, level:'normal'}, {name:'Finale', bots:3, level:'expert'}], champion:false, eliminated:false, qualified:false};
 const multi = {mode:null, peer:null, conn:null, conns:{}, specs:{}, code:'', players:[], state:null, started:false, busy:false, timer:null, myId:'host', name:'', token:'', rules:Object.assign({}, DEFAULT_RULES), kicked:{}, lastChat:0, gDead:false, gJoined:false, gCode:'', gName:'', gToken:'', gResuming:false, gTimer:null, reconnecting:false, rejoin:null, reconnectTries:0, reconnectTimer:null};
 
 function show(name){
@@ -2073,7 +2109,7 @@ function renderGame(v, ev){
     }
   }
   if(selectedCardId && !playableIds.has(selectedCardId)) selectedCardId = null;
-  $('#roundLabel').textContent = 'Manche '+v.round + (rules.target>1 ? ' / '+rules.target : '') + (appMode==='solo' && solo.challengeOn ? ' · 🎯 ≤'+solo.challengeLimit : '');
+  $('#roundLabel').textContent = 'Manche '+v.round + (rules.target>1 ? ' / '+rules.target : '') + (appMode==='solo' && solo.challengeOn ? ' · 🎯 ≤'+solo.challengeLimit : '') + (appMode==='solo' && tour.on ? ' · 🏆 '+tour.stages[tour.stage].name : '');
   let tt;
   if(v.phase==='gameover') tt = v.matchWinner ? 'Partie terminée' : 'Manche terminée';
   else if(myTurn) tt = v.phase==='chooseColor' ? 'Choisis une couleur' : (selectedCardId ? 'Valide ou annule ta carte' : (pend>0 ? 'Cumul +'+pend+' : joue ou pioche' : (v.hasDrawn ? 'Joue la carte piochée… ou passe' : 'À toi de jouer !')));
@@ -2213,11 +2249,19 @@ function showResult(v){
   const box = $('#result');
   if(!box.classList.contains('hidden') && lastResultKey===key) return;
   lastResultKey = key;
+  lastResultView = v;
   const mi = v.players.findIndex(p=>p.id===me);
   const isSpec = mi < 0;
   const myComp = rules.teams ? 'T'+(mi%2) : me;
   const winComp = v.matchWinner || (rules.teams ? 'T'+(v.players.findIndex(p=>p.id===v.winner)%2) : v.winner);
   const mine = !isSpec && winComp === myComp;
+  let tourRes = null;
+  if(appMode==='solo' && tour.on && !isSpec){
+    const won = v.winner === me;
+    if(won && tour.stage < tour.stages.length - 1){ tour.qualified = true; tourRes = {kind:'next', next:tour.stages[tour.stage+1].name}; }
+    else if(won){ tour.champion = true; tourRes = {kind:'champ'}; }
+    else { tour.eliminated = true; tourRes = {kind:'out', stage:tour.stages[tour.stage].name}; }
+  }
   let title;
   if(isSpec){
     const wTeam = v.players.findIndex(p=>p.id===v.winner)%2 ? 'B' : 'A';
@@ -2254,6 +2298,11 @@ function showResult(v){
     const bits = [];
     if(prog && prog.coins > 0) bits.push('<div class="ra-line coins">🪙 +' + prog.coins + ' pièce' + (prog.coins > 1 ? 's' : '') + '</div>');
     if(prog) prog.unlocked.forEach(id=>{ const a = ACH_BY_ID[id]; if(a) bits.push('<div class="ra-line ach">' + a.icon + ' Succès débloqué : <b>' + a.name + '</b></div>'); });
+    if(tourRes){
+      if(tourRes.kind === 'next') bits.push('<div class="ra-line tour">🏆 Qualifié pour la ' + tourRes.next + ' !</div>');
+      else if(tourRes.kind === 'champ') bits.push('<div class="ra-line tour">🏆🏆 Champion du tournoi local !</div>');
+      else bits.push('<div class="ra-line tour ko">❌ Éliminé en ' + tourRes.stage.toLowerCase() + ' — réessaie !</div>');
+    }
     ra.innerHTML = bits.join('');
     ra.classList.toggle('hidden', !bits.length);
   }
@@ -2273,14 +2322,17 @@ function showResult(v){
   const canAgain = appMode==='solo' || appMode==='host';
   const again = $('#btnAgain');
   again.classList.toggle('hidden', !canAgain);
-  if(canAgain) again.textContent = appMode==='solo' ? (v.matchWinner ? 'Rejouer' : 'Manche suivante') : (v.matchWinner ? '▶ Rejouer (tous)' : '▶ Manche suivante');
+  if(canAgain){
+    if(appMode==='solo' && tour.on) again.textContent = (tour.champion || tour.eliminated) ? '🔁 Rejouer le tournoi' : 'Tour suivant ▶';
+    else again.textContent = appMode==='solo' ? (v.matchWinner ? 'Rejouer' : 'Manche suivante') : (v.matchWinner ? '▶ Rejouer (tous)' : '▶ Manche suivante');
+  }
   again.classList.toggle('next', canAgain && appMode==='host');
   $('#btnMenu').textContent = canAgain ? 'Menu' : 'Quitter la salle';
   if(!canAgain) $('#resultSub').textContent += v.matchWinner ? " · ⏳ l'hôte relance une partie…" : " · ⏳ l'hôte relance la manche…";
   burstConfetti();
   box.classList.remove('hidden');
 }
-function hideResult(){ const b = $('#result'); if(b){ b.classList.add('hidden'); } lastResultKey = ''; }
+function hideResult(){ const b = $('#result'); if(b){ b.classList.add('hidden'); } lastResultKey = ''; lastResultView = null; }
 
 /* ===== SELECTEUR DE COULEUR ===== */
 const PICKER_FR = {red:'Rouge', yellow:'Jaune', green:'Vert', blue:'Bleu'};
@@ -2441,6 +2493,7 @@ function renderSoloState(ev){
 }
 function startSolo(n){
   appMode = 'solo'; clearTimeout(solo.timer);
+  tour.on = false;
   const rules = cleanRules(getSoloRules());
   if(rules.teams) n = 3;
   const bots = pickBotPool(3);
@@ -2482,6 +2535,39 @@ function soloRestart(){
   lastTopId = null; lastSideSeen = null; selectedCardId = null; closeColorPicker(); closeSwapPicker();
   renderSoloState([]);
   scheduleBot();
+}
+
+/* ===== TOURNOI LOCAL ===== */
+function renderTourStages(){
+  const box = $('#tourStages'); if(!box) return;
+  box.innerHTML = tour.stages.map((st,i)=>'<div class="tour-stage"><span class="ts-ico">'+(i===0?'🥉':i===1?'🥈':'🏆')+'</span><span class="ts-txt"><b>'+st.name+'</b><em>Toi contre '+st.bots+' bot'+(st.bots>1?'s':'')+'</em></span><span class="ts-lv">'+BOT_LV_LABEL[st.level]+'</span></div>').join('');
+}
+function openTournoi(){ renderTourStages(); $('#tournoi').classList.remove('hidden'); }
+function closeTournoi(){ $('#tournoi').classList.add('hidden'); }
+function startTourStage(){
+  appMode = 'solo'; clearTimeout(solo.timer);
+  const st = tour.stages[tour.stage];
+  const rules = cleanRules(Object.assign({}, getSoloRules(), {teams:false, target:1, botLevel:st.level}));
+  const bots = pickBotPool(st.bots);
+  const all = [{id:'me',name:'Toi',isBot:false,av:myAvatar,col:myColor}].concat(bots.map((b,i)=>({id:'b'+i,name:b.name,isBot:true,av:b.av,col:b.col})));
+  const players = all.slice(0, 1 + st.bots);
+  solo.challengeOn = false; solo.challengeFailed = false;
+  solo.state = newRound(players, {rules, round:1, scores:{}, starter:Math.floor(Math.random()*players.length)});
+  gameView = null; lastTopId = null; lastRoundSeen = null; lastMyTurn = false; lastSideSeen = null;
+  hideResult(); closeColorPicker(); closeSwapPicker(); closeTournoi(); show('game');
+  renderSoloState([]);
+  scheduleBot();
+  setTimeout(()=>toast('🏆 ' + st.name + ' : bats ' + st.bots + ' bot' + (st.bots>1?'s':'') + ' (' + BOT_LV_LABEL[st.level] + ')', 'uno', 3400), 600);
+}
+function startTournament(){
+  tour.on = true; tour.stage = 0; tour.champion = false; tour.eliminated = false; tour.qualified = false;
+  startTourStage();
+}
+function tourAgain(){
+  if(tour.champion || tour.eliminated){ tour.stage = 0; tour.champion = false; tour.eliminated = false; }
+  else if(tour.qualified && tour.stage < tour.stages.length - 1){ tour.stage++; }
+  tour.qualified = false;
+  startTourStage();
 }
 
 /* ===== MULTI (PeerJS / WebRTC) ===== */
@@ -2704,6 +2790,7 @@ function hostFail(){
 }
 async function hostRoom(){
   if(multi.busy) return;
+  if(isOffline()){ setStatus('📴 Hors ligne : le multi demande Internet.', 'err'); return; }
   const name = getName();
   multi.busy = true; $('#btnCreate').disabled = true;
   setStatus('Création de la salle…');
@@ -3071,6 +3158,7 @@ function onGuestData(d){
 async function joinRoom(opts){
   opts = opts || {};
   if(multi.busy) return;
+  if(isOffline()){ setStatus('📴 Hors ligne : le multi demande Internet.', 'err'); return; }
   const resuming = !!(opts.token && opts.code);
   const code = resuming ? normCode(opts.code) : normCode($('#codeInput').value);
   if(code.length!==4){
@@ -3283,7 +3371,7 @@ function quitGame(){
   selectedCardId = null; toggleLog(false);
   lastRoundSeen = null; lastMyTurn = false; lastSideSeen = null;
   if(appMode==='solo'){
-    clearTimeout(solo.timer); solo.state = null; appMode = null; gameView = null;
+    clearTimeout(solo.timer); solo.state = null; appMode = null; gameView = null; tour.on = false;
     show('menu');
   } else if(appMode==='host' || appMode==='guest'){
     leaveMulti(); show('menu'); showLobbyConnectView(); setStatus('');
@@ -3292,6 +3380,14 @@ function quitGame(){
 
 /* ===== MISE A JOUR ===== */
 let updateInfo = null, updChecking = false, installing = false;
+let netOffline = false;
+function isOffline(){ return netOffline || (typeof navigator !== 'undefined' && navigator.onLine === false); }
+function syncNetUI(){
+  const off = isOffline();
+  const b = $('#btnMulti'); if(b) b.classList.toggle('offline', off);
+  const st = $('#updState');
+  if(off && st && !updateInfo) st.textContent = '📴 hors ligne';
+}
 const UPDATE_PERIOD = 45000;
 function errText(e){
   const m = e && e.message;
@@ -3336,8 +3432,13 @@ async function checkUpdate(opts){
   opts = opts || {};
   const manual = !!opts.manual;
   if(updChecking || installing) return;
-  updChecking = true;
   const st = $('#updState');
+  if(isOffline()){
+    if(st) st.textContent = '📴 hors ligne';
+    if(manual) toast('📴 Hors ligne : la vérification des mises à jour demande Internet.', 'warn', 3200);
+    return;
+  }
+  updChecking = true;
   if(!opts.silent && st) st.textContent = 'vérification…';
   const cb = $('#btnCheckUpd'); if(manual && cb){ cb.disabled = true; cb.textContent = 'Vérification…'; }
   try{
@@ -3367,7 +3468,7 @@ async function checkUpdate(opts){
 }
 function startUpdateWatch(){
   setInterval(function(){
-    if(document.hidden || updateInfo || installing) return;
+    if(document.hidden || updateInfo || installing || isOffline()) return;
     checkUpdate({silent:true});
   }, UPDATE_PERIOD);
 }
@@ -3616,8 +3717,42 @@ const ACH = [
   {id:'challenge3', icon:'🎯', name:'Roi du défi', desc:'Réussir 3 défis.', coins:40},
   {id:'score200', icon:'💥', name:'Gros score', desc:'Marquer 200 points ou plus dans une manche.', coins:40},
   {id:'friends', icon:'🎉', name:'Entre potes', desc:'Gagner une manche en multi avec au moins un autre joueur humain.', coins:30},
-  {id:'full', icon:'🎪', name:'Table pleine', desc:'Gagner une manche à 4 joueurs ou plus.', coins:50}
+  {id:'full', icon:'🎪', name:'Table pleine', desc:'Gagner une manche à 4 joueurs ou plus.', coins:50},
+  {id:'tour_champ', icon:'🏆', name:'Champion du tournoi', desc:'Gagner les 3 tours du tournoi local.', coins:80}
 ];
+function buildRulesIllus(){
+  const box = $('#rulesIllus'); if(!box || box.dataset.built) return;
+  const C = (color, value, side) => cardFace({id:'ri_' + color + '_' + value + (side || ''), color, value, side}, 'ri-c');
+  const rows = [
+    { cards: [C('red','7'), C('red','3'), C('blue','7'), C('wild','wild')], txt: '<b>Poser</b> : même couleur, même chiffre ou même symbole que la carte du dessus. Le Joker passe toujours.' },
+    { cards: [C('green','4'), C('green','+2'), C('wild','+4')], txt: '<b>+2 / Joker +4</b> : le joueur suivant pioche 2 (ou 4) cartes et passe son tour.' },
+    { cards: [C('blue','9'), C('blue','skip'), C('blue','rev')], txt: '<b>Skip ⊘</b> : le suivant passe son tour. <b>Reverse ⇄</b> : le sens du jeu change.' },
+    { cards: [C('wild','wild')], txt: '<b>Joker</b> : choisis la couleur qui continue le jeu.' },
+    { cards: [C('red','0'), C('green','7'), C('green','flip','d')], txt: '<b>Flip (UNO Flip)</b> : retourne toutes les cartes et rejoue. Côté sombre : +5 et Joker +6.' },
+    { cards: [C('red','7'), C('red','0')], txt: '<b>Option 7-0</b> : un 7 échange ta main avec un joueur, un 0 fait tourner les mains.' }
+  ];
+  box.innerHTML = rows.map(r=>'<div class="ri-row"><div class="ri-cards">'+r.cards.join('')+'</div><p class="ri-txt">'+r.txt+'</p></div>').join('');
+  box.dataset.built = '1';
+}
+function openRules(){ buildRulesIllus(); $('#rules').classList.remove('hidden'); }
+function shareText(v){
+  const me = v.myId;
+  const wp = v.players.find(p=>p.id===v.winner);
+  const others = v.players.filter(p=>p.id!==me).map(p=>p.name).join(', ');
+  if(v.winner === me) return '🃏 UNO ! Je gagne la manche ' + v.round + ' avec ' + v.roundScore + ' points' + (v.matchWinner ? ' et la partie' : '') + (others ? ' contre ' + others : '') + ' ! Qui tente sa chance ?';
+  return '🃏 UNO ! ' + (wp ? wp.name : 'Un joueur') + ' gagne la manche ' + v.round + ' (+' + v.roundScore + ' pts)' + (others ? ' devant ' + others : '') + '. À mon tour de gagner !';
+}
+async function shareScore(){
+  const v = lastResultView; if(!v) return;
+  const text = shareText(v);
+  const url = location.href.split('#')[0];
+  if(navigator.share){
+    try{ await navigator.share({title:'UNO !', text, url}); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  const ok = await copyText(text + '\n' + url);
+  toast(ok ? '📋 Score copié ! Colle-le dans ta discussion.' : 'Partage indisponible sur cet appareil', ok ? '' : 'warn', 3000);
+}
 const ACH_BY_ID = {}; ACH.forEach(a=>{ ACH_BY_ID[a.id] = a; });
 let roundUnoOk = false, roundUnoPen = false, roundOverSeen = false;
 function getCoins(){ const n = parseInt(store.get('uno.coins') || '0', 10); return isFinite(n) && n > 0 ? n : 0; }
@@ -3689,10 +3824,11 @@ function recordProgress(v, rules, chOk){
   if(roundWon) earned += 25;
   if(matchWon) earned += 50;
   if(chOk === true) earned += 40;
+  if(appMode === 'solo' && tour.on){ if(roundWon) earned += 30; if(tour.champion) earned += 60; }
   const humans = v.players.filter(p=>!p.isBot).length;
   if(roundWon){
     const nm = rules.teams ? 'Équipe ' + (mi % 2 ? 'B' : 'A') : (appMode === 'solo' ? 'Toi' : (v.players[mi] && v.players[mi].name) || 'Joueur');
-    const mode = appMode === 'solo' ? 'Solo' : (rules.teams ? 'Multi 2v2' : (humans > 1 ? 'Multi' : 'Salon'));
+    const mode = appMode === 'solo' ? (tour.on ? 'Tournoi' : 'Solo') : (rules.teams ? 'Multi 2v2' : (humans > 1 ? 'Multi' : 'Salon'));
     addRecord(nm, v.roundScore, mode);
   }
   addCoins(earned);
@@ -3705,6 +3841,7 @@ function recordProgress(v, rules, chOk){
   if(roundWon && v.roundScore >= 200) cand.push('score200');
   if(roundWon && (appMode === 'host' || appMode === 'guest') && humans >= 2) cand.push('friends');
   if(roundWon && v.players.length >= 4) cand.push('full');
+  if(roundWon && tour.champion) cand.push('tour_champ');
   const unlocked = [];
   cand.forEach(id=>{ if(unlockAch(id)){ unlocked.push(id); earned += ACH_BY_ID[id].coins; } });
   return {coins:earned, unlocked};
@@ -3811,10 +3948,11 @@ function bind(){
   });
   $('#btnSolo').addEventListener('click', ()=>startSolo(soloBots));
   $('#btnMulti').addEventListener('click', ()=>{
+    if(isOffline()){ toast('📴 Hors ligne : le multi demande Internet. Solo, tournoi, défis et perso marchent sans réseau.', 'warn', 3800); return; }
     show('lobby'); showLobbyConnectView(); setStatus('');
     const ni = $('#nameInput'); if(ni) ni.value = myName || '';
   });
-  $('#btnRules').addEventListener('click', ()=>$('#rules').classList.remove('hidden'));
+  $('#btnRules').addEventListener('click', openRules);
   $('#btnRulesClose').addEventListener('click', ()=>$('#rules').classList.add('hidden'));
   $('#rules').addEventListener('click', e=>{ if(e.target===$('#rules')) $('#rules').classList.add('hidden'); });
 
@@ -3943,9 +4081,16 @@ function bind(){
   $('#colorPicker').addEventListener('click', e=>{ if(e.target===$('#colorPicker') && colorPendingCard) cancelSelection(); });
 
   $('#btnAgain').addEventListener('click', ()=>{
-    if(appMode==='solo') soloRestart();
+    if(appMode==='solo'){ if(tour.on) tourAgain(); else soloRestart(); }
     else if(appMode==='host') hostRestart();
   });
+  $('#btnShare').addEventListener('click', shareScore);
+  $('#btnTournoi').addEventListener('click', openTournoi);
+  $('#tourStart').addEventListener('click', ()=>{ closeTournoi(); startTournament(); });
+  $('#tourClose').addEventListener('click', closeTournoi);
+  $('#tournoi').addEventListener('click', e=>{ if(e.target===$('#tournoi')) closeTournoi(); });
+  window.addEventListener('offline', ()=>{ netOffline = true; if(!updateInfo){ const st = $('#updState'); if(st) st.textContent = '📴 hors ligne'; } syncNetUI(); });
+  window.addEventListener('online', ()=>{ netOffline = false; if(!updateInfo){ const st = $('#updState'); if(st) st.textContent = '…'; checkUpdate({silent:true}); } syncNetUI(); });
   $('#btnMenu').addEventListener('click', quitGame);
   $('#bannerBtn').addEventListener('click', installUpdate);
   $('#bannerNews').addEventListener('click', openWhatsNew);
@@ -3982,6 +4127,7 @@ updateSortBtn();
 applyBigHand();
 renderMenuRules();
 if(store.get('uno.tut') !== '1' && !store.get('uno.rejoin') && !/[#&?]join=/i.test(location.hash + ' ' + location.search)) setTimeout(()=>{ const t = $('#tuto'); if(t && t.classList.contains('hidden')) openTuto(); }, 500);
+syncNetUI();
 checkUpdate();
 startUpdateWatch();
 bootMulti();
