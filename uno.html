@@ -245,6 +245,18 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .result-title{text-shadow:0 4px 0 rgba(0,0,0,.3),0 0 26px rgba(255,198,26,.35)}
 .color-pick{box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35),inset 0 0 0 3px rgba(255,255,255,.28)}
 @media (max-width:620px){#banner{top:58px}.toasts{top:108px}}
+@media (max-width:560px){
+  .game-top{gap:.4rem}
+  #roundLabel{display:none}
+  #turnBar{max-width:none;min-width:0;font-size:.86rem;padding:.32em .6em}
+  #btnQuit{padding:.45em .75em}
+  .logo-cards{inset:-2% -6%}
+  .lc{width:44px;border-width:3px}
+  .lc.green{bottom:4%}
+  .lc.blue{bottom:8%}
+  .tagline{margin-top:1.2rem;position:relative;z-index:2}
+  .menu-foot{bottom:.5rem}
+}
 @media (max-height:600px){
   #hand .card{--cw:clamp(46px,11vh,70px)}
   #deckPile .card,#discardPile .card{--cw:clamp(58px,17vh,86px)}
@@ -405,8 +417,20 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 'use strict';
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
 const UNO_VERSION = '1.1.0';
-const UNO_SELF_HASH = '4f60d2b0-1vh5';
-const UPDATE_URL = 'https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html';
+const UNO_SELF_HASH = '4cc27ab3-1vxc';
+const UPDATE_URLS = ['https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html', 'https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html'];
+async function fetchRemote(){
+  let lastErr = null;
+  for(const base of UPDATE_URLS){
+    try{
+      const res = await fetch(base + '?t=' + Date.now(), {cache:'no-store'});
+      if(!res.ok) throw new Error('http');
+      const txt = await res.text();
+      if(txt.indexOf('rx-uno-app') >= 0) return txt;
+    }catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error('reseau');
+}
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
@@ -1460,9 +1484,7 @@ function showBanner(ver){
 async function checkUpdate(){
   const st = $('#updState'); if(st) st.textContent = 'vérification…';
   try{
-    const res = await fetch(UPDATE_URL + '?t=' + Date.now(), {cache:'no-store'});
-    if(!res.ok) throw new Error('http');
-    const txt = await res.text();
+    const txt = await fetchRemote();
     const ver = parseVer(txt); if(!ver) throw new Error('format');
     const h = hashHtml(txt);
     const declared = parseHash(txt);
@@ -1480,9 +1502,7 @@ async function installUpdate(){
   if(btn.disabled) return;
   btn.disabled = true; btn.textContent = 'Installation…';
   try{
-    const res = await fetch(UPDATE_URL + '?t=' + Date.now(), {cache:'no-store'});
-    if(!res.ok) throw new Error('http');
-    const txt = await res.text();
+    const txt = await fetchRemote();
     const ver = parseVer(txt); if(!ver) throw new Error('format');
     const h = hashHtml(txt);
     const declared = parseHash(txt);
