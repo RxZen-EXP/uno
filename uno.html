@@ -219,7 +219,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .color-pick.green{background:linear-gradient(160deg,#3fdc86,#14a150)}
 .color-pick.blue{background:linear-gradient(160deg,#4f93ff,#1c58d6)}
 #btnCancelColor{margin:.9rem auto 0;display:block}
-.result-card{text-align:center;overflow:hidden}
+.result-card{text-align:center;overflow-x:hidden;overflow-y:auto;max-height:92vh;overscroll-behavior:contain;padding:1.35rem}
 .result-title{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;margin:.2rem 0;position:relative;z-index:1}
 .result-sub{color:#ffd84a;font-weight:700;margin-bottom:1rem;position:relative;z-index:1}
 .result-scores{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.2rem;position:relative;z-index:1}
@@ -435,6 +435,187 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
   .chat-panel{max-height:78vh}
   .chat-list{max-height:18vh}
 }
+/* ===== LOT 5 : GRAPHISMES ET ANIMATIONS ===== */
+.fx-layer{position:fixed;inset:0;z-index:36;pointer-events:none;overflow:hidden}
+.fx-card{position:absolute;left:0;top:0;will-change:transform;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.fx-card .card{--cw:74px}
+.fx{position:absolute;width:0;height:0;pointer-events:none}
+.fx-boom .fx-ring{position:absolute;left:-64px;top:-64px;width:128px;height:128px;border-radius:50%;border:6px solid #ffd84a;box-shadow:0 0 30px #ff7a2f,inset 0 0 24px #ff5d6c;animation:fxRing .62s ease-out both}
+@keyframes fxRing{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.fx-boom .fx-core{position:absolute;left:-34px;top:-34px;width:68px;height:68px;display:grid;place-items:center;font-size:2.5rem;filter:drop-shadow(0 0 12px #ffb300);animation:fxPop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fxPop{0%{transform:scale(.2) rotate(-20deg);opacity:0}35%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:scale(1.8) rotate(0);opacity:0}}
+.fx-sparks{position:absolute;left:0;top:0}
+.fx-sparks i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:hsl(calc(var(--k) * 30),95%,62%);box-shadow:0 0 8px rgba(255,255,255,.85);animation:fxSpark .8s ease-out both}
+@keyframes fxSpark{0%{transform:rotate(var(--a)) translateY(0) scale(1.3);opacity:1}100%{transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.2);opacity:0}}
+.fx-frost{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(200,240,255,.5),rgba(120,200,255,.14) 55%,transparent 78%);animation:fxFrost .85s ease both}
+@keyframes fxFrost{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.fx-ice{position:absolute;left:-38px;top:-38px;width:76px;height:76px;display:grid;place-items:center;font-size:3.2rem;filter:drop-shadow(0 0 14px #9fe4ff);animation:fxIce .95s ease both}
+@keyframes fxIce{0%{transform:scale(.3) rotate(-30deg);opacity:0}30%{transform:scale(1.15) rotate(6deg);opacity:1}70%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(1.55);opacity:0}}
+.fx-flakes i{position:absolute;left:-10px;top:-10px;font-size:1.3rem;color:#c8efff;text-shadow:0 0 10px #7fd4ff;animation:fxFlake .95s ease-out both}
+.fx-flakes i:nth-child(1){--x:-104px;--y:-58px;--r:-60deg}
+.fx-flakes i:nth-child(2){--x:98px;--y:-68px;--r:50deg;animation-delay:.05s}
+.fx-flakes i:nth-child(3){--x:-88px;--y:64px;--r:40deg;animation-delay:.1s}
+.fx-flakes i:nth-child(4){--x:106px;--y:54px;--r:-45deg;animation-delay:.06s}
+.fx-flakes i:nth-child(5){--x:4px;--y:-96px;--r:20deg;animation-delay:.12s}
+.fx-flakes i:nth-child(6){--x:-6px;--y:92px;--r:-20deg;animation-delay:.08s}
+@keyframes fxFlake{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}30%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.2) rotate(var(--r));opacity:0}}
+.fx-rev-ring{position:absolute;left:-104px;top:-104px;width:208px;height:208px;border-radius:50%;border:5px dashed #ffd84a;box-shadow:0 0 30px rgba(255,216,74,.5),inset 0 0 30px rgba(255,216,74,.25);animation:fxRevSpin .9s cubic-bezier(.3,.7,.3,1) both}
+@keyframes fxRevSpin{0%{transform:rotate(0) scale(.3);opacity:0}25%{opacity:1}100%{transform:rotate(250deg) scale(1.15);opacity:0}}
+.fx-rev-ico{position:absolute;left:-34px;top:-34px;width:68px;height:68px;display:grid;place-items:center;font-size:3rem;color:#ffe06a;text-shadow:0 2px 10px rgba(0,0,0,.6),0 0 18px rgba(255,214,74,.8);animation:fxRevIco .9s ease both}
+@keyframes fxRevIco{0%{transform:rotate(0) scale(.4);opacity:0}30%{transform:rotate(-30deg) scale(1.1);opacity:1}100%{transform:rotate(-210deg) scale(1.3);opacity:0}}
+#app.fx-shake{animation:fxShake .42s ease}
+@keyframes fxShake{0%,100%{transform:translate(0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,2px)}}
+/* --- Selecteur de couleur vivant --- */
+.picker-card{background:linear-gradient(150deg,rgba(44,32,110,.97),rgba(20,23,67,.97) 55%,rgba(16,52,98,.97));overflow:hidden}
+.picker-card::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 18%,rgba(255,255,255,.07) 22% 28%,transparent 32% 52%,rgba(255,255,255,.06) 56% 62%,transparent 66%);animation:spinSlow 16s linear infinite;pointer-events:none}
+.picker-card > *{position:relative;z-index:1}
+.picker-card h3{margin-bottom:.6rem}
+.picker-stage{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1rem;min-height:112px}
+.picker-preview{display:flex;justify-content:center}
+.picker-preview .card{--cw:78px;box-shadow:0 0 0 3px var(--pc,#ffe06a),0 0 30px var(--pc,rgba(255,224,106,.55)),0 12px 24px rgba(0,0,0,.45);transition:box-shadow .22s}
+.picker-info{display:flex;flex-direction:column;gap:.45rem;align-items:flex-start}
+.picker-pick{font-weight:800;font-size:1.05rem;color:#fff;background:rgba(0,0,0,.22);padding:.3em .8em;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);white-space:nowrap;transition:background .2s}
+.picker-pick.on{background:var(--pc,#3b3f7a);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.picker-swatches{display:flex;gap:.3rem}
+.picker-swatches i{width:.95rem;height:.95rem;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.5);animation:pickPulse 1.6s ease-in-out infinite}
+.picker-swatches i:nth-child(1){background:#ff3b4e}
+.picker-swatches i:nth-child(2){background:#ffc61a;animation-delay:.2s}
+.picker-swatches i:nth-child(3){background:#27c26c;animation-delay:.4s}
+.picker-swatches i:nth-child(4){background:#2f7bff;animation-delay:.6s}
+@keyframes pickPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.15)}}
+.color-pick{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.5em;font-size:1.18rem;padding:.9rem}
+.color-pick::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.45),transparent 55%);pointer-events:none}
+.color-pick::after{content:"";position:absolute;top:-30%;left:-80%;width:50%;height:160%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:pickShine 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes pickShine{0%,55%{left:-80%}100%{left:140%}}
+.color-pick .cp-dot{width:.9rem;height:.9rem;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);position:relative;z-index:1}
+.color-pick.hot{outline:3px solid #fff;outline-offset:2px;transform:translateY(-3px) scale(1.05)}
+.color-pick.hot::after{animation:none;left:140%}
+#pickerPreview.hidden{display:none}
+/* --- Podium + confettis --- */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:.55rem;margin:.1rem 0 .8rem;position:relative;z-index:1;min-height:104px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:min(31%,98px);animation:podRise .6s cubic-bezier(.2,1.5,.4,1) both}
+.pod .ava{width:2.6rem;height:2.6rem;font-size:1.45rem}
+.pod-name{font-weight:800;font-size:.8rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-bar{width:100%;border-radius:12px 12px 6px 6px;display:flex;flex-direction:column;align-items:center;padding-top:.2rem;font-weight:800;font-size:.85rem;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 6px 14px rgba(0,0,0,.35)}
+.pod-bar b{font-size:1.25rem;line-height:1}
+.pod-1 .pod-bar{height:74px;background:linear-gradient(180deg,#ffe06a,#ffb300);color:#3a2a00}
+.pod-2 .pod-bar{height:52px;background:linear-gradient(180deg,#eef1ff,#a9b3e6);color:#1b1f45}
+.pod-3 .pod-bar{height:38px;background:linear-gradient(180deg,#ffb07a,#d9772f);color:#3a1c00}
+.pod-1{animation-delay:.18s}
+.pod-3{animation-delay:.08s}
+@keyframes podRise{0%{transform:translateY(28px);opacity:0}100%{transform:none;opacity:1}}
+/* --- Personnalisation --- */
+.perso-card{max-width:min(520px,94vw)}
+.perso-card h2{margin:0 0 .25rem;text-align:center;font-size:1.45rem}
+.perso-sec{margin-bottom:.6rem}
+.perso-lbl{font-weight:800;font-size:.84rem;color:#dfe3ff;margin-bottom:.28rem;display:flex;align-items:center;gap:.45rem}
+.perso-prev{width:1.7rem;height:1.7rem;border-radius:50%;display:inline-grid;place-items:center;background:var(--av,#e8293f);font-size:.95rem;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.av-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:.3rem}
+.av-pick{font-size:1.3rem;line-height:1;padding:.22em 0;border-radius:12px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.av-pick.active{background:rgba(255,255,255,.25);box-shadow:0 0 0 2px #ffc61a,inset 0 0 0 2px #fff}
+.col-grid{display:flex;gap:.45rem;flex-wrap:wrap}
+.col-pick{width:2rem;height:2rem;border-radius:50%;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),0 0 0 2px rgba(255,255,255,.35)}
+.col-pick.active{box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),0 0 0 3px #fff,0 0 0 6px #ffc61a}
+.theme-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
+.theme-pick{display:flex;flex-direction:column;align-items:center;gap:.22rem;padding:.3rem .2rem;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);font-weight:700;font-size:.7rem;color:#e6e9ff}
+.theme-pick i{width:100%;height:1.9rem;border-radius:9px;background:linear-gradient(135deg,var(--t1),var(--t2))}
+.theme-pick.active{box-shadow:0 0 0 2px #ffc61a,inset 0 0 0 2px #fff}
+.back-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+.back-pick{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.4rem .2rem;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);font-weight:700;font-size:.7rem;color:#e6e9ff}
+.back-pick.active{box-shadow:0 0 0 2px #ffc61a,inset 0 0 0 2px #fff}
+.back-pick .card.back{--cw:42px;pointer-events:none}
+/* --- Dos de cartes au choix --- */
+.card.back{--bk-bg:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px),linear-gradient(160deg,#323985,#14173a);--bk-oval:radial-gradient(circle at 35% 28%,#ff5d6c,#e8293f 55%,#b31428);--bk-logo:#ffc61a;--bk-ring:rgba(255,255,255,.92);background-image:var(--bk-bg)}
+.card.back::before{background:var(--bk-oval);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 0 0 calc(var(--cw) * .035) var(--bk-ring)}
+.card.back .logo-mini{color:var(--bk-logo)}
+body[data-back="diamant"] .card.back:not(.dark):not(.mini), .card.back.bk-diamant{--bk-bg:linear-gradient(135deg,#0b2c6b,#1e88e5 55%,#0bd0e6);--bk-oval:radial-gradient(circle at 35% 28%,#c6f5ff,#28b6e8 55%,#0b6fb8);--bk-logo:#fff;--bk-ring:rgba(255,255,255,.85)}
+body[data-back="etoiles"] .card.back:not(.dark):not(.mini), .card.back.bk-etoiles{--bk-bg:radial-gradient(circle at 20% 20%,rgba(255,255,255,.6) 0 1.5px,transparent 2px),radial-gradient(circle at 70% 34%,rgba(255,255,255,.55) 0 1.5px,transparent 2px),radial-gradient(circle at 42% 68%,rgba(255,255,255,.5) 0 1.5px,transparent 2px),radial-gradient(circle at 84% 82%,rgba(255,255,255,.55) 0 1.5px,transparent 2px),linear-gradient(160deg,#3b1c7a,#150a3d);--bk-oval:radial-gradient(circle at 35% 28%,#ffe06a,#ffb300 55%,#c47a00);--bk-logo:#fff;--bk-ring:rgba(255,255,255,.8)}
+body[data-back="rayures"] .card.back:not(.dark):not(.mini), .card.back.bk-rayures{--bk-bg:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 8px,transparent 8px 16px),linear-gradient(160deg,#d81f35,#8f0f22);--bk-oval:radial-gradient(circle at 35% 28%,#fff3c4,#ffc61a 55%,#e09b00);--bk-logo:#e8293f;--bk-ring:rgba(255,255,255,.9)}
+body[data-back] .card.back.dark, .card.back.dark{--bk-bg:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px),linear-gradient(160deg,#241a5c,#07081f);--bk-oval:radial-gradient(circle at 35% 28%,#c08bff,#7a3be0 55%,#3d1687);--bk-logo:#ffc61a;--bk-ring:rgba(255,255,255,.92)}
+/* --- Themes de table --- */
+body[data-theme="foret"] #bg{background:radial-gradient(1200px 800px at 15% 10%,#1d5c3a 0%,#0e3326 48%,#071c16 100%)}
+body[data-theme="foret"] #bg span:nth-child(1){background:#2fbf6b}
+body[data-theme="foret"] #bg span:nth-child(2){background:#0f8f8f}
+body[data-theme="foret"] #bg span:nth-child(3){background:#8fd14f}
+body[data-theme="foret"] #bg span:nth-child(4){background:#f2b33d}
+body[data-theme="foret"] #bg span:nth-child(5){background:#3d8b5a}
+body[data-theme="foret"] #table::before{background:radial-gradient(ellipse at 50% 38%,rgba(120,230,160,.16),rgba(4,26,16,.62) 72%);box-shadow:inset 0 0 0 2px rgba(150,255,190,.18),inset 0 10px 34px rgba(0,0,0,.42),0 0 70px rgba(0,0,0,.3)}
+body[data-theme="plage"] #bg{background:radial-gradient(1200px 800px at 50% -10%,#ffb36b 0%,#ff7f8f 36%,#1f7fb8 100%)}
+body[data-theme="plage"] #bg span:nth-child(1){background:#ffd84a;opacity:.6}
+body[data-theme="plage"] #bg span:nth-child(2){background:#2fd0c8}
+body[data-theme="plage"] #bg span:nth-child(3){background:#f2c27a}
+body[data-theme="plage"] #bg span:nth-child(4){background:#ff6f91}
+body[data-theme="plage"] #bg span:nth-child(5){background:#4f93ff}
+body[data-theme="plage"] #table::before{background:radial-gradient(ellipse at 50% 38%,rgba(255,240,200,.22),rgba(20,60,100,.55) 72%);box-shadow:inset 0 0 0 2px rgba(255,240,200,.3),inset 0 10px 34px rgba(0,0,0,.35),0 0 70px rgba(0,0,0,.22)}
+body[data-theme="espace"] #bg{background:radial-gradient(1200px 800px at 20% 10%,#2a1d6b 0%,#0b0c2a 50%,#03040f 100%)}
+body[data-theme="espace"] #bg span:nth-child(1){background:#6a3bff}
+body[data-theme="espace"] #bg span:nth-child(2){background:#1e5fe0}
+body[data-theme="espace"] #bg span:nth-child(3){background:#00b8c8}
+body[data-theme="espace"] #bg span:nth-child(4){background:#9b5cff}
+body[data-theme="espace"] #bg span:nth-child(5){background:#ff5fa8}
+body[data-theme="espace"] #bg b{color:#fff;opacity:.9;text-shadow:0 0 10px #9fd0ff}
+body[data-theme="espace"] #table::before{background:radial-gradient(ellipse at 50% 38%,rgba(160,150,255,.18),rgba(4,5,25,.66) 72%);box-shadow:inset 0 0 0 2px rgba(170,160,255,.25),inset 0 10px 34px rgba(0,0,0,.45),0 0 70px rgba(90,60,255,.25)}
+body[data-theme="neon"] #bg{background:radial-gradient(1200px 800px at 50% 0%,#1a0033 0%,#07021a 55%,#03010c 100%)}
+body[data-theme="neon"] #bg span:nth-child(1){background:#ff2fd0}
+body[data-theme="neon"] #bg span:nth-child(2){background:#00f0ff}
+body[data-theme="neon"] #bg span:nth-child(3){background:#7b2fff}
+body[data-theme="neon"] #bg span:nth-child(4){background:#ff2f7d}
+body[data-theme="neon"] #bg span:nth-child(5){background:#00ffb3}
+body[data-theme="neon"] #table::before{background:radial-gradient(ellipse at 50% 38%,rgba(255,47,208,.18),rgba(6,2,24,.7) 72%);box-shadow:inset 0 0 0 2px rgba(0,240,255,.55),inset 0 0 36px rgba(255,47,208,.32),0 0 70px rgba(0,240,255,.25)}
+body[data-theme="neon"] .dir-ring{border-color:rgba(0,240,255,.35)}
+/* --- Mode jour --- */
+body.day #bg{background:radial-gradient(1200px 800px at 15% 10%,#ffe9b0 0%,#9fd3ff 45%,#6aa9f5 100%)}
+body.day[data-theme="foret"] #bg{background:radial-gradient(1200px 800px at 15% 10%,#e2f8c8 0%,#a5e4b5 48%,#6cc493 100%)}
+body.day[data-theme="plage"] #bg{background:radial-gradient(1200px 800px at 50% -10%,#ffe6a8 0%,#ffc2a8 38%,#7cc6e8 100%)}
+body.day[data-theme="espace"] #bg{background:radial-gradient(1200px 800px at 20% 10%,#5b4bb8 0%,#3a3f8f 50%,#8fa6e8 100%)}
+body.day[data-theme="neon"] #bg{background:radial-gradient(1200px 800px at 50% 0%,#b06bff 0%,#6d5bd0 55%,#9fd0ff 100%)}
+body.day #bg span{opacity:.4}
+body.day #bg::before{opacity:.5}
+body.day #bg::after{background:radial-gradient(ellipse at 50% 42%,transparent 48%,rgba(20,40,90,.3) 100%)}
+body.day .tagline{color:#12305e;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+body.day .solo-row{color:#12305e}
+body.day .menu-rules{color:#12305e}
+body.day .menu-foot{color:#1d3a6b}
+body.day .sound-bar{background:rgba(255,255,255,.5);color:#12305e;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+body.day .sound-bar input[type=range]{background:linear-gradient(90deg,#ffb300 var(--fill,60%),rgba(20,40,90,.18) var(--fill,60%))}
+body.day .chip{background:rgba(255,255,255,.6);color:#12305e;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+body.day .chip.active{background:#1b1f45;color:#fff}
+body.day .pill{background:rgba(20,32,80,.8);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+body.day #turnBar.me{background:linear-gradient(180deg,#ffe06a,#ffb300);color:#2b1c00}
+body.day .game-top .btn.ghost{background:rgba(20,32,80,.74)}
+body.day .opp{background:linear-gradient(180deg,rgba(20,32,80,.9),rgba(20,32,80,.74));color:#fff}
+body.day .pile-lbl{color:#12305e;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+body.day .orb-row{background:rgba(20,32,80,.72);padding:.18em .55em;border-radius:999px;color:#fff}
+body.day .my-area{background:linear-gradient(180deg,transparent,rgba(15,30,80,.5))}
+@media (max-width:560px){
+  .av-grid{gap:.22rem}
+  .av-pick{font-size:1.15rem}
+  .theme-grid{gap:.25rem}
+  .theme-pick{font-size:.62rem}
+  .back-pick{font-size:.64rem}
+  .picker-stage{gap:.6rem;min-height:100px}
+  .picker-preview .card{--cw:68px}
+  .picker-pick{font-size:.92rem}
+}
+@media (max-height:640px){
+  .result-card{padding:1.05rem 1.1rem}
+  .result-title{font-size:1.45rem}
+  .result-sub{margin-bottom:.6rem}
+  .podium{min-height:96px;margin:.05rem 0 .55rem}
+  .pod .ava{width:2.2rem;height:2.2rem;font-size:1.2rem}
+  .pod-1 .pod-bar{height:58px}
+  .pod-2 .pod-bar{height:42px}
+  .pod-3 .pod-bar{height:32px}
+  .result-scores{gap:.32rem;margin-bottom:.8rem}
+  .srow{padding:.3rem .7rem}
+  .result-btns .btn.big{font-size:1.05rem;padding:.6em 1.3em}
+}
+@media (prefers-reduced-motion:reduce){
+  .fx-layer,.fx-card,.fx,.fx-frost{display:none!important}
+  #app.fx-shake{animation:none}
+  .pod{animation:none}
+  .color-pick::after{animation:none}
+}
 </style>
 </head>
 <body>
@@ -468,6 +649,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
         <div class="menu-sub">
           <button id="btnRules" class="btn ghost small">📖 Règles</button>
           <button id="btnOptions" class="btn ghost small">⚙️ Options</button>
+          <button id="btnPerso" class="btn ghost small">🎨 Perso</button>
         </div>
         <div id="menuRules" class="menu-rules">Partie : Règles classiques</div>
       </div>
@@ -563,6 +745,8 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
   </section>
 </main>
 
+<div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+
 <aside id="chatPanel" class="chat-panel hidden" aria-label="Chat rapide">
   <div class="log-head"><span>💬 Chat rapide</span><button id="btnChatClose" class="log-x" type="button" aria-label="Fermer le chat">✕</button></div>
   <div id="chatList" class="chat-list"></div>
@@ -571,14 +755,17 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 </aside>
 
 <div id="colorPicker" class="overlay hidden">
-  <div class="color-card">
+  <div class="color-card picker-card">
     <h3 id="pickerTitle">Choisis une couleur</h3>
-    <div id="pickerPreview" class="picker-preview hidden"></div>
+    <div id="pickerStage" class="picker-stage">
+      <div id="pickerPreview" class="picker-preview"></div>
+      <div class="picker-info"><div id="pickerPick" class="picker-pick">Choisis une couleur</div><div class="picker-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    </div>
     <div class="color-grid">
-      <button class="color-pick red" data-color="red">Rouge</button>
-      <button class="color-pick yellow" data-color="yellow">Jaune</button>
-      <button class="color-pick green" data-color="green">Vert</button>
-      <button class="color-pick blue" data-color="blue">Bleu</button>
+      <button class="color-pick red" data-color="red" type="button"><span class="cp-dot"></span>Rouge</button>
+      <button class="color-pick yellow" data-color="yellow" type="button"><span class="cp-dot"></span>Jaune</button>
+      <button class="color-pick green" data-color="green" type="button"><span class="cp-dot"></span>Vert</button>
+      <button class="color-pick blue" data-color="blue" type="button"><span class="cp-dot"></span>Bleu</button>
     </div>
     <button id="btnCancelColor" class="btn ghost small hidden" type="button">Annuler</button>
   </div>
@@ -610,11 +797,40 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
   </div>
 </div>
 
+<div id="perso" class="overlay hidden">
+  <div class="opt-card perso-card">
+    <h2>Personnalisation</h2>
+    <p class="opt-sub">Ton avatar, ta couleur, le décor et le dos des cartes.</p>
+    <div class="perso-sec">
+      <div class="perso-lbl">Avatar <span id="persoAvPrev" class="perso-prev"></span></div>
+      <div id="persoAvatars" class="av-grid"></div>
+    </div>
+    <div class="perso-sec">
+      <div class="perso-lbl">Couleur</div>
+      <div id="persoColors" class="col-grid"></div>
+    </div>
+    <div class="perso-sec">
+      <div class="perso-lbl">Thème de table</div>
+      <div id="persoThemes" class="theme-grid"></div>
+    </div>
+    <div class="perso-sec">
+      <div class="perso-lbl">Dos des cartes</div>
+      <div id="persoBacks" class="back-grid"></div>
+    </div>
+    <div class="perso-sec">
+      <div class="perso-lbl">Ambiance</div>
+      <div class="seg" id="persoDay"><button type="button" data-v="nuit">🌙 Nuit</button><button type="button" data-v="jour">☀️ Jour</button></div>
+    </div>
+    <div class="opt-btns"><button id="persoOk" class="btn red" type="button">OK</button></div>
+  </div>
+</div>
+
 <div id="result" class="overlay hidden">
   <div class="result-card">
     <div id="confetti" class="confetti"></div>
     <div id="resultTitle" class="result-title">Victoire !</div>
     <div id="resultSub" class="result-sub"></div>
+    <div id="podium" class="podium hidden"></div>
     <div id="resultScores" class="result-scores"></div>
     <div class="result-btns">
       <button id="btnAgain" class="btn big red">Rejouer</button>
@@ -665,8 +881,8 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 (function(){
 'use strict';
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.4.0';
-const UNO_SELF_HASH = '5ac1654a-3h4s';
+const UNO_VERSION = '1.5.0';
+const UNO_SELF_HASH = '2f599387-45dl';
 const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
 const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
 function b64Utf8(b64){
@@ -735,8 +951,20 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const COLORS = ['red','yellow','green','blue'];
 const COLOR_FR = {red:'Rouge', yellow:'Jaune', green:'Vert', blue:'Bleu'};
 const COLOR_HEX = {red:'#ff3b4e', yellow:'#ffc61a', green:'#27c26c', blue:'#2f7bff'};
-const AV_EMOJI = ['🐼','🦊','🐸','🐙','🦄','🐯'];
-const AV_COLORS = ['#e8293f','#2f7bff','#17a455','#f0a800','#9b5cff','#ff7a2f'];
+const AV_EMOJI = ['🐼','🦊','🐸','🐙','🦄','🐯','🐶','🐱','🐵','🐰','🐨','🐷','🦁','🐧','🐢','🦉'];
+const AV_COLORS = ['#e8293f','#2f7bff','#17a455','#f0a800','#9b5cff','#ff7a2f','#00b8c8','#e05fa8'];
+const THEMES = ['classique','foret','plage','espace','neon'];
+const THEME_LABEL = {classique:'Classique', foret:'Forêt', plage:'Plage', espace:'Espace', neon:'Néon'};
+const THEME_SW = {classique:['#2b2f86','#141743'], foret:['#1d5c3a','#2fbf6b'], plage:['#ff9a6b','#1f7fb8'], espace:['#2a1d6b','#05061a'], neon:['#7b2fff','#00f0ff']};
+const CARD_BACKS = ['classic','diamant','etoiles','rayures'];
+const CARD_BACK_LABEL = {classic:'Classique', diamant:'Diamant', etoiles:'Étoiles', rayures:'Rayures'};
+function cleanAv(v){ v = String(v||''); return AV_EMOJI.indexOf(v) >= 0 ? v : ''; }
+function cleanCol(v){ v = String(v||''); return AV_COLORS.indexOf(v) >= 0 ? v : ''; }
+function avatarFor(p, i, rules){
+  const em = (p && p.av) ? p.av : AV_EMOJI[i % AV_EMOJI.length];
+  const col = (rules && rules.teams) ? (i%2 ? '#1e5fe0' : '#e8293f') : ((p && p.col) ? p.col : AV_COLORS[i % AV_COLORS.length]);
+  return {em, col};
+}
 /* ===== LOT 3 : OPTIONS DE REGLES ===== */
 const DEFAULT_RULES = {stack:false, sevenZero:false, firstAction:true, flip:false, teams:false, drawTillPlay:false, startCards:7, target:1};
 function cleanRules(r){
@@ -944,7 +1172,7 @@ function newRound(players, opts){
   const rules = cleanRules(opts.rules);
   const deck = shuffle(buildDeck(rules.flip));
   const s = {
-    players: players.map(p=>({id:p.id, name:p.name, isBot:!!p.isBot})),
+    players: players.map(p=>({id:p.id, name:p.name, isBot:!!p.isBot, av:p.av||'', col:p.col||''})),
     hands:{}, deck, discard:[],
     activeColor:null, current:0, dir:1, phase:'play',
     hasDrawn:false, drawnCardId:null,
@@ -1183,7 +1411,7 @@ function viewFor(s, pid){
   const counts = {};
   for(const p of s.players) counts[p.id] = s.hands[p.id].length;
   return {
-    players: s.players.map(p=>({id:p.id, name:p.name, isBot:!!p.isBot})), myId: pid, myHand: (s.hands[pid]||[]).slice(), counts,
+    players: s.players.map(p=>({id:p.id, name:p.name, isBot:!!p.isBot, av:p.av||'', col:p.col||''})), myId: pid, myHand: (s.hands[pid]||[]).slice(), counts,
     deckCount: s.deck.length, top: topCard(s), discardCount: s.discard.length,
     activeColor: s.activeColor, current: s.current, dir: s.dir, phase: s.phase,
     hasDrawn: s.hasDrawn, drawnCardId: s.drawnCardId,
@@ -1287,6 +1515,15 @@ let flipAnimT = null;
 let gameLog = [];
 let logOpen = false;
 let myName = store.get('uno.name') || '';
+let myAvatar = store.get('uno.avatar') || '';
+if(AV_EMOJI.indexOf(myAvatar) < 0) myAvatar = AV_EMOJI[0];
+let myColor = store.get('uno.color') || '';
+if(AV_COLORS.indexOf(myColor) < 0) myColor = AV_COLORS[0];
+let myTheme = store.get('uno.theme') || 'classique';
+if(THEMES.indexOf(myTheme) < 0) myTheme = 'classique';
+let myBack = store.get('uno.back') || 'classic';
+if(CARD_BACKS.indexOf(myBack) < 0) myBack = 'classic';
+let myDay = store.get('uno.daynight') === 'jour' ? 'jour' : 'nuit';
 const solo = {state:null, timer:null};
 const multi = {mode:null, peer:null, conn:null, conns:{}, specs:{}, code:'', players:[], state:null, started:false, busy:false, timer:null, myId:'host', name:'', token:'', rules:Object.assign({}, DEFAULT_RULES), kicked:{}, lastChat:0, gDead:false, gJoined:false, gCode:'', gName:'', gToken:'', gResuming:false, gTimer:null, reconnecting:false, rejoin:null, reconnectTries:0, reconnectTimer:null};
 
@@ -1391,6 +1628,84 @@ function layoutHand(){
 }
 
 /* ===== RENDU PARTIE ===== */
+/* --- Effets visuels (LOT 5) --- */
+function fxReduced(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function flyCard(card, fromEl, toEl, opts){
+  opts = opts || {};
+  const layer = $('#fxLayer'); if(!layer || !fromEl || !toEl || fxReduced()) return;
+  const fr = fromEl.getBoundingClientRect(), tr = toEl.getBoundingClientRect();
+  if(!fr.width || !tr.width) return;
+  const w = 74, h = w * 1.5;
+  const fx0 = fr.left + fr.width/2, fy0 = fr.top + fr.height/2;
+  const tx = tr.left + tr.width/2, ty = tr.top + tr.height/2;
+  const dx = tx - fx0, dy = ty - fy0;
+  const el = document.createElement('div');
+  el.className = 'fx-card';
+  el.style.left = (fx0 - w/2) + 'px';
+  el.style.top = (fy0 - h/2) + 'px';
+  el.innerHTML = card ? cardFace(card, 'fly') : '<div class="card back fly'+(opts.dark?' dark':'')+'"><span class="logo-mini">UNO</span></div>';
+  layer.appendChild(el);
+  const arc = -(40 + Math.min(90, Math.abs(dx)*0.22));
+  const rot = opts.rot === undefined ? (dx > 0 ? 16 : -16) : opts.rot;
+  const anim = el.animate([
+    { transform:'translate(0,0) rotate(0deg) scale(.96)', opacity:.95, offset:0 },
+    { transform:'translate('+(dx*0.5)+'px,'+(dy*0.5 + arc)+'px) rotate('+(rot*0.6)+'deg) scale(1.1)', opacity:1, offset:.55 },
+    { transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(.92)', opacity:.92, offset:1 }
+  ], { duration: opts.dur || 380, delay: opts.delay || 0, easing:'cubic-bezier(.25,.6,.35,1)', fill:'both' });
+  const kill = ()=>{ try{ el.remove(); }catch(e){} };
+  anim.onfinish = kill; anim.oncancel = kill;
+  setTimeout(kill, (opts.dur || 380) + (opts.delay || 0) + 350);
+}
+function fxAt(cls, html, dur){
+  const layer = $('#fxLayer'); if(!layer) return null;
+  const ref = $('#discardPile') || $('#table'); if(!ref) return null;
+  const r = ref.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = 'fx ' + cls;
+  el.style.left = (r.left + r.width/2) + 'px';
+  el.style.top = (r.top + r.height/2) + 'px';
+  el.innerHTML = html || '';
+  layer.appendChild(el);
+  setTimeout(()=>{ try{ el.remove(); }catch(e){} }, dur || 950);
+  return el;
+}
+function fxShake(){
+  const a = $('#app'); if(!a || fxReduced()) return;
+  a.classList.remove('fx-shake'); void a.offsetWidth; a.classList.add('fx-shake');
+  clearTimeout(fxShake.t); fxShake.t = setTimeout(()=>{ const x = $('#app'); if(x) x.classList.remove('fx-shake'); }, 450);
+}
+function playCardFx(card){
+  if(!card || screen !== 'game' || fxReduced()) return;
+  const v = card.value;
+  if(v === '+2' || v === '+4' || v === '+5' || v === '+6'){
+    let sparks = '';
+    for(let i=0;i<12;i++){ const a = i*30 + Math.floor(Math.random()*18); const d = 46 + Math.floor(Math.random()*44); sparks += '<i style="--a:'+a+'deg;--d:'+d+'px;--k:'+i+'"></i>'; }
+    fxAt('fx-boom', '<b class="fx-ring"></b><b class="fx-core">💥</b><span class="fx-sparks">'+sparks+'</span>', 950);
+    fxShake();
+  } else if(v === 'skip'){
+    const layer = $('#fxLayer');
+    if(layer){ const fr = document.createElement('div'); fr.className = 'fx-frost'; layer.appendChild(fr); setTimeout(()=>{ try{ fr.remove(); }catch(e){} }, 900); }
+    fxAt('fx-freeze', '<b class="fx-ice">❄️</b><span class="fx-flakes"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></span>', 1050);
+  } else if(v === 'rev'){
+    fxAt('fx-rev', '<b class="fx-rev-ring"></b><b class="fx-rev-ico">⇄</b>', 1000);
+  }
+}
+function fxDestEl(pid, v){ if(pid === v.myId) return $('#hand'); const o = document.querySelector('#opps .opp[data-pid="'+pid+'"]'); return o || $('#opps'); }
+function fxDraw(e, v, n){
+  if(screen !== 'game' || fxReduced()) return;
+  const from = $('#deckPile'), to = fxDestEl(e.pid, v);
+  if(!from || !to) return;
+  const cnt = Math.max(1, Math.min(n || 1, 6));
+  const dark = !!(gameView && gameView.rules && gameView.rules.flip && gameView.side === 'd');
+  for(let k=0;k<cnt;k++) flyCard(null, from, to, {delay: k*75, dur:360, dark, rot: (k%2 ? 10 : -10)});
+}
+function fxPlayCard(e, v){
+  if(screen !== 'game' || fxReduced()) return;
+  const from = e.pid === v.myId ? $('#hand') : (document.querySelector('#opps .opp[data-pid="'+e.pid+'"]') || $('#opps'));
+  const to = $('#discardPile');
+  if(from && to) flyCard(e.card, from, to, {dur:360});
+  playCardFx(e.card);
+}
 function handleEvents(ev, v){
   const nameOf = id => { const p = v.players.find(x=>x.id===id); return p ? p.name : '?'; };
   for(const e of ev){
@@ -1398,13 +1713,14 @@ function handleEvents(ev, v){
       toast(nameOf(e.pid)+' joue : '+cardName(e.card));
       addLog(nameOf(e.pid)+' joue '+cardName(e.card), 'play');
       Sound.sfx(e.card.value==='skip' ? 'skip' : e.card.value==='rev' ? 'reverse' : 'play');
+      fxPlayCard(e, v);
     }
-    else if(e.type==='draw'){ toast(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte'); addLog(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte', 'draw'); Sound.sfx('draw'); }
+    else if(e.type==='draw'){ toast(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte'); addLog(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte', 'draw'); Sound.sfx('draw'); fxDraw(e, v, 1); }
     else if(e.type==='uno'){ toast(nameOf(e.pid)+' dit UNO !', 'uno'); addLog(nameOf(e.pid)+' dit UNO !', 'uno'); Sound.sfx('uno'); }
-    else if(e.type==='penalty'){ toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn'); addLog(nameOf(e.pid)+' oublie UNO : +2 cartes', 'warn'); Sound.sfx('penalty'); }
+    else if(e.type==='penalty'){ toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn'); addLog(nameOf(e.pid)+' oublie UNO : +2 cartes', 'warn'); Sound.sfx('penalty'); fxDraw(e, v, 2, true); }
     else if(e.type==='msg'){ toast(e.txt); addLog(e.txt, 'sys'); }
     else if(e.type==='stack'){ const t = (e.pid===v.myId ? 'Tu dois prendre ' : e.name+' doit prendre ')+e.total+' carte'+(e.total>1?'s':'')+' (ou cumuler un +2/+4)'; toast(t, 'warn'); addLog(t, 'warn'); Sound.sfx('draw'); }
-    else if(e.type==='drawN'){ const t = (e.pid===v.myId ? 'Tu pioches ' : nameOf(e.pid)+' pioche ') + e.n + ' carte' + (e.n>1?'s':''); if(e.card) addLog(t+' (carte jouable)', 'draw'); else addLog(t, 'draw'); toast(t); Sound.sfx('draw'); }
+    else if(e.type==='drawN'){ const t = (e.pid===v.myId ? 'Tu pioches ' : nameOf(e.pid)+' pioche ') + e.n + ' carte' + (e.n>1?'s':''); if(e.card) addLog(t+' (carte jouable)', 'draw'); else addLog(t, 'draw'); toast(t); Sound.sfx('draw'); fxDraw(e, v, e.n); }
     else if(e.type==='flip'){ const t = e.side==='d' ? '🔄 Flip ! Les cartes passent côté sombre' : '🔄 Flip ! Les cartes repassent côté clair'; toast(t, 'uno'); addLog(t, 'sys'); Sound.sfx('reverse'); }
     else if(e.type==='color'){ Sound.sfx('color'); addLog('Couleur : '+COLOR_FR[e.color], 'color'); }
     else if(e.type==='win'){ Sound.sfx(e.pid===v.myId ? 'win' : 'lose'); addLog(nameOf(e.pid)+' gagne la manche (+'+e.pts+' pts)', 'win'); }
@@ -1449,9 +1765,9 @@ function renderGame(v, ev){
     const isAct = v.phase!=='gameover' && !!curP && curP.id===p.id;
     const cnt = v.counts[p.id] != null ? v.counts[p.id] : 0;
     const uncalled = v.unoPending===p.id && !v.unoCalled[p.id];
-    const av = rules.teams ? (i%2 ? '#1e5fe0' : '#e8293f') : AV_COLORS[i%AV_COLORS.length];
-    oh += '<div class="opp '+(isAct?'active':'')+' '+(cnt===1?'one':'')+'">'
-      + '<div class="ava" style="--av:'+av+'">'+AV_EMOJI[i%AV_EMOJI.length]+'</div>'
+    const ava = avatarFor(p, i, rules);
+    oh += '<div class="opp '+(isAct?'active':'')+' '+(cnt===1?'one':'')+'" data-pid="'+esc(p.id)+'">'
+      + '<div class="ava" style="--av:'+ava.col+'">'+ava.em+'</div>'
       + '<div class="opp-info"><span class="opp-name">'+esc(p.name)+(p.isBot?' <em>IA</em>':'')+(rules.teams?'<span class="team-tag t'+(i%2)+'">Éq. '+(i%2?'B':'A')+'</span>':'')+'</span>'
       + '<div class="mini-cards"><span class="mini-stack"><i></i><i></i><i></i></span>'+cnt+' carte'+(cnt>1?'s':'')+'</div></div>'
       + (cnt===1?'<span class="uno-tag">UNO!</span>':'')
@@ -1498,8 +1814,8 @@ function renderGame(v, ev){
   if(isSpec){
     $('#meBubble').innerHTML = '<div class="ava" style="--av:#5a6199">👀</div><span>Spectateur · tu regardes la partie</span>';
   } else {
-    const miAv = rules.teams ? ((mi%2) ? '#1e5fe0' : '#e8293f') : AV_COLORS[(mi<0?0:mi)%AV_COLORS.length];
-    $('#meBubble').innerHTML = '<div class="ava" style="--av:'+miAv+'">'+AV_EMOJI[(mi<0?0:mi)%AV_EMOJI.length]+'</div>'
+    const miAv = rules.teams ? ((mi%2) ? '#1e5fe0' : '#e8293f') : myColor;
+    $('#meBubble').innerHTML = '<div class="ava" style="--av:'+miAv+'">'+myAvatar+'</div>'
       + '<span>Toi</span>'+(rules.teams && mi>=0 ? '<span class="team-tag t'+(mi%2)+'">Éq. '+(mi%2?'B':'A')+'</span>' : '')+'<span class="mini-cards">· '+myCnt+' carte'+(myCnt>1?'s':'')+'</span>'
       + (myUncalled?'<span class="uno-tag warn flat">UNO ?</span>':'');
   }
@@ -1552,19 +1868,20 @@ function renderGame(v, ev){
 function burstConfetti(){
   const c = $('#confetti'); if(!c) return;
   c.innerHTML = '';
-  const cols = ['#ff3b4e','#ffc61a','#27c26c','#2f7bff','#b26bff','#ffffff'];
-  for(let i=0;i<70;i++){
+  const cols = ['#ff3b4e','#ffc61a','#27c26c','#2f7bff','#b26bff','#ffffff','#ff9d00','#5fe3ff'];
+  for(let i=0;i<90;i++){
     const s = document.createElement('i');
     s.style.left = (Math.random()*100)+'%';
     s.style.background = cols[i%cols.length];
-    s.style.animationDuration = (1.6+Math.random()*1.8)+'s';
-    s.style.animationDelay = (Math.random()*0.8)+'s';
+    s.style.animationDuration = (1.7+Math.random()*2)+'s';
+    s.style.animationDelay = (Math.random()*0.9)+'s';
     s.style.width = (6+Math.random()*8)+'px';
-    s.style.height = (10+Math.random()*10)+'px';
+    s.style.height = (i%3===0 ? s.style.width : (10+Math.random()*10)+'px');
+    if(i%3===0) s.style.borderRadius = '50%';
     c.appendChild(s);
   }
   clearTimeout(burstConfetti.t);
-  burstConfetti.t = setTimeout(()=>{ const el = $('#confetti'); if(el) el.innerHTML=''; }, 4200);
+  burstConfetti.t = setTimeout(()=>{ const el = $('#confetti'); if(el) el.innerHTML=''; }, 4500);
 }
 function showResult(v){
   const me = v.myId;
@@ -1603,10 +1920,23 @@ function showResult(v){
   $('#resultScores').innerHTML = rows.map(r=>{
     const comp = rules.teams ? 'T'+(r.i%2) : r.p.id;
     const wn = (v.wins && v.wins[comp]) || 0;
-    const av = rules.teams ? (r.i%2 ? '#1e5fe0' : '#e8293f') : AV_COLORS[r.i%AV_COLORS.length];
+    const ava = avatarFor(r.p, r.i, rules);
     const em = rules.teams ? '<em class="team-tag t'+(r.i%2)+'">Éq. '+(r.i%2?'B':'A')+'</em>' : '';
-    return '<div class="srow '+(r.p.id===v.winner?'win':'')+'"><div class="ava" style="--av:'+av+'">'+AV_EMOJI[r.i%AV_EMOJI.length]+'</div><span>'+esc(r.p.name)+em+'</span><span class="pts">'+r.s+' pts'+(rules.target>1?' · 🏆 '+wn:'')+'</span></div>';
+    return '<div class="srow '+(r.p.id===v.winner?'win':'')+'"><div class="ava" style="--av:'+ava.col+'">'+ava.em+'</div><span>'+esc(r.p.name)+em+'</span><span class="pts">'+r.s+' pts'+(rules.target>1?' · 🏆 '+wn:'')+'</span></div>';
   }).join('');
+  const pod = $('#podium');
+  if(pod){
+    if(v.matchWinner && !rules.teams && rows.length >= 2){
+      const pr = rows.slice().sort((a,b)=> ((b.p.id===v.matchWinner?1:0)-(a.p.id===v.matchWinner?1:0)) || (b.s-a.s));
+      const top = pr.slice(0, 3);
+      const seq = top.length >= 3 ? [[top[1],2],[top[0],1],[top[2],3]] : [[top[1],2],[top[0],1]];
+      pod.innerHTML = seq.map(x=>{
+        const r = x[0], pl = x[1], ava = avatarFor(r.p, r.i, rules);
+        return '<div class="pod pod-'+pl+'"><div class="ava" style="--av:'+ava.col+'">'+ava.em+'</div><div class="pod-name">'+esc(r.p.name)+'</div><div class="pod-bar"><span>'+r.s+' pts</span><b>'+(pl===1?'🥇':pl===2?'🥈':'🥉')+'</b></div></div>';
+      }).join('');
+      pod.classList.remove('hidden');
+    } else { pod.classList.add('hidden'); pod.innerHTML = ''; }
+  }
   const canAgain = appMode==='solo' || appMode==='host';
   const again = $('#btnAgain');
   again.classList.toggle('hidden', !canAgain);
@@ -1620,20 +1950,35 @@ function showResult(v){
 function hideResult(){ const b = $('#result'); if(b){ b.classList.add('hidden'); } lastResultKey = ''; }
 
 /* ===== SELECTEUR DE COULEUR ===== */
+const PICKER_FR = {red:'Rouge', yellow:'Jaune', green:'Vert', blue:'Bleu'};
+const PICKER_HEX = {red:'#e8293f', yellow:'#f0a800', green:'#17a455', blue:'#2f7bff'};
+function pickerColor(){ return colorPendingCard && gameView ? gameView.myHand.find(c=>c.id===colorPendingCard) : null; }
+function pickerPreviewCard(){
+  const c = pickerColor();
+  return c ? cardFace(c, 'picker-card') : '<div class="card back picker-demo"><span class="logo-mini">UNO</span></div>';
+}
+function setPickerPreview(color){
+  const st = $('#pickerStage'), pk = $('#pickerPick');
+  const hex = PICKER_HEX[color] || '';
+  if(st){ if(hex) st.style.setProperty('--pc', hex); else st.style.removeProperty('--pc'); }
+  if(pk){ pk.textContent = hex ? 'Couleur choisie : ' + PICKER_FR[color] : 'Choisis une couleur'; pk.classList.toggle('on', !!hex); }
+  document.querySelectorAll('#colorPicker .color-pick').forEach(b=>b.classList.toggle('hot', !!hex && b.getAttribute('data-color') === color));
+}
 function openColorPicker(){
-  const card = colorPendingCard && gameView ? gameView.myHand.find(c=>c.id===colorPendingCard) : null;
+  const card = pickerColor();
   const pv = $('#pickerPreview'), ti = $('#pickerTitle');
-  if(pv){
-    if(card){ pv.innerHTML = cardFace(card, 'picker-card'); pv.classList.remove('hidden'); }
-    else { pv.innerHTML = ''; pv.classList.add('hidden'); }
-  }
+  if(pv){ pv.innerHTML = pickerPreviewCard(); pv.classList.remove('hidden'); }
   if(ti) ti.textContent = card ? 'Choisis une couleur pour ton Joker' : 'Choisis une couleur';
+  if(pv) pv.dataset.card = card ? card.id : '';
+  if(card) pv.dataset.card = card.id; else if(pv) delete pv.dataset.card;
+  setPickerPreview('');
   $('#btnCancelColor').classList.toggle('hidden', !colorPendingCard);
   $('#colorPicker').classList.remove('hidden');
   pickerOpen = true;
 }
 function closeColorPicker(){
   $('#colorPicker').classList.add('hidden');
+  setPickerPreview('');
   colorPendingCard = null; pickerOpen = false;
 }
 function cancelSelection(){
@@ -1656,8 +2001,8 @@ function openSwapPicker(){
   const list = v.players.map((p,i)=>({p,i})).filter(x=>x.p.id!==v.myId);
   $('#swapList').innerHTML = list.map(x=>{
     const cnt = v.counts[x.p.id] != null ? v.counts[x.p.id] : 0;
-    const av = rules.teams ? (x.i%2 ? '#1e5fe0' : '#e8293f') : AV_COLORS[x.i%AV_COLORS.length];
-    return '<button type="button" class="swap-pick" data-pid="'+esc(x.p.id)+'"><span class="ava" style="--av:'+av+'">'+AV_EMOJI[x.i%AV_EMOJI.length]+'</span><span>'+esc(x.p.name)+'</span>'+(rules.teams?'<span class="team-tag t'+(x.i%2)+'">Éq. '+(x.i%2?'B':'A')+'</span>':'')+'<span class="cnt">'+cnt+' carte'+(cnt>1?'s':'')+'</span></button>';
+    const ava = avatarFor(x.p, x.i, rules);
+    return '<button type="button" class="swap-pick" data-pid="'+esc(x.p.id)+'"><span class="ava" style="--av:'+ava.col+'">'+ava.em+'</span><span>'+esc(x.p.name)+'</span>'+(rules.teams?'<span class="team-tag t'+(x.i%2)+'">Éq. '+(x.i%2?'B':'A')+'</span>':'')+'<span class="cnt">'+cnt+' carte'+(cnt>1?'s':'')+'</span></button>';
   }).join('');
   $('#swapPicker').classList.remove('hidden');
   swapOpen = true;
@@ -1749,7 +2094,7 @@ function startSolo(n){
   appMode = 'solo'; clearTimeout(solo.timer);
   const rules = cleanRules(getSoloRules());
   if(rules.teams) n = 3;
-  const all = [{id:'me',name:'Toi',isBot:false},{id:'b0',name:'Lulu',isBot:true},{id:'b1',name:'Max',isBot:true},{id:'b2',name:'Zoé',isBot:true}];
+  const all = [{id:'me',name:'Toi',isBot:false,av:myAvatar,col:myColor},{id:'b0',name:'Lulu',isBot:true},{id:'b1',name:'Max',isBot:true},{id:'b2',name:'Zoé',isBot:true}];
   const players = all.slice(0, 1+n);
   solo.state = newRound(players, {rules, round:1, scores:{}, starter:Math.floor(Math.random()*players.length)});
   gameView = null; lastTopId = null; lastRoundSeen = null; lastMyTurn = false; lastSideSeen = null;
@@ -1777,7 +2122,7 @@ function roundOpts(s){
 }
 function soloRestart(){
   const s = solo.state; if(!s) return;
-  const players = s.players.map(p=>({id:p.id,name:p.name,isBot:p.isBot}));
+  const players = s.players.map(p=>({id:p.id,name:p.name,isBot:p.isBot,av:p.av||'',col:p.col||''}));
   solo.state = newRound(players, roundOpts(s));
   lastTopId = null; lastSideSeen = null; selectedCardId = null; closeColorPicker(); closeSwapPicker();
   renderSoloState([]);
@@ -1956,7 +2301,7 @@ function renderLobbyNow(){
       html += '<div class="plrow empty"><div class="ava empty">＋</div><span>Place libre</span></div>';
       continue;
     }
-    const av = rules.teams ? (i%2 ? '#1e5fe0' : '#e8293f') : AV_COLORS[i%AV_COLORS.length];
+    const ava = p.bot ? {em:'🤖', col:'#5a6199'} : avatarFor(p, i, rules);
     let tags = '';
     if(rules.teams) tags += '<span class="team-tag t'+(i%2)+'">Éq. '+(i%2?'B':'A')+'</span>';
     if(p.bot) tags += '<span class="tag bot">🤖 IA</span>';
@@ -1968,7 +2313,7 @@ function renderLobbyNow(){
       if(p.absent && !p.bot) acts += '<button type="button" class="mini-btn bot" data-act="bot" data-pid="'+esc(p.id)+'" title="Remplacer ce joueur par un bot">🤖 Bot</button>';
       acts += '<button type="button" class="mini-btn kick" data-act="kick" data-pid="'+esc(p.id)+'" title="'+(p.bot?'Retirer ce bot':'Expulser ce joueur')+'" aria-label="'+(p.bot?'Retirer ce bot':'Expulser '+esc(p.name))+'">✖</button>';
     }
-    html += '<div class="plrow'+(p.absent&&!p.bot?' absent':'')+(p.bot?' bot':'')+'"><div class="ava" style="--av:'+(p.bot?'#5a6199':av)+'">'+(p.bot?'🤖':AV_EMOJI[i%AV_EMOJI.length])+'</div><span class="pl-name">'+esc(p.name)+'</span><span class="pl-tags">'+tags+'</span>'+acts+'</div>';
+    html += '<div class="plrow'+(p.absent&&!p.bot?' absent':'')+(p.bot?' bot':'')+'"><div class="ava" style="--av:'+ava.col+'">'+ava.em+'</div><span class="pl-name">'+esc(p.name)+'</span><span class="pl-tags">'+tags+'</span>'+acts+'</div>';
   }
   $('#lobbyPlayers').innerHTML = html;
   const startBtn = $('#btnStart');
@@ -1991,7 +2336,7 @@ function renderLobbyNow(){
   syncChatUI();
 }
 function broadcastLobby(){
-  const payload = {t:'lobby', players: multi.players.map(p=>({id:p.id,name:p.name,isHost:!!p.isHost,bot:!!p.bot,absent:!!p.absent})), code: multi.code, rules: multi.rules};
+  const payload = {t:'lobby', players: multi.players.map(p=>({id:p.id,name:p.name,isHost:!!p.isHost,bot:!!p.bot,absent:!!p.absent,av:p.av||'',col:p.col||''})), code: multi.code, rules: multi.rules};
   for(const k in multi.conns){ try{ if(multi.conns[k].conn.open) multi.conns[k].conn.send(payload); }catch(e){} }
 }
 function hostFail(){
@@ -2012,7 +2357,7 @@ async function hostRoom(){
   cleanupMultiState();
   appMode = 'host'; multi.mode = 'host'; multi.myId = 'host'; multi.name = name;
   multi.rules = cleanRules(null);
-  multi.players = [{id:'host', name, isHost:true, bot:false, absent:false, token:'', peer:''}];
+  multi.players = [{id:'host', name, isHost:true, bot:false, absent:false, token:'', peer:'', av: myAvatar, col: myColor}];
   let tries = 0;
   const create = ()=>{
     const code = genCode();
@@ -2089,6 +2434,9 @@ function handleHello(conn, d){
     if(oldPeer && oldPeer!==conn.peer){ const old = multi.conns[oldPeer]; delete multi.conns[oldPeer]; if(old){ try{ old.conn.close(); }catch(e){} } }
     multi.conns[conn.peer] = {conn, id:lp.id, seen:Date.now()};
     lp.peer = conn.peer; lp.absent = false;
+    const hav = cleanAv(d.av), hcol = cleanCol(d.col);
+    if(hav) lp.av = hav;
+    if(hcol) lp.col = hcol;
     try{ conn.send({t:'joined', id:lp.id, code:multi.code, name:lp.name, resumed:true}); }catch(e){}
     if(multi.started && multi.state){
       const gp = multi.state.players.find(p=>p.id===lp.id);
@@ -2130,7 +2478,7 @@ function handleHello(conn, d){
   if(multi.conns[conn.peer]) return;
   if(multi.players.length >= 6){ refuseConn(conn, 'Salle complète (6 joueurs max)'); return; }
   const id = 'g'+randId(6);
-  const p = {id, name, isHost:false, bot:false, absent:false, token: token || randId(10), peer:conn.peer};
+  const p = {id, name, isHost:false, bot:false, absent:false, token: token || randId(10), peer:conn.peer, av: cleanAv(d.av), col: cleanCol(d.col)};
   multi.conns[conn.peer] = {conn, id, seen: Date.now()};
   multi.players.push(p);
   try{ conn.send({t:'joined', id, code:multi.code, name}); }catch(e){}
@@ -2258,7 +2606,7 @@ function hostStart(){
   multi.started = true;
   multi.rules = rules;
   multi.lastChat = 0;
-  multi.state = newRound(multi.players.map(p=>({id:p.id,name:p.name,isBot:!!p.bot})), {rules, round:1, scores:{}, starter:Math.floor(Math.random()*multi.players.length)});
+  multi.state = newRound(multi.players.map(p=>({id:p.id,name:p.name,isBot:!!p.bot,av:p.av||'',col:p.col||''})), {rules, round:1, scores:{}, starter:Math.floor(Math.random()*multi.players.length)});
   gameView = null; lastTopId = null; lastRoundSeen = null; lastMyTurn = false; lastSideSeen = null;
   hideResult(); closeColorPicker(); closeSwapPicker();
   show('game');
@@ -2266,7 +2614,7 @@ function hostStart(){
 }
 function hostRestart(){
   const s = multi.state; if(!s) return;
-  const players = s.players.map(p=>({id:p.id,name:p.name,isBot:p.isBot}));
+  const players = s.players.map(p=>({id:p.id,name:p.name,isBot:p.isBot,av:p.av||'',col:p.col||''}));
   multi.state = newRound(players, roundOpts(s));
   lastTopId = null; lastSideSeen = null; selectedCardId = null; closeColorPicker(); closeSwapPicker();
   hideResult();
@@ -2386,7 +2734,7 @@ async function joinRoom(opts){
     if(multi.peer !== peer || multi.gDead) return;
     const conn = peer.connect('rxuno1-'+code, {reliable:true});
     multi.conn = conn;
-    conn.on('open', ()=>{ if(multi.conn===conn && !multi.gDead){ try{ conn.send({t:'hello', name, token}); }catch(e){} } });
+    conn.on('open', ()=>{ if(multi.conn===conn && !multi.gDead){ try{ conn.send({t:'hello', name, token, av: myAvatar, col: myColor}); }catch(e){} } });
     conn.on('data', d=>{ if(multi.conn===conn && !multi.gDead && d && typeof d==='object'){ multi.hostSeen = Date.now(); if(d.t!=='ping') onGuestData(d); } });
     conn.on('close', ()=>{
       if(multi.conn !== conn || multi.gDead) return;
@@ -2473,7 +2821,7 @@ async function tryConnectAgain(info){
     if(!multi.reconnecting || multi.rejoin !== info || appMode!=='guest'){ clearTimeout(to); next(); return; }
     const conn = peer.connect('rxuno1-'+info.code, {reliable:true});
     multi.conn = conn;
-    conn.on('open', ()=>{ if(!settled && multi.conn===conn){ try{ conn.send({t:'hello', name:info.name, token:info.token}); }catch(e){} } });
+    conn.on('open', ()=>{ if(!settled && multi.conn===conn){ try{ conn.send({t:'hello', name:info.name, token:info.token, av: myAvatar, col: myColor}); }catch(e){} } });
     conn.on('data', d=>{
       if(!d || typeof d!=='object' || multi.conn !== conn) return;
       multi.hostSeen = Date.now();
@@ -2679,6 +3027,56 @@ function selectBotsChip(n){
   document.querySelectorAll('.chip[data-bots]').forEach(c=>c.classList.toggle('active', parseInt(c.getAttribute('data-bots'),10) === n));
 }
 
+/* ===== PERSONNALISATION (LOT 5) ===== */
+function applyLook(){
+  const b = document.body;
+  b.dataset.theme = myTheme;
+  b.dataset.back = myBack;
+  b.classList.toggle('day', myDay === 'jour');
+}
+function syncPersoUI(){
+  document.querySelectorAll('#persoAvatars .av-pick').forEach(x=>x.classList.toggle('active', x.getAttribute('data-v') === myAvatar));
+  document.querySelectorAll('#persoColors .col-pick').forEach(x=>x.classList.toggle('active', x.getAttribute('data-v') === myColor));
+  document.querySelectorAll('#persoThemes .theme-pick').forEach(x=>x.classList.toggle('active', x.getAttribute('data-v') === myTheme));
+  document.querySelectorAll('#persoBacks .back-pick').forEach(x=>x.classList.toggle('active', x.getAttribute('data-v') === myBack));
+  document.querySelectorAll('#persoDay button').forEach(x=>x.classList.toggle('active', x.getAttribute('data-v') === myDay));
+  const pv = $('#persoAvPrev'); if(pv){ pv.style.setProperty('--av', myColor); pv.textContent = myAvatar; }
+}
+function buildPerso(){
+  const av = $('#persoAvatars');
+  if(av && !av.dataset.built){
+    av.innerHTML = AV_EMOJI.map(e=>'<button type="button" class="av-pick" data-v="'+e+'" aria-label="Avatar '+e+'">'+e+'</button>').join('');
+    av.dataset.built = '1';
+    av.addEventListener('click', e=>{ const b = e.target.closest('.av-pick'); if(!b) return; myAvatar = b.getAttribute('data-v'); store.set('uno.avatar', myAvatar); syncPersoUI(); });
+  }
+  const co = $('#persoColors');
+  if(co && !co.dataset.built){
+    co.innerHTML = AV_COLORS.map(c=>'<button type="button" class="col-pick" data-v="'+c+'" style="--c:'+c+'" aria-label="Couleur '+c+'"></button>').join('');
+    co.dataset.built = '1';
+    co.addEventListener('click', e=>{ const b = e.target.closest('.col-pick'); if(!b) return; myColor = b.getAttribute('data-v'); store.set('uno.color', myColor); syncPersoUI(); });
+  }
+  const th = $('#persoThemes');
+  if(th && !th.dataset.built){
+    th.innerHTML = THEMES.map(t=>'<button type="button" class="theme-pick" data-v="'+t+'" style="--t1:'+THEME_SW[t][0]+';--t2:'+THEME_SW[t][1]+'"><i></i><span>'+THEME_LABEL[t]+'</span></button>').join('');
+    th.dataset.built = '1';
+    th.addEventListener('click', e=>{ const b = e.target.closest('.theme-pick'); if(!b) return; myTheme = b.getAttribute('data-v'); store.set('uno.theme', myTheme); applyLook(); syncPersoUI(); });
+  }
+  const bk = $('#persoBacks');
+  if(bk && !bk.dataset.built){
+    bk.innerHTML = CARD_BACKS.map(k=>'<button type="button" class="back-pick" data-v="'+k+'" aria-label="'+CARD_BACK_LABEL[k]+'"><div class="card back bk-'+k+'"><span class="logo-mini">UNO</span></div><span>'+CARD_BACK_LABEL[k]+'</span></button>').join('');
+    bk.dataset.built = '1';
+    bk.addEventListener('click', e=>{ const b = e.target.closest('.back-pick'); if(!b) return; myBack = b.getAttribute('data-v'); store.set('uno.back', myBack); applyLook(); syncPersoUI(); });
+  }
+  const dy = $('#persoDay');
+  if(dy && !dy.dataset.built){
+    dy.dataset.built = '1';
+    dy.addEventListener('click', e=>{ const b = e.target.closest('button[data-v]'); if(!b) return; myDay = b.getAttribute('data-v'); store.set('uno.daynight', myDay); applyLook(); syncPersoUI(); });
+  }
+  syncPersoUI();
+}
+function openPerso(){ buildPerso(); $('#perso').classList.remove('hidden'); }
+function closePerso(){ $('#perso').classList.add('hidden'); }
+
 /* ===== LIAISONS UI ===== */
 function bind(){
   document.querySelectorAll('.chip[data-bots]').forEach(ch=>{
@@ -2699,6 +3097,9 @@ function bind(){
 
   $('#btnOptions').addEventListener('click', ()=>openOptions('solo'));
   $('#btnRoomOpts').addEventListener('click', ()=>openOptions('host'));
+  $('#btnPerso').addEventListener('click', openPerso);
+  $('#persoOk').addEventListener('click', closePerso);
+  $('#perso').addEventListener('click', e=>{ if(e.target===$('#perso')) closePerso(); });
   $('#optOk').addEventListener('click', ()=>closeOptions(true));
   $('#options').addEventListener('click', e=>{ if(e.target===$('#options')) closeOptions(false); });
   const bindChk = (id, key)=>{ const el = $(id); if(el) el.addEventListener('change', ()=>{ if(optDraft) optDraft[key] = el.checked; }); };
@@ -2786,7 +3187,11 @@ function bind(){
 
   document.querySelectorAll('.color-pick').forEach(b=>{
     b.addEventListener('click', ()=>onColorPick(b.getAttribute('data-color')));
+    b.addEventListener('mouseenter', ()=>setPickerPreview(b.getAttribute('data-color')));
+    b.addEventListener('focus', ()=>setPickerPreview(b.getAttribute('data-color')));
   });
+  const cgP = document.querySelector('#colorPicker .color-grid');
+  if(cgP) cgP.addEventListener('mouseleave', ()=>setPickerPreview(''));
   $('#btnCancelColor').addEventListener('click', ()=>{
     if(colorPendingCard) cancelSelection(); else closeColorPicker();
   });
@@ -2815,6 +3220,8 @@ function bind(){
 
 /* ===== DEMARRAGE ===== */
 bind();
+buildPerso();
+applyLook();
 const vl = $('#verLabel'); if(vl) vl.textContent = 'v' + UNO_VERSION;
 const ni = $('#nameInput'); if(ni) ni.value = myName || '';
 syncSoundUI();
