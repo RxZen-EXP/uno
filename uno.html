@@ -139,13 +139,27 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 #table::before{content:"";position:absolute;left:50%;top:50%;width:min(80vw,600px);height:min(44vh,300px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.11),rgba(8,10,34,.45) 72%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),inset 0 10px 34px rgba(0,0,0,.38),0 0 70px rgba(0,0,0,.28);pointer-events:none}
 #table::after{content:"";position:absolute;left:50%;top:50%;width:min(72vw,540px);height:min(38vh,262px);transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,255,255,.12);pointer-events:none}
 #table > *{position:relative;z-index:1}
+#table > .dir-ring{position:absolute;left:50%;top:50%;width:min(74vmin,420px);height:min(74vmin,420px);margin:0;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed rgba(255,216,74,.22);pointer-events:none;z-index:0;animation:dirSpin 9s linear infinite;opacity:.9;--R:calc(min(74vmin,420px) / -2);--flip:0deg}
+#table.rev > .dir-ring{animation-direction:reverse}
+#table.rev > .dir-ring span{--flip:180deg}
+.dir-ring span{position:absolute;left:50%;top:50%;width:1.7rem;height:1.7rem;margin:-.85rem;display:grid;place-items:center;font-size:1.35rem;line-height:1;color:#ffe06a;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 12px rgba(255,224,106,.55);transform:rotate(var(--a,0deg)) translateY(var(--R)) rotate(var(--flip,0deg))}
+.dir-ring span:nth-child(1){--a:0deg}
+.dir-ring span:nth-child(2){--a:90deg}
+.dir-ring span:nth-child(3){--a:180deg}
+.dir-ring span:nth-child(4){--a:270deg}
+.dir-ring span:nth-child(5){--a:45deg}
+.dir-ring span:nth-child(6){--a:135deg}
+.dir-ring span:nth-child(7){--a:225deg}
+.dir-ring span:nth-child(8){--a:315deg}
+@keyframes dirSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .pile-wrap,.discard-wrap{display:flex;flex-direction:column;align-items:center;gap:.4rem;position:relative}
 .pile-lbl{font-size:.8rem;font-weight:700;color:#c3c9f5;letter-spacing:.05em;text-transform:uppercase}
 #deckPile{position:relative;cursor:pointer;transition:transform .15s}
 #deckPile.can-draw{animation:deckPulse 1.2s ease-in-out infinite}
 #deckPile.can-draw:hover{transform:translateY(-6px) rotate(-3deg)}
 @keyframes deckPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(255,224,106,0))}50%{filter:drop-shadow(0 0 14px rgba(255,224,106,.95))}}
-.deck-count{position:absolute;right:-10px;bottom:-8px;background:#ffc61a;color:#3a2a00;font-weight:800;font-size:.82rem;min-width:1.9em;height:1.9em;border-radius:999px;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.3);padding:0 .3em;z-index:3}
+.deck-count{position:absolute;right:-14px;bottom:-10px;background:linear-gradient(180deg,#ffe06a,#ffb300);color:#2b1c00;font-weight:800;font-size:1.02rem;min-width:2.1em;height:2.1em;border-radius:999px;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.32),0 0 0 2px rgba(255,255,255,.85);padding:0 .35em;z-index:3}
+.deck-count.low{background:linear-gradient(180deg,#ff5d6c,#d81f35);color:#fff;animation:pulse 1s infinite}
 .discard-pile{position:relative}
 .discard-pile .ghost{position:absolute;left:0;top:0;z-index:1}
 .discard-pile .ghost.g1{transform:rotate(-14deg) translate(-6px,4px);filter:brightness(.7)}
@@ -176,7 +190,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .card.back .logo-mini{position:relative;z-index:1;font-weight:800;font-style:italic;transform:rotate(-24deg);color:#ffc61a;-webkit-text-stroke:.06em #fff;paint-order:stroke fill;font-size:calc(var(--cw)*.27);letter-spacing:.02em;line-height:1}
 #deckPile .card,#discardPile .card{--cw:clamp(76px,13vmin,110px)}
 .my-area{position:relative;z-index:3;background:linear-gradient(180deg,transparent,rgba(5,7,24,.42));border-radius:30px 30px 0 0}
-.my-row{display:flex;justify-content:center;align-items:center;gap:.8rem;min-height:2.6rem;padding:0 .8rem;position:relative}
+.my-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.5rem .6rem;min-height:2.6rem;padding:0 .8rem;position:relative}
 .me-bubble{display:flex;align-items:center;gap:.45rem;font-weight:800;font-size:.9rem;background:rgba(255,255,255,.09);border-radius:999px;padding:.2rem .7rem .2rem .25rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
 .me-bubble .ava{width:1.8rem;height:1.8rem;font-size:1rem}
 .me-bubble.active{box-shadow:0 0 0 3px #ffc61a}
@@ -239,11 +253,48 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .sound-bar input[type=range]:focus{box-shadow:none}
 .sound-bar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.35),0 0 0 3px rgba(255,198,26,.85);cursor:pointer}
 .sound-bar input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.35),0 0 0 3px rgba(255,198,26,.85);cursor:pointer}
-.dir-badge{width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);color:#ffd84a;margin-left:.3rem;line-height:1}
+.dir-badge{display:inline-flex;align-items:center;gap:.28rem;border-radius:999px;padding:.16em .6em .16em .32em;font-weight:800;font-size:.76rem;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);color:#ffd84a;margin-left:.3rem;line-height:1;white-space:nowrap}
+.dir-badge .db-ico{display:inline-block;font-size:1.15rem;line-height:1;animation:dirSpinIco 2.6s linear infinite}
+.dir-badge.rev .db-ico{animation-direction:reverse}
+@keyframes dirSpinIco{to{transform:rotate(360deg)}}
 .overlay{background:radial-gradient(ellipse at 50% 35%,rgba(40,44,110,.55),rgba(5,7,24,.78))}
 .result-card::before{content:"";position:absolute;left:50%;top:-70px;width:280px;height:170px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,198,26,.5),transparent 70%);pointer-events:none}
 .result-title{text-shadow:0 4px 0 rgba(0,0,0,.3),0 0 26px rgba(255,198,26,.35)}
 .color-pick{box-shadow:0 6px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35),inset 0 0 0 3px rgba(255,255,255,.28)}
+/* ===== LOT 2 : CONFORT DE JEU ===== */
+#hand .card.sel{transform:translateY(-24px) scale(1.08);z-index:9;filter:none;opacity:1;animation:none;box-shadow:0 0 0 4px #fff,0 0 0 7px #ffc61a,0 14px 28px rgba(0,0,0,.5)}
+.card-actions{display:flex;align-items:center;gap:.45rem}
+#scr-game.selecting .tool-btn,#scr-game.selecting .me-bubble{display:none}
+.my-row{z-index:5}
+.tool-btn{font-size:.82rem;padding:.42em .78em;display:inline-flex;align-items:center;gap:.3em}
+#btnBig{font-size:.95rem;padding:.34em .6em}
+.tool-btn.active{background:linear-gradient(180deg,#ffe06a,#ffb300);color:#2b1c00;box-shadow:0 4px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,255,255,.4)}
+#btnLog{font-size:.95rem;padding:.42em .7em}
+#btnLog.active{background:linear-gradient(180deg,#ffe06a,#ffb300);color:#2b1c00}
+#scr-game.big-hand #hand{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:.9rem 1rem .7rem;-webkit-overflow-scrolling:touch;scrollbar-width:thin;min-height:calc(clamp(88px,13vmin,126px)*1.5 + 1.3rem)}
+#scr-game.big-hand #hand .card{--cw:clamp(88px,13vmin,126px);margin-left:10px}
+#scr-game.big-hand #hand .card:first-child{margin-left:auto}
+#scr-game.big-hand #hand .card:last-child{margin-right:auto}
+#scr-game.big-hand #hand .card.playable:hover{transform:scale(1.08)}
+#scr-game.big-hand #hand .card.sel{transform:translateY(-12px) scale(1.06)}
+#scr-game.big-hand #hand::-webkit-scrollbar{height:6px}
+#scr-game.big-hand #hand::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:999px}
+#scr-game.big-hand #hand::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:999px}
+.log-panel{position:fixed;right:.7rem;top:4.4rem;z-index:40;width:min(270px,80vw);max-height:52vh;display:flex;flex-direction:column;background:rgba(14,17,46,.94);backdrop-filter:blur(8px);border-radius:20px;padding:.65rem .75rem .75rem;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.14);animation:popIn .22s cubic-bezier(.2,1.3,.4,1) both}
+.log-head{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:.4rem;font-size:1rem}
+.log-x{width:1.8rem;height:1.8rem;border-radius:50%;background:rgba(255,255,255,.14);font-size:.85rem;display:grid;place-items:center}
+.log-list{list-style:none;margin:0;padding:0;overflow:auto;display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;font-weight:600;line-height:1.25;color:#dfe3ff}
+.log-item{padding:.28em .55em;border-radius:10px;background:rgba(255,255,255,.06);border-left:3px solid rgba(255,255,255,.25)}
+.log-item.play{border-left-color:#4f93ff}
+.log-item.draw{border-left-color:#9aa3d8}
+.log-item.uno{border-left-color:#ffc61a;color:#ffe06a}
+.log-item.warn{border-left-color:#ff5d6c;color:#ffb3ba}
+.log-item.sys{border-left-color:#b26bff;color:#e2ccff}
+.log-item.color{border-left-color:#27c26c}
+.log-item.win{border-left-color:#ffc61a;color:#ffe06a;font-weight:800}
+.log-item.head{background:none;border:none;text-align:center;color:#ffd84a;font-weight:800;text-transform:uppercase;font-size:.74rem;letter-spacing:.08em;padding:.1em 0}
+.picker-preview{display:flex;justify-content:center;margin:0 0 1rem}
+.picker-preview .card{--cw:80px;box-shadow:0 0 0 3px #ffe06a,0 10px 24px rgba(0,0,0,.45)}
 @media (max-width:620px){#banner{top:58px}.toasts{top:108px}}
 @media (max-width:560px){
   .game-top{gap:.4rem}
@@ -260,6 +311,8 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
   #hand .card{--cw:clamp(46px,11vh,70px)}
   #deckPile .card,#discardPile .card{--cw:clamp(58px,17vh,86px)}
   #hand{min-height:auto;padding-top:.5rem}
+  #scr-game.big-hand #hand{min-height:auto}
+  #scr-game.big-hand #hand .card{--cw:clamp(64px,15vh,92px)}
   .my-row{min-height:2rem}
   .opp{padding:.25rem .55rem .25rem .3rem}
   .opp .ava{width:2rem;height:2rem;font-size:1.15rem}
@@ -342,40 +395,53 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
     <header class="game-top">
       <span class="pill" id="roundLabel">Manche 1</span>
       <span class="pill" id="turnBar">…</span>
+      <button id="btnLog" class="btn ghost small" type="button" title="Journal des coups" aria-label="Journal des coups" aria-expanded="false">📜</button>
       <button id="btnQuit" class="btn ghost small">Quitter</button>
     </header>
     <div id="opps" class="opps"></div>
     <div id="table">
+      <div id="dirRing" class="dir-ring" aria-hidden="true"><span>➤</span><span>➤</span><span>➤</span><span>➤</span><span>➤</span><span>➤</span><span>➤</span><span>➤</span></div>
       <div class="pile-wrap">
         <div id="deckPile" role="button" tabindex="0" aria-label="Pioche"></div>
         <span class="pile-lbl" id="deckLbl">Pioche</span>
       </div>
       <div class="discard-wrap">
         <div id="discardPile" class="discard-pile"></div>
-        <div class="orb-row"><span id="colorOrb" class="color-orb"></span><span id="colorLbl">Couleur</span><span id="dirBadge" class="dir-badge" title="Sens du jeu">↻</span></div>
+        <div class="orb-row"><span id="colorOrb" class="color-orb"></span><span id="colorLbl">Couleur</span><span id="dirBadge" class="dir-badge" title="Sens du jeu"><span class="db-ico" aria-hidden="true">↻</span><span id="dirTxt">Horaire</span></span></div>
       </div>
     </div>
     <div class="my-area">
       <div class="my-row">
+        <button id="btnSort" class="btn ghost small tool-btn" type="button" title="Changer le tri de la main">🔀 <span id="sortLbl">Couleur</span></button>
         <div class="me-bubble" id="meBubble"></div>
+        <button id="btnBig" class="btn ghost small tool-btn" type="button" title="Agrandir les cartes" aria-label="Agrandir les cartes" aria-pressed="false">🔍</button>
         <button id="btnPass" class="btn yellow small hidden">Passer</button>
         <button id="btnUno" class="btn uno-btn hidden">UNO !</button>
+        <div id="cardActions" class="card-actions hidden">
+          <button id="btnPlaySel" class="btn green small" type="button">Jouer</button>
+          <button id="btnCancelSel" class="btn ghost small" type="button">Annuler</button>
+        </div>
       </div>
       <div id="hand" class="hand"></div>
     </div>
+    <aside id="logPanel" class="log-panel hidden" aria-label="Journal des coups">
+      <div class="log-head"><span>📜 Journal</span><button id="btnLogClose" class="log-x" type="button" aria-label="Fermer le journal">✕</button></div>
+      <ol id="logList" class="log-list"></ol>
+    </aside>
   </section>
 </main>
 
 <div id="colorPicker" class="overlay hidden">
   <div class="color-card">
-    <h3>Choisis une couleur</h3>
+    <h3 id="pickerTitle">Choisis une couleur</h3>
+    <div id="pickerPreview" class="picker-preview hidden"></div>
     <div class="color-grid">
       <button class="color-pick red" data-color="red">Rouge</button>
       <button class="color-pick yellow" data-color="yellow">Jaune</button>
       <button class="color-pick green" data-color="green">Vert</button>
       <button class="color-pick blue" data-color="blue">Bleu</button>
     </div>
-    <button id="btnCancelColor" class="btn ghost small hidden">Annuler</button>
+    <button id="btnCancelColor" class="btn ghost small hidden" type="button">Annuler</button>
   </div>
 </div>
 
@@ -415,8 +481,8 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 (function(){
 'use strict';
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.1.0';
-const UNO_SELF_HASH = 'ab7e6d34-1wde';
+const UNO_VERSION = '1.2.0';
+const UNO_SELF_HASH = '48aeb260-25pf';
 const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
 const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
 function b64Utf8(b64){
@@ -880,6 +946,12 @@ let colorPendingCard = null;
 let lastResultKey = '';
 let lastRoundSeen = null;
 let lastMyTurn = false;
+let selectedCardId = null;
+let handSort = store.get('uno.sort') || 'color';
+if(['color','value','none'].indexOf(handSort) < 0) handSort = 'color';
+let bigHand = store.get('uno.bigHand') === '1';
+let gameLog = [];
+let logOpen = false;
 let myName = store.get('uno.name') || '';
 const solo = {state:null, timer:null};
 const multi = {mode:null, peer:null, conn:null, conns:{}, code:'', players:[], state:null, started:false, busy:false, timer:null, myId:'host', name:''};
@@ -900,6 +972,54 @@ function cardSort(a,b){
   const va = typeof a.value==='number' ? a.value : VAL_ORD[a.value];
   const vb = typeof b.value==='number' ? b.value : VAL_ORD[b.value];
   return va-vb;
+}
+const SORT_MODES = ['color','value','none'];
+const SORT_LABEL = {color:'Couleur', value:'Valeur', none:'Reçu'};
+const VAL_SORT = {skip:10, rev:11, '+2':12, wild:13, '+4':14};
+function sortHand(hand){
+  const arr = hand.slice();
+  if(handSort==='none') return arr;
+  if(handSort==='value'){
+    const vo = c => typeof c.value==='number' ? c.value : VAL_SORT[c.value];
+    return arr.sort((a,b)=> (vo(a)-vo(b)) || (COL_ORD[a.color]-COL_ORD[b.color]));
+  }
+  return arr.sort(cardSort);
+}
+function updateSortBtn(){
+  const l = $('#sortLbl'); if(l) l.textContent = SORT_LABEL[handSort];
+  const b = $('#btnSort'); if(b) b.title = 'Tri de la main : '+SORT_LABEL[handSort].toLowerCase()+' (cliquer pour changer)';
+}
+function cycleSort(){
+  handSort = SORT_MODES[(SORT_MODES.indexOf(handSort)+1) % SORT_MODES.length];
+  store.set('uno.sort', handSort);
+  updateSortBtn();
+  if(screen==='game' && gameView){ selectedCardId = null; renderGame(gameView, []); }
+  toast('Tri de la main : '+SORT_LABEL[handSort].toLowerCase());
+}
+function applyBigHand(){
+  const g = $('#scr-game'); if(g) g.classList.toggle('big-hand', bigHand);
+  const b = $('#btnBig');
+  if(b){ b.classList.toggle('active', bigHand); b.setAttribute('aria-pressed', bigHand ? 'true' : 'false'); b.title = bigHand ? 'Taille normale des cartes' : 'Agrandir les cartes'; }
+  if(screen==='game') layoutHand();
+}
+function addLog(txt, kind){
+  gameLog.push({txt:String(txt), kind:kind || 'sys'});
+  if(gameLog.length > 40) gameLog.shift();
+  if(logOpen) renderLog();
+}
+function renderLog(){
+  const el = $('#logList'); if(!el) return;
+  el.innerHTML = gameLog.length
+    ? gameLog.map(x=>'<li class="log-item '+x.kind+'">'+esc(x.txt)+'</li>').join('')
+    : '<li class="log-item">Aucun coup pour le moment.</li>';
+  el.scrollTop = el.scrollHeight;
+}
+function toggleLog(force){
+  logOpen = force===undefined ? !logOpen : !!force;
+  const p = $('#logPanel'), b = $('#btnLog');
+  if(p) p.classList.toggle('hidden', !logOpen);
+  if(b){ b.classList.toggle('active', logOpen); b.setAttribute('aria-expanded', logOpen ? 'true' : 'false'); }
+  if(logOpen) renderLog();
 }
 function glyph(v){ if(v==='skip') return '⊘'; if(v==='rev') return '⇄'; return String(v); }
 function cardFace(c, extra){
@@ -922,6 +1042,7 @@ function layoutHand(){
   const el = $('#hand'); if(!el) return;
   const cards = Array.from(el.children); const n = cards.length; if(!n) return;
   cards.forEach(c=>{ c.style.marginLeft = ''; });
+  if(bigHand) return;
   const avail = el.clientWidth - 20;
   const cw = cards[0].offsetWidth || 70;
   const gap = 8;
@@ -938,14 +1059,15 @@ function handleEvents(ev, v){
   for(const e of ev){
     if(e.type==='play'){
       toast(nameOf(e.pid)+' joue : '+cardName(e.card));
+      addLog(nameOf(e.pid)+' joue '+cardName(e.card), 'play');
       Sound.sfx(e.card.value==='skip' ? 'skip' : e.card.value==='rev' ? 'reverse' : 'play');
     }
-    else if(e.type==='draw'){ toast(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte'); Sound.sfx('draw'); }
-    else if(e.type==='uno'){ toast(nameOf(e.pid)+' dit UNO !', 'uno'); Sound.sfx('uno'); }
-    else if(e.type==='penalty'){ toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn'); Sound.sfx('penalty'); }
-    else if(e.type==='msg') toast(e.txt);
-    else if(e.type==='color') Sound.sfx('color');
-    else if(e.type==='win') Sound.sfx(e.pid===v.myId ? 'win' : 'lose');
+    else if(e.type==='draw'){ toast(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte'); addLog(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte', 'draw'); Sound.sfx('draw'); }
+    else if(e.type==='uno'){ toast(nameOf(e.pid)+' dit UNO !', 'uno'); addLog(nameOf(e.pid)+' dit UNO !', 'uno'); Sound.sfx('uno'); }
+    else if(e.type==='penalty'){ toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn'); addLog(nameOf(e.pid)+' oublie UNO : +2 cartes', 'warn'); Sound.sfx('penalty'); }
+    else if(e.type==='msg'){ toast(e.txt); addLog(e.txt, 'sys'); }
+    else if(e.type==='color'){ Sound.sfx('color'); addLog('Couleur : '+COLOR_FR[e.color], 'color'); }
+    else if(e.type==='win'){ Sound.sfx(e.pid===v.myId ? 'win' : 'lose'); addLog(nameOf(e.pid)+' gagne la manche (+'+e.pts+' pts)', 'win'); }
   }
 }
 function renderGame(v, ev){
@@ -954,7 +1076,7 @@ function renderGame(v, ev){
   const me = v.myId;
   const curP = v.players[v.current];
   const myTurn = v.phase!=='gameover' && !!curP && curP.id===me;
-  if(v.round !== lastRoundSeen){ lastRoundSeen = v.round; Sound.sfx('deal'); }
+  if(v.round !== lastRoundSeen){ lastRoundSeen = v.round; selectedCardId = null; gameLog = []; addLog('Manche '+v.round, 'head'); Sound.sfx('deal'); }
   const playableIds = new Set();
   if(myTurn && v.phase==='play'){
     for(const c of v.myHand){
@@ -962,10 +1084,11 @@ function renderGame(v, ev){
       else if(canPlayView(v,c)) playableIds.add(c.id);
     }
   }
+  if(selectedCardId && !playableIds.has(selectedCardId)) selectedCardId = null;
   $('#roundLabel').textContent = 'Manche '+v.round;
   let tt;
   if(v.phase==='gameover') tt = 'Manche terminée';
-  else if(myTurn) tt = v.phase==='chooseColor' ? 'Choisis une couleur' : (v.hasDrawn ? 'Joue la carte piochée… ou passe' : 'À toi de jouer !');
+  else if(myTurn) tt = v.phase==='chooseColor' ? 'Choisis une couleur' : (selectedCardId ? 'Valide ou annule ta carte' : (v.hasDrawn ? 'Joue la carte piochée… ou passe' : 'À toi de jouer !'));
   else tt = 'Tour de '+(curP ? curP.name : '…')+'…';
   const tb = $('#turnBar'); tb.textContent = tt; tb.classList.toggle('me', !!myTurn && v.phase!=='gameover');
 
@@ -988,8 +1111,9 @@ function renderGame(v, ev){
   const deck = $('#deckPile');
   const canDraw = myTurn && v.phase==='play' && !v.hasDrawn;
   deck.classList.toggle('can-draw', canDraw);
-  deck.innerHTML = '<div class="card back"><span class="logo-mini">UNO</span></div><span class="deck-count">'+v.deckCount+'</span>';
-  $('#deckLbl').textContent = canDraw ? 'Piocher' : 'Pioche';
+  deck.innerHTML = '<div class="card back"><span class="logo-mini">UNO</span></div><span class="deck-count'+(v.deckCount<=5?' low':'')+'">'+v.deckCount+'</span>';
+  $('#deckLbl').textContent = (canDraw ? 'Piocher' : 'Pioche') + ' · ' + v.deckCount + ' carte' + (v.deckCount>1 ? 's' : '');
+  deck.setAttribute('aria-label', 'Pioche : '+v.deckCount+' carte'+(v.deckCount>1?'s':''));
 
   const top = v.top;
   const disc = $('#discardPile');
@@ -1001,7 +1125,8 @@ function renderGame(v, ev){
   if(v.activeColor){ orb.style.setProperty('--orb', COLOR_HEX[v.activeColor]); orb.textContent=''; $('#colorLbl').textContent = COLOR_FR[v.activeColor]; }
   else { orb.style.setProperty('--orb', '#4a4f8a'); orb.textContent='?'; $('#colorLbl').textContent = 'Couleur'; }
   const db = $('#dirBadge');
-  if(db){ db.textContent = v.dir === 1 ? '↻' : '↺'; db.title = v.dir === 1 ? 'Sens horaire' : 'Sens anti-horaire'; }
+  if(db){ const ico = db.querySelector('.db-ico'); if(ico) ico.textContent = v.dir === 1 ? '↻' : '↺'; const dt = $('#dirTxt'); if(dt) dt.textContent = v.dir === 1 ? 'Horaire' : 'Anti-horaire'; db.classList.toggle('rev', v.dir !== 1); db.title = v.dir === 1 ? 'Sens du jeu : horaire (flèches qui tournent)' : 'Sens du jeu : anti-horaire (flèches qui tournent à l\'envers)'; }
+  const tableEl = $('#table'); if(tableEl) tableEl.classList.toggle('rev', v.dir !== 1);
 
   const mi = v.players.findIndex(p=>p.id===me);
   const myCnt = v.counts[me] != null ? v.counts[me] : v.myHand.length;
@@ -1012,14 +1137,20 @@ function renderGame(v, ev){
   $('#meBubble').classList.toggle('active', !!myTurn && v.phase!=='gameover');
 
   const handEl = $('#hand');
-  const hand = v.myHand.slice().sort(cardSort);
+  const hand = sortHand(v.myHand);
   handEl.innerHTML = hand.map(c=>{
     const can = playableIds.has(c.id);
     const dim = myTurn && v.phase==='play' && !can;
     const drawn = v.hasDrawn && c.id===v.drawnCardId;
-    return cardFace(c, (can?'playable ':'') + (dim?'dim ':'') + (drawn?'drawn':''));
+    const sel = selectedCardId===c.id;
+    return cardFace(c, (can?'playable ':'') + (dim?'dim ':'') + (drawn?'drawn ':'') + (sel?'sel':''));
   }).join('');
   layoutHand();
+
+  const selActive = !!selectedCardId && playableIds.has(selectedCardId);
+  const ca = $('#cardActions'); if(ca) ca.classList.toggle('hidden', !selActive);
+  const gs = $('#scr-game'); if(gs){ gs.classList.toggle('selecting', selActive); gs.classList.toggle('big-hand', bigHand); }
+  const pb = $('#btnPlaySel'); if(pb) pb.textContent = (selActive && v.myHand.some(c=>c.id===selectedCardId && c.color==='wild')) ? 'Choisir la couleur' : 'Jouer';
 
   $('#btnPass').classList.toggle('hidden', !(myTurn && v.phase==='play' && v.hasDrawn));
   const uno = $('#btnUno');
@@ -1040,7 +1171,7 @@ function renderGame(v, ev){
   if(nowMyTurn && !lastMyTurn) Sound.sfx('turn');
   lastMyTurn = nowMyTurn;
 
-  if(v.phase==='gameover') showResult(v); else hideResult();
+  if(v.phase==='gameover'){ selectedCardId = null; showResult(v); } else hideResult();
 }
 
 function burstConfetti(){
@@ -1084,6 +1215,13 @@ function hideResult(){ const b = $('#result'); if(b){ b.classList.add('hidden');
 
 /* ===== SELECTEUR DE COULEUR ===== */
 function openColorPicker(){
+  const card = colorPendingCard && gameView ? gameView.myHand.find(c=>c.id===colorPendingCard) : null;
+  const pv = $('#pickerPreview'), ti = $('#pickerTitle');
+  if(pv){
+    if(card){ pv.innerHTML = cardFace(card, 'picker-card'); pv.classList.remove('hidden'); }
+    else { pv.innerHTML = ''; pv.classList.add('hidden'); }
+  }
+  if(ti) ti.textContent = card ? 'Choisis une couleur pour ton Joker' : 'Choisis une couleur';
   $('#btnCancelColor').classList.toggle('hidden', !colorPendingCard);
   $('#colorPicker').classList.remove('hidden');
   pickerOpen = true;
@@ -1092,9 +1230,22 @@ function closeColorPicker(){
   $('#colorPicker').classList.add('hidden');
   colorPendingCard = null; pickerOpen = false;
 }
+function cancelSelection(){
+  selectedCardId = null;
+  closeColorPicker();
+  if(screen==='game' && gameView) renderGame(gameView, []);
+}
+function confirmSelection(){
+  const v = gameView; if(!v || !selectedCardId) return;
+  const card = v.myHand.find(c=>c.id===selectedCardId); if(!card) return;
+  if(card.color==='wild'){ colorPendingCard = selectedCardId; openColorPicker(); return; }
+  const id = selectedCardId; selectedCardId = null;
+  sendAction({type:'play', cardId:id});
+}
 function onColorPick(color){
   const pending = colorPendingCard;
   closeColorPicker();
+  selectedCardId = null;
   if(pending) sendAction({type:'play', cardId:pending, color});
   else sendAction({type:'color', color});
 }
@@ -1120,9 +1271,10 @@ function sendAction(a){
 }
 function humanCardClick(id){
   const v = gameView; if(!v) return;
+  if(pickerOpen) return;
   const card = v.myHand.find(c=>c.id===id); if(!card) return;
   if(v.phase!=='play') return;
-  if(v.players[v.current].id!==v.myId){ toast("Ce n'est pas ton tour"); return; }
+  if(!v.players[v.current] || v.players[v.current].id!==v.myId){ toast("Ce n'est pas ton tour"); return; }
   if(v.hasDrawn && card.id!==v.drawnCardId){ toast('Tu dois jouer la carte piochée ou passer'); return; }
   if(!canPlayView(v, card)){
     toast('Carte injouable');
@@ -1130,18 +1282,24 @@ function humanCardClick(id){
     if(el){ el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); }
     return;
   }
-  if(card.color==='wild'){ colorPendingCard = id; openColorPicker(); return; }
-  sendAction({type:'play', cardId:id});
+  if(selectedCardId !== id){
+    selectedCardId = id;
+    renderGame(v, []);
+    return;
+  }
+  confirmSelection();
 }
 function humanDraw(){
   const v = gameView; if(!v || v.phase!=='play') return;
-  if(v.players[v.current].id!==v.myId){ toast("Ce n'est pas ton tour"); return; }
+  if(!v.players[v.current] || v.players[v.current].id!==v.myId){ toast("Ce n'est pas ton tour"); return; }
   if(v.hasDrawn){ toast('Tu as déjà pioché'); return; }
+  selectedCardId = null;
   sendAction({type:'draw'});
 }
 function humanPass(){
   const v = gameView; if(!v) return;
-  if(v.phase!=='play' || !v.hasDrawn || v.players[v.current].id!==v.myId) return;
+  if(v.phase!=='play' || !v.hasDrawn || !v.players[v.current] || v.players[v.current].id!==v.myId) return;
+  selectedCardId = null;
   sendAction({type:'pass'});
 }
 function humanUno(){
@@ -1479,6 +1637,7 @@ function leaveMulti(){
 }
 function quitGame(){
   closeColorPicker(); hideResult();
+  selectedCardId = null; toggleLog(false);
   lastRoundSeen = null; lastMyTurn = false;
   if(appMode==='solo'){
     clearTimeout(solo.timer); solo.state = null; appMode = null; gameView = null;
@@ -1582,6 +1741,12 @@ function bind(){
   $('#btnStart').addEventListener('click', hostStart);
 
   $('#btnQuit').addEventListener('click', quitGame);
+  $('#btnLog').addEventListener('click', ()=>toggleLog());
+  $('#btnLogClose').addEventListener('click', ()=>toggleLog(false));
+  $('#btnSort').addEventListener('click', cycleSort);
+  $('#btnBig').addEventListener('click', ()=>{ bigHand = !bigHand; store.set('uno.bigHand', bigHand ? '1' : '0'); applyBigHand(); });
+  $('#btnPlaySel').addEventListener('click', confirmSelection);
+  $('#btnCancelSel').addEventListener('click', cancelSelection);
   $('#deckPile').addEventListener('click', humanDraw);
   $('#deckPile').addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); humanDraw(); } });
   $('#btnPass').addEventListener('click', humanPass);
@@ -1595,8 +1760,9 @@ function bind(){
     b.addEventListener('click', ()=>onColorPick(b.getAttribute('data-color')));
   });
   $('#btnCancelColor').addEventListener('click', ()=>{
-    if(colorPendingCard) closeColorPicker();
+    if(colorPendingCard) cancelSelection(); else closeColorPicker();
   });
+  $('#colorPicker').addEventListener('click', e=>{ if(e.target===$('#colorPicker') && colorPendingCard) cancelSelection(); });
 
   $('#btnAgain').addEventListener('click', ()=>{
     if(appMode==='solo') soloRestart();
@@ -1624,6 +1790,8 @@ bind();
 const vl = $('#verLabel'); if(vl) vl.textContent = 'v' + UNO_VERSION;
 const ni = $('#nameInput'); if(ni) ni.value = myName || '';
 syncSoundUI();
+updateSortBtn();
+applyBigHand();
 checkUpdate();
 })();
 </script>
