@@ -668,6 +668,48 @@ body.day .my-area{background:linear-gradient(180deg,transparent,rgba(15,30,80,.5
   .stats-grid{gap:.4rem;margin:.6rem 0 .7rem}
   .stat-box{padding:.45rem .6rem}
 }
+/* ===== LOT 7 : PIECES, SUCCES, RECORDS ===== */
+.menu-sub{gap:.42rem}
+.menu-sub .btn.small{padding:.45em .9em;font-size:.88rem}
+.coin-chip{display:inline-flex;align-items:center;gap:.3em;padding:.32em .75em;border-radius:999px;background:linear-gradient(180deg,#ffe06a,#ffb300);color:#3a2a00;font-weight:800;font-size:.88rem;box-shadow:0 3px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.5)}
+.coin-chip b{font-weight:800}
+.coin-bar{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .9rem;border-radius:999px;background:rgba(255,198,26,.16);box-shadow:inset 0 0 0 2px rgba(255,198,26,.4);font-weight:800;font-size:.95rem;color:#ffe9a8;margin:0 auto}
+.perso-card{max-height:94vh;overflow-y:auto}
+.perso-card .coin-bar{display:flex;width:fit-content;margin:-.2rem auto .7rem}
+.av-pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem}
+.lock-price{font-style:normal;font-size:.5rem;font-weight:800;line-height:1;color:#ffe06a;white-space:nowrap;letter-spacing:-.01em}
+.av-pick.locked,.theme-pick.locked,.back-pick.locked{filter:grayscale(.85);opacity:.72}
+.av-pick.locked .lock-price,.theme-pick.locked .lock-price,.back-pick.locked .lock-price{filter:none}
+.theme-pick.locked i,.back-pick.locked .card.back{opacity:.75}
+.list-card{max-width:min(520px,94vw);display:flex;flex-direction:column;max-height:92vh}
+.list-card h2{margin:0 0 .2rem;text-align:center;font-size:1.45rem}
+.list-card .opt-sub{text-align:center;margin:0 0 .5rem}
+.ach-list,.rec-list{display:flex;flex-direction:column;gap:.4rem;margin:.6rem 0 .9rem;overflow:auto;min-height:0;flex:1;-webkit-overflow-scrolling:touch}
+.ach-row{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.06);border-radius:16px;padding:.5rem .65rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.07);opacity:.72}
+.ach-row.on{opacity:1;background:rgba(255,198,26,.12);box-shadow:inset 0 0 0 2px rgba(255,198,26,.45)}
+.ach-ico{width:2.2rem;height:2.2rem;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:1.2rem}
+.ach-row.on .ach-ico{background:linear-gradient(180deg,#ffe06a,#ffb300)}
+.ach-txt{display:flex;flex-direction:column;gap:.1rem;min-width:0;flex:1}
+.ach-txt b{font-size:.95rem}
+.ach-txt em{font-style:normal;font-size:.76rem;font-weight:600;color:#c3c9f5;line-height:1.25}
+.ach-tag{flex:0 0 auto;font-size:.72rem;font-weight:800;color:#ffe9a8;background:rgba(0,0,0,.25);padding:.22em .55em;border-radius:999px;white-space:nowrap}
+.rec-row{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.06);border-radius:16px;padding:.5rem .75rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.07);font-weight:700}
+.rec-row.top{background:rgba(255,198,26,.12);box-shadow:inset 0 0 0 2px rgba(255,198,26,.4)}
+.rec-rank{width:2rem;text-align:center;font-size:1.05rem;font-weight:800;flex:0 0 auto}
+.rec-name{display:flex;flex-direction:column;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-name em{font-style:normal;font-size:.72rem;font-weight:600;color:#c3c9f5}
+.rec-pts{color:#ffe06a;font-size:1rem;white-space:nowrap}
+.list-empty{text-align:center;font-weight:600;font-size:.9rem;color:#c3c9f5;padding:1.2rem .5rem;margin:0}
+.ach-count{margin-left:.15rem;padding-left:.55rem;border-left:2px solid rgba(255,198,26,.4);font-size:.84rem;color:#ffe9a8}
+.result-ach{display:flex;flex-direction:column;gap:.3rem;margin:0 0 .9rem;position:relative;z-index:1}
+.result-ach .ra-line{font-weight:700;font-size:.86rem;text-align:center;padding:.32em .7em;border-radius:999px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
+.result-ach .ra-line.coins{color:#ffe06a}
+.result-ach .ra-line.ach{background:rgba(255,198,26,.16);color:#ffd84a;box-shadow:inset 0 0 0 2px rgba(255,198,26,.4)}
+@media (max-height:640px){
+  .ach-row{padding:.35rem .6rem}
+  .ach-ico{width:1.9rem;height:1.9rem;font-size:1.05rem}
+  .list-card .opt-sub{font-size:.8rem}
+}
 </style>
 </head>
 <body>
@@ -704,6 +746,9 @@ body.day .my-area{background:linear-gradient(180deg,transparent,rgba(15,30,80,.5
           <button id="btnPerso" class="btn ghost small">🎨 Perso</button>
           <button id="btnTuto" class="btn ghost small">🎓 Tuto</button>
           <button id="btnStats" class="btn ghost small">📊 Stats</button>
+          <button id="btnAch" class="btn ghost small">🏆 Succès</button>
+          <button id="btnRecords" class="btn ghost small">🥇 Records</button>
+          <button id="btnCoins" class="coin-chip" type="button" title="Tes pièces — clique pour débloquer des éléments">🪙 <b class="coin-count">0</b></button>
         </div>
         <div id="menuRules" class="menu-rules">Partie : Règles classiques</div>
       </div>
@@ -856,7 +901,8 @@ body.day .my-area{background:linear-gradient(180deg,transparent,rgba(15,30,80,.5
 <div id="perso" class="overlay hidden">
   <div class="opt-card perso-card">
     <h2>Personnalisation</h2>
-    <p class="opt-sub">Ton avatar, ta couleur, le décor et le dos des cartes.</p>
+    <p class="opt-sub">Ton avatar, ta couleur, le décor et le dos des cartes. Gagne des pièces en jouant pour débloquer les éléments verrouillés.</p>
+    <div class="coin-bar"><span>🪙</span><b class="coin-count">0</b><span>pièces</span></div>
     <div class="perso-sec">
       <div class="perso-lbl">Avatar <span id="persoAvPrev" class="perso-prev"></span></div>
       <div id="persoAvatars" class="av-grid"></div>
@@ -898,6 +944,25 @@ body.day .my-area{background:linear-gradient(180deg,transparent,rgba(15,30,80,.5
   </div>
 </div>
 
+<div id="ach" class="overlay hidden">
+  <div class="color-card list-card">
+    <h2>🏆 Succès</h2>
+    <p class="opt-sub">Débloque des succès en jouant. Chaque succès rapporte des pièces.</p>
+    <div class="coin-bar"><span>🪙</span><b class="coin-count">0</b><span>pièces</span><span id="achCount" class="ach-count"></span></div>
+    <div id="achList" class="ach-list"></div>
+    <div class="opt-btns"><button id="achOk" class="btn red" type="button">OK</button></div>
+  </div>
+</div>
+
+<div id="records" class="overlay hidden">
+  <div class="color-card list-card">
+    <h2>🥇 Classement local</h2>
+    <p class="opt-sub">Tes 10 meilleures manches sur cet appareil.</p>
+    <div id="recList" class="rec-list"></div>
+    <div class="opt-btns"><button id="recReset" class="btn ghost small" type="button">Réinitialiser</button><button id="recOk" class="btn red" type="button">OK</button></div>
+  </div>
+</div>
+
 <div id="result" class="overlay hidden">
   <div class="result-card">
     <div id="confetti" class="confetti"></div>
@@ -905,6 +970,7 @@ body.day .my-area{background:linear-gradient(180deg,transparent,rgba(15,30,80,.5
     <div id="resultSub" class="result-sub"></div>
     <div id="podium" class="podium hidden"></div>
     <div id="resultScores" class="result-scores"></div>
+    <div id="resultAch" class="result-ach hidden"></div>
     <div class="result-btns">
       <button id="btnAgain" class="btn big red">Rejouer</button>
       <button id="btnMenu" class="btn ghost">Menu</button>
@@ -954,8 +1020,8 @@ body.day .my-area{background:linear-gradient(180deg,transparent,rgba(15,30,80,.5
 (function(){
 'use strict';
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.6.0';
-const UNO_SELF_HASH = '14f31706-4i5v';
+const UNO_VERSION = '1.7.0';
+const UNO_SELF_HASH = '04112020-4u3r';
 const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
 const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
 function b64Utf8(b64){
@@ -1822,8 +1888,8 @@ function handleEvents(ev, v){
       fxPlayCard(e, v);
     }
     else if(e.type==='draw'){ toast(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte'); addLog(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte', 'draw'); Sound.sfx('draw'); fxDraw(e, v, 1); }
-    else if(e.type==='uno'){ toast(nameOf(e.pid)+' dit UNO !', 'uno'); addLog(nameOf(e.pid)+' dit UNO !', 'uno'); Sound.sfx('uno'); }
-    else if(e.type==='penalty'){ toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn'); addLog(nameOf(e.pid)+' oublie UNO : +2 cartes', 'warn'); Sound.sfx('penalty'); fxDraw(e, v, 2, true); }
+    else if(e.type==='uno'){ toast(nameOf(e.pid)+' dit UNO !', 'uno'); addLog(nameOf(e.pid)+' dit UNO !', 'uno'); Sound.sfx('uno'); if(e.pid===v.myId) roundUnoOk = true; }
+    else if(e.type==='penalty'){ toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn'); addLog(nameOf(e.pid)+' oublie UNO : +2 cartes', 'warn'); Sound.sfx('penalty'); fxDraw(e, v, 2, true); if(e.pid===v.myId) roundUnoPen = true; }
     else if(e.type==='msg'){ toast(e.txt); addLog(e.txt, 'sys'); }
     else if(e.type==='stack'){ const t = (e.pid===v.myId ? 'Tu dois prendre ' : e.name+' doit prendre ')+e.total+' carte'+(e.total>1?'s':'')+' (ou cumuler un +2/+4)'; toast(t, 'warn'); addLog(t, 'warn'); Sound.sfx('draw'); }
     else if(e.type==='drawN'){ const t = (e.pid===v.myId ? 'Tu pioches ' : nameOf(e.pid)+' pioche ') + e.n + ' carte' + (e.n>1?'s':''); if(e.card) addLog(t+' (carte jouable)', 'draw'); else addLog(t, 'draw'); toast(t); Sound.sfx('draw'); fxDraw(e, v, e.n); }
@@ -1840,7 +1906,9 @@ function renderGame(v, ev){
   const myTurn = v.phase!=='gameover' && !!curP && curP.id===me;
   const rules = v.rules || DEFAULT_RULES;
   const isSpec = !v.players.some(p=>p.id===me);
-  if(v.round !== lastRoundSeen){ lastRoundSeen = v.round; selectedCardId = null; closeSwapPicker(); gameLog = []; addLog('Manche '+v.round, 'head'); if(rulesSummary(rules) !== 'Règles classiques') addLog('Options : '+rulesSummary(rules), 'sys'); Sound.sfx('deal'); }
+  if(v.phase === 'gameover') roundOverSeen = true;
+  else if(roundOverSeen){ roundOverSeen = false; roundUnoOk = false; roundUnoPen = false; }
+  if(v.round !== lastRoundSeen){ lastRoundSeen = v.round; roundUnoOk = false; roundUnoPen = false; selectedCardId = null; closeSwapPicker(); gameLog = []; addLog('Manche '+v.round, 'head'); if(rulesSummary(rules) !== 'Règles classiques') addLog('Options : '+rulesSummary(rules), 'sys'); Sound.sfx('deal'); }
   if(v.side !== lastSideSeen){
     lastSideSeen = v.side;
     if(rules.flip){
@@ -2025,6 +2093,7 @@ function showResult(v){
   if(appMode==='solo' && solo.challengeOn){ chOk = !solo.challengeFailed && v.winner === me; sub += chOk ? ' · 🎯 Défi réussi !' : ' · 🎯 Défi raté'; }
   $('#resultSub').textContent = sub;
   recordStats(v, rules, chOk);
+  const prog = recordProgress(v, rules, chOk);
   const rows = v.players.map((p,i)=>({p,i,s:v.scores[p.id]||0})).sort((a,b)=>b.s-a.s);
   $('#resultScores').innerHTML = rows.map(r=>{
     const comp = rules.teams ? 'T'+(r.i%2) : r.p.id;
@@ -2033,6 +2102,14 @@ function showResult(v){
     const em = rules.teams ? '<em class="team-tag t'+(r.i%2)+'">Éq. '+(r.i%2?'B':'A')+'</em>' : '';
     return '<div class="srow '+(r.p.id===v.winner?'win':'')+'"><div class="ava" style="--av:'+ava.col+'">'+ava.em+'</div><span>'+esc(r.p.name)+em+'</span><span class="pts">'+r.s+' pts'+(rules.target>1?' · 🏆 '+wn:'')+'</span></div>';
   }).join('');
+  const ra = $('#resultAch');
+  if(ra){
+    const bits = [];
+    if(prog && prog.coins > 0) bits.push('<div class="ra-line coins">🪙 +' + prog.coins + ' pièce' + (prog.coins > 1 ? 's' : '') + '</div>');
+    if(prog) prog.unlocked.forEach(id=>{ const a = ACH_BY_ID[id]; if(a) bits.push('<div class="ra-line ach">' + a.icon + ' Succès débloqué : <b>' + a.name + '</b></div>'); });
+    ra.innerHTML = bits.join('');
+    ra.classList.toggle('hidden', !bits.length);
+  }
   const pod = $('#podium');
   if(pod){
     if(v.matchWinner && !rules.teams && rows.length >= 2){
@@ -3196,7 +3273,7 @@ const TUTO_STEPS = [
   {t:'Les cartes spéciales', d:'<b>+2</b> fait piocher 2 cartes au suivant. <b>Skip</b> lui fait passer son tour. <b>Reverse</b> change le sens. <b>Joker</b> choisit la couleur.', top:{id:'tt2',color:'green',value:'4'}, cards:[{id:'tc3',color:'green',value:'+2'},{id:'tc4',color:'blue',value:'skip'},{id:'tc5',color:'yellow',value:'5'}], ok:0, okMsg:'Oui ! Le +2 vert punit le joueur suivant.', koMsg:'Non : joue une carte verte, ou un +2 vert.'},
   {t:'Piocher', d:"Pas de carte jouable ? Clique sur la pioche. Si la carte piochée est jouable, tu peux la poser. Sinon, ton tour passe.", stage:'<button type="button" class="tuto-deck" data-tuto="deck"><div class="card back"><span class="logo-mini">UNO</span></div><span>Piocher</span></button>', done:'Tu pioches une carte. Bien joué !'},
   {t:'UNO !', d:"Quand il te reste une seule carte, appuie vite sur <b>UNO !</b> avant que le joueur suivant n'agisse. Sinon : +2 cartes de pénalité.", stage:'<button type="button" class="btn tuto-uno" data-tuto="uno">UNO !</button>', done:'Parfait, tu as crié UNO !'},
-  {t:'Tu es prêt !', d:'Les boutons du menu servent à tout régler : <b>Règles</b>, <b>Options</b> (bots, défi, manches), <b>Perso</b> (thème, avatars) et <b>Stats</b>.', hero:'🎉', btn:'Jouer'}
+  {t:'Tu es prêt !', d:'Les boutons du menu servent à tout régler : <b>Règles</b>, <b>Options</b> (bots, défi, manches), <b>Perso</b> (thème, avatars) et <b>Stats</b>. Gagne des pièces en jouant pour débloquer des thèmes, avatars et dos de cartes, et décroche des succès.', hero:'🎉', btn:'Jouer'}
 ];
 let tutoStep = 0, tutoSolved = false;
 function tutoRender(){
@@ -3270,6 +3347,138 @@ function tutoClick(e){
   }
 }
 
+/* ===== LOT 7 : PIECES, SUCCES, RECORDS ===== */
+const LOCKED = {
+  av: {'🦄':120, '🐯':80, '🦁':100, '🐧':70, '🐢':60, '🦉':90},
+  theme: {foret:60, plage:100, espace:150, neon:220},
+  back: {diamant:50, etoiles:80, rayures:110}
+};
+const ACH = [
+  {id:'first_win', icon:'🏅', name:'Première victoire', desc:'Gagner une manche.', coins:20},
+  {id:'uno5', icon:'🔥', name:"5 UNO d'affilée", desc:"Crier UNO ! dans 5 manches de suite, sans pénalité.", coins:50},
+  {id:'duo', icon:'🤝', name:'Victoire à 2 joueurs', desc:'Gagner une partie à 2 joueurs.', coins:30},
+  {id:'expert', icon:'🧠', name:"Batteur d'Expert", desc:'Gagner une manche contre un bot Expert en solo.', coins:40},
+  {id:'challenge3', icon:'🎯', name:'Roi du défi', desc:'Réussir 3 défis.', coins:40},
+  {id:'score200', icon:'💥', name:'Gros score', desc:'Marquer 200 points ou plus dans une manche.', coins:40},
+  {id:'friends', icon:'🎉', name:'Entre potes', desc:'Gagner une manche en multi avec au moins un autre joueur humain.', coins:30},
+  {id:'full', icon:'🎪', name:'Table pleine', desc:'Gagner une manche à 4 joueurs ou plus.', coins:50}
+];
+const ACH_BY_ID = {}; ACH.forEach(a=>{ ACH_BY_ID[a.id] = a; });
+let roundUnoOk = false, roundUnoPen = false, roundOverSeen = false;
+function getCoins(){ const n = parseInt(store.get('uno.coins') || '0', 10); return isFinite(n) && n > 0 ? n : 0; }
+function syncCoinUI(){ document.querySelectorAll('.coin-count').forEach(el=>{ el.textContent = String(getCoins()); }); }
+function setCoins(n){ n = Math.max(0, Math.round(n) || 0); store.set('uno.coins', String(n)); syncCoinUI(); }
+function addCoins(n){ setCoins(getCoins() + n); }
+function getUnlocks(){ let a = null; try{ a = JSON.parse(store.get('uno.unlock') || '[]'); }catch(e){ a = []; } return Array.isArray(a) ? a.map(String) : []; }
+function saveUnlocks(a){ store.set('uno.unlock', JSON.stringify(a)); }
+function lockKey(kind, v){ return kind + ':' + v; }
+function itemPrice(kind, v){ const t = LOCKED[kind]; return (t && t[v]) || 0; }
+function isUnlocked(kind, v){ return itemPrice(kind, v) === 0 || getUnlocks().indexOf(lockKey(kind, v)) >= 0; }
+function addUnlock(kind, v){ const a = getUnlocks(), k = lockKey(kind, v); if(a.indexOf(k) < 0){ a.push(k); saveUnlocks(a); } }
+function itemLabel(kind, v){ return kind === 'av' ? v : kind === 'theme' ? THEME_LABEL[v] : CARD_BACK_LABEL[v]; }
+function migrateUnlocks(){
+  if(itemPrice('av', myAvatar) && !isUnlocked('av', myAvatar)) addUnlock('av', myAvatar);
+  if(itemPrice('theme', myTheme) && !isUnlocked('theme', myTheme)) addUnlock('theme', myTheme);
+  if(itemPrice('back', myBack) && !isUnlocked('back', myBack)) addUnlock('back', myBack);
+}
+function buyItem(kind, v){
+  const price = itemPrice(kind, v);
+  if(!price || isUnlocked(kind, v)) return true;
+  const have = getCoins();
+  if(have < price){ toast('🔒 Il manque ' + (price - have) + ' 🪙 pour « ' + itemLabel(kind, v) + ' »', 'warn'); Sound.sfx('skip'); return false; }
+  setCoins(have - price);
+  addUnlock(kind, v);
+  toast('🔓 Débloqué : ' + itemLabel(kind, v) + ' (−' + price + ' 🪙)', 'uno');
+  Sound.sfx('uno');
+  return true;
+}
+function choosePerso(kind, v){
+  if(!buyItem(kind, v)) return;
+  if(kind === 'av'){ myAvatar = v; store.set('uno.avatar', v); }
+  else if(kind === 'theme'){ myTheme = v; store.set('uno.theme', v); applyLook(); }
+  else if(kind === 'back'){ myBack = v; store.set('uno.back', v); applyLook(); }
+  buildPerso();
+}
+function getAch(){ let a = null; try{ a = JSON.parse(store.get('uno.ach') || '[]'); }catch(e){ a = []; } return Array.isArray(a) ? a.map(String) : []; }
+function unlockAch(id){
+  const a = ACH_BY_ID[id]; if(!a) return false;
+  const cur = getAch(); if(cur.indexOf(id) >= 0) return false;
+  cur.push(id); store.set('uno.ach', JSON.stringify(cur));
+  addCoins(a.coins);
+  return true;
+}
+function getRecords(){
+  let a = null; try{ a = JSON.parse(store.get('uno.records') || '[]'); }catch(e){ a = []; }
+  if(!Array.isArray(a)) a = [];
+  return a.filter(r=>r && typeof r === 'object').map(r=>({n:String(r.n || 'Joueur').slice(0, 16), s:Math.max(0, Math.round(+r.s) || 0), d:+r.d || 0, m:String(r.m || 'Solo')})).sort((x, y)=> (y.s - x.s) || (x.d - y.d)).slice(0, 10);
+}
+function addRecord(name, score, mode){
+  const a = getRecords();
+  a.push({n:String(name || 'Joueur').slice(0, 16), s:Math.max(0, Math.round(score) || 0), d:Date.now(), m:mode || 'Solo'});
+  a.sort((x, y)=> (y.s - x.s) || (x.d - y.d));
+  store.set('uno.records', JSON.stringify(a.slice(0, 10)));
+}
+function recordProgress(v, rules, chOk){
+  const me = v.myId;
+  const mi = v.players.findIndex(p=>p.id === me);
+  if(mi < 0) return null;
+  const st = getStats();
+  const myComp = rules.teams ? 'T' + (mi % 2) : me;
+  const wi = v.players.findIndex(p=>p.id === v.winner);
+  const roundWon = wi >= 0 && (rules.teams ? (wi % 2) === (mi % 2) : v.winner === me);
+  const matchWon = !!v.matchWinner && v.matchWinner === myComp;
+  let streak = parseInt(store.get('uno.unoStreak') || '0', 10) || 0;
+  if(roundUnoOk && !roundUnoPen) streak++; else streak = 0;
+  store.set('uno.unoStreak', String(streak));
+  let earned = 10;
+  if(roundWon) earned += 25;
+  if(matchWon) earned += 50;
+  if(chOk === true) earned += 40;
+  const humans = v.players.filter(p=>!p.isBot).length;
+  if(roundWon){
+    const nm = rules.teams ? 'Équipe ' + (mi % 2 ? 'B' : 'A') : (appMode === 'solo' ? 'Toi' : (v.players[mi] && v.players[mi].name) || 'Joueur');
+    const mode = appMode === 'solo' ? 'Solo' : (rules.teams ? 'Multi 2v2' : (humans > 1 ? 'Multi' : 'Salon'));
+    addRecord(nm, v.roundScore, mode);
+  }
+  addCoins(earned);
+  const cand = [];
+  if(roundWon) cand.push('first_win');
+  if(streak >= 5) cand.push('uno5');
+  if(matchWon && v.players.length === 2) cand.push('duo');
+  if(roundWon && appMode === 'solo' && rules.botLevel === 'expert') cand.push('expert');
+  if(st.challengeWins >= 3) cand.push('challenge3');
+  if(roundWon && v.roundScore >= 200) cand.push('score200');
+  if(roundWon && (appMode === 'host' || appMode === 'guest') && humans >= 2) cand.push('friends');
+  if(roundWon && v.players.length >= 4) cand.push('full');
+  const unlocked = [];
+  cand.forEach(id=>{ if(unlockAch(id)){ unlocked.push(id); earned += ACH_BY_ID[id].coins; } });
+  return {coins:earned, unlocked};
+}
+function renderAch(){
+  const box = $('#achList'); if(!box) return;
+  const got = getAch();
+  box.innerHTML = ACH.map(a=>{
+    const on = got.indexOf(a.id) >= 0;
+    return '<div class="ach-row' + (on ? ' on' : '') + '"><span class="ach-ico">' + (on ? a.icon : '🔒') + '</span><span class="ach-txt"><b>' + a.name + '</b><em>' + a.desc + '</em></span><span class="ach-tag">' + (on ? '✓ +' + a.coins + ' 🪙' : '+' + a.coins + ' 🪙') + '</span></div>';
+  }).join('');
+  const c = $('#achCount'); if(c) c.textContent = got.filter(id=>ACH_BY_ID[id]).length + ' / ' + ACH.length;
+}
+function openAch(){ renderAch(); syncCoinUI(); $('#ach').classList.remove('hidden'); }
+function closeAch(){ $('#ach').classList.add('hidden'); }
+function renderRecords(){
+  const box = $('#recList'); if(!box) return;
+  const a = getRecords();
+  if(!a.length){ box.innerHTML = '<p class="list-empty">Aucun score pour le moment. Gagne une manche pour entrer au classement !</p>'; return; }
+  const med = ['🥇','🥈','🥉'];
+  box.innerHTML = a.map((r, i)=>{
+    const dt = r.d ? new Date(r.d) : null;
+    const ds = dt ? ('0' + dt.getDate()).slice(-2) + '/' + ('0' + (dt.getMonth() + 1)).slice(-2) : '';
+    return '<div class="rec-row' + (i < 3 ? ' top' : '') + '"><span class="rec-rank">' + (med[i] || ('#' + (i + 1))) + '</span><span class="rec-name">' + esc(r.n) + '<em>' + esc(r.m) + (ds ? ' · ' + ds : '') + '</em></span><b class="rec-pts">' + r.s + ' pts</b></div>';
+  }).join('');
+}
+function openRecords(){ renderRecords(); $('#records').classList.remove('hidden'); }
+function closeRecords(){ $('#records').classList.add('hidden'); }
+
 /* ===== PERSONNALISATION (LOT 5) ===== */
 function applyLook(){
   const b = document.body;
@@ -3287,10 +3496,15 @@ function syncPersoUI(){
 }
 function buildPerso(){
   const av = $('#persoAvatars');
-  if(av && !av.dataset.built){
-    av.innerHTML = AV_EMOJI.map(e=>'<button type="button" class="av-pick" data-v="'+e+'" aria-label="Avatar '+e+'">'+e+'</button>').join('');
-    av.dataset.built = '1';
-    av.addEventListener('click', e=>{ const b = e.target.closest('.av-pick'); if(!b) return; myAvatar = b.getAttribute('data-v'); store.set('uno.avatar', myAvatar); syncPersoUI(); });
+  if(av){
+    av.innerHTML = AV_EMOJI.map(e=>{
+      const locked = !isUnlocked('av', e);
+      return '<button type="button" class="av-pick' + (locked ? ' locked' : '') + '" data-v="' + e + '" aria-label="Avatar ' + e + (locked ? ' (verrouillé)' : '') + '">' + e + (locked ? '<em class="lock-price">🪙' + itemPrice('av', e) + '</em>' : '') + '</button>';
+    }).join('');
+    if(!av.dataset.built){
+      av.dataset.built = '1';
+      av.addEventListener('click', e=>{ const b = e.target.closest('.av-pick'); if(b) choosePerso('av', b.getAttribute('data-v')); });
+    }
   }
   const co = $('#persoColors');
   if(co && !co.dataset.built){
@@ -3299,22 +3513,33 @@ function buildPerso(){
     co.addEventListener('click', e=>{ const b = e.target.closest('.col-pick'); if(!b) return; myColor = b.getAttribute('data-v'); store.set('uno.color', myColor); syncPersoUI(); });
   }
   const th = $('#persoThemes');
-  if(th && !th.dataset.built){
-    th.innerHTML = THEMES.map(t=>'<button type="button" class="theme-pick" data-v="'+t+'" style="--t1:'+THEME_SW[t][0]+';--t2:'+THEME_SW[t][1]+'"><i></i><span>'+THEME_LABEL[t]+'</span></button>').join('');
-    th.dataset.built = '1';
-    th.addEventListener('click', e=>{ const b = e.target.closest('.theme-pick'); if(!b) return; myTheme = b.getAttribute('data-v'); store.set('uno.theme', myTheme); applyLook(); syncPersoUI(); });
+  if(th){
+    th.innerHTML = THEMES.map(t=>{
+      const locked = !isUnlocked('theme', t);
+      return '<button type="button" class="theme-pick' + (locked ? ' locked' : '') + '" data-v="' + t + '" style="--t1:' + THEME_SW[t][0] + ';--t2:' + THEME_SW[t][1] + '"><i></i><span>' + THEME_LABEL[t] + '</span>' + (locked ? '<em class="lock-price">🔒 ' + itemPrice('theme', t) + '</em>' : '') + '</button>';
+    }).join('');
+    if(!th.dataset.built){
+      th.dataset.built = '1';
+      th.addEventListener('click', e=>{ const b = e.target.closest('.theme-pick'); if(b) choosePerso('theme', b.getAttribute('data-v')); });
+    }
   }
   const bk = $('#persoBacks');
-  if(bk && !bk.dataset.built){
-    bk.innerHTML = CARD_BACKS.map(k=>'<button type="button" class="back-pick" data-v="'+k+'" aria-label="'+CARD_BACK_LABEL[k]+'"><div class="card back bk-'+k+'"><span class="logo-mini">UNO</span></div><span>'+CARD_BACK_LABEL[k]+'</span></button>').join('');
-    bk.dataset.built = '1';
-    bk.addEventListener('click', e=>{ const b = e.target.closest('.back-pick'); if(!b) return; myBack = b.getAttribute('data-v'); store.set('uno.back', myBack); applyLook(); syncPersoUI(); });
+  if(bk){
+    bk.innerHTML = CARD_BACKS.map(k=>{
+      const locked = !isUnlocked('back', k);
+      return '<button type="button" class="back-pick' + (locked ? ' locked' : '') + '" data-v="' + k + '" aria-label="' + CARD_BACK_LABEL[k] + (locked ? ' (verrouillé)' : '') + '"><div class="card back bk-' + k + '"><span class="logo-mini">UNO</span></div><span>' + CARD_BACK_LABEL[k] + '</span>' + (locked ? '<em class="lock-price">🔒 ' + itemPrice('back', k) + '</em>' : '') + '</button>';
+    }).join('');
+    if(!bk.dataset.built){
+      bk.dataset.built = '1';
+      bk.addEventListener('click', e=>{ const b = e.target.closest('.back-pick'); if(b) choosePerso('back', b.getAttribute('data-v')); });
+    }
   }
   const dy = $('#persoDay');
   if(dy && !dy.dataset.built){
     dy.dataset.built = '1';
     dy.addEventListener('click', e=>{ const b = e.target.closest('button[data-v]'); if(!b) return; myDay = b.getAttribute('data-v'); store.set('uno.daynight', myDay); applyLook(); syncPersoUI(); });
   }
+  syncCoinUI();
   syncPersoUI();
 }
 function openPerso(){ buildPerso(); $('#perso').classList.remove('hidden'); }
@@ -3352,6 +3577,14 @@ function bind(){
   $('#statsOk').addEventListener('click', closeStats);
   $('#stats').addEventListener('click', e=>{ if(e.target===$('#stats')) closeStats(); });
   $('#statsReset').addEventListener('click', ()=>{ store.del('uno.stats'); renderStats(); toast('Statistiques réinitialisées'); });
+  $('#btnAch').addEventListener('click', openAch);
+  $('#achOk').addEventListener('click', closeAch);
+  $('#ach').addEventListener('click', e=>{ if(e.target===$('#ach')) closeAch(); });
+  $('#btnRecords').addEventListener('click', openRecords);
+  $('#recOk').addEventListener('click', closeRecords);
+  $('#records').addEventListener('click', e=>{ if(e.target===$('#records')) closeRecords(); });
+  $('#recReset').addEventListener('click', ()=>{ store.del('uno.records'); renderRecords(); toast('Classement réinitialisé'); });
+  $('#btnCoins').addEventListener('click', openPerso);
   document.querySelectorAll('#optBot button').forEach(b=>b.addEventListener('click', ()=>{ if(optDraft){ optDraft.botLevel = b.getAttribute('data-v'); syncOptionsUI(); } }));
   $('#optOk').addEventListener('click', ()=>closeOptions(true));
   $('#options').addEventListener('click', e=>{ if(e.target===$('#options')) closeOptions(false); });
@@ -3473,8 +3706,10 @@ function bind(){
 
 /* ===== DEMARRAGE ===== */
 bind();
+migrateUnlocks();
 buildPerso();
 applyLook();
+syncCoinUI();
 const vl = $('#verLabel'); if(vl) vl.textContent = 'v' + UNO_VERSION;
 const ni = $('#nameInput'); if(ni) ni.value = myName || '';
 syncSoundUI();
