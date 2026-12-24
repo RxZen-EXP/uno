@@ -250,11 +250,10 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
   #roundLabel{display:none}
   #turnBar{max-width:none;min-width:0;font-size:.86rem;padding:.32em .6em}
   #btnQuit{padding:.45em .75em}
-  .logo-cards{inset:-2% -6%}
+  .logo-cards{inset:-2% -8%}
   .lc{width:44px;border-width:3px}
-  .lc.green{bottom:4%}
-  .lc.blue{bottom:8%}
-  .tagline{margin-top:1.2rem;position:relative;z-index:2}
+  .lc.green,.lc.blue{display:none}
+  .tagline{margin-top:1.1rem;position:relative;z-index:2}
   .menu-foot{bottom:.5rem}
 }
 @media (max-height:600px){
@@ -417,7 +416,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 'use strict';
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
 const UNO_VERSION = '1.1.0';
-const UNO_SELF_HASH = 'b01dc421-1wdo';
+const UNO_SELF_HASH = 'ab7e6d34-1wde';
 const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
 const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
 function b64Utf8(b64){
