@@ -198,7 +198,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .rules-card ul{margin:0 0 1.1rem;padding-left:1.2rem;display:flex;flex-direction:column;gap:.45rem;font-weight:600;font-size:.96rem;color:#e6e9ff;line-height:1.35}
 .rules-card li b{color:#ffd84a}
 .rules-card .btn{display:block;margin:0 auto}
-.toasts{position:fixed;z-index:70;left:50%;top:64px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;pointer-events:none;width:min(92vw,460px)}
+.toasts{position:fixed;z-index:45;left:50%;top:64px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;pointer-events:none;width:min(92vw,460px)}
 .toast{background:rgba(16,19,50,.92);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.14);padding:.45rem 1rem;border-radius:999px;font-weight:700;font-size:.95rem;animation:toastIn .25s cubic-bezier(.2,1.3,.4,1) both;text-align:center;max-width:100%}
 .toast.out{animation:toastOut .3s both}
 .toast.uno{background:linear-gradient(180deg,#ffe06a,#ffb300);color:#2b1c00;font-size:1.05rem}
@@ -361,8 +361,8 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 (function(){
 'use strict';
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.0.0';
-const UNO_SELF_HASH = '70c57d86-1k62';
+const UNO_VERSION = '1.0.1';
+const UNO_SELF_HASH = '1c4dff27-1k62';
 const UPDATE_URL = 'https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html';
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
