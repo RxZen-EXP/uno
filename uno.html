@@ -236,7 +236,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 .rules-card ul{margin:0 0 1.1rem;padding-left:1.2rem;display:flex;flex-direction:column;gap:.45rem;font-weight:600;font-size:.96rem;color:#e6e9ff;line-height:1.35}
 .rules-card li b{color:#ffd84a}
 .rules-card .btn{display:block;margin:0 auto}
-.toasts{position:fixed;z-index:45;left:50%;top:64px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;pointer-events:none;width:min(92vw,460px)}
+.toasts{position:fixed;z-index:75;left:50%;top:64px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;pointer-events:none;width:min(92vw,460px)}
 .toast{background:rgba(16,19,50,.92);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.14);padding:.45rem 1rem;border-radius:999px;font-weight:700;font-size:.95rem;animation:toastIn .25s cubic-bezier(.2,1.3,.4,1) both;text-align:center;max-width:100%}
 .toast.out{animation:toastOut .3s both}
 .toast.uno{background:linear-gradient(180deg,#ffe06a,#ffb300);color:#2b1c00;font-size:1.05rem}
@@ -741,6 +741,44 @@ body.day .foot-btn{color:#1d3a6b}
 @media (prefers-reduced-motion:reduce){.upd-spin,.upd-spin span{animation:none}}
 @media (max-width:400px){.menu-foot{font-size:.74rem;gap:.25rem}.foot-btn{font-size:.74rem}}
 @media (max-height:600px){.menu-wrap{gap:.45rem;padding:.6rem 1.2rem 1.7rem}.sound-bar{padding:.3rem .8rem}.menu-foot{bottom:.25rem;font-size:.68rem;gap:.22rem}.foot-btn{font-size:.68rem}}
+/* ===== LOT 9 : CONFIANCE ET PETITS ECRANS ===== */
+.field-hint{font-weight:600;font-size:.78rem;color:#b9c0f0;margin-left:.35rem}
+.notice-card{max-width:min(360px,92vw)}
+.notice-ico{font-size:2.4rem;line-height:1;margin-bottom:.15rem}
+@media (orientation:landscape) and (max-height:520px){
+  .menu-wrap{flex-direction:row;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:.35rem 1.1rem;padding:.4rem 1rem 1.9rem}
+  .logo-wrap{flex:0 0 auto}
+  .logo{font-size:clamp(2.4rem,13vh,3.6rem)}
+  .logo-cards{display:none}
+  .tagline{margin-top:.25rem;font-size:.78rem}
+  .menu-btns{width:min(350px,60vw);gap:.4rem}
+  .menu-btns .btn.big{font-size:1.02rem;padding:.4em 1em}
+  .solo-row{font-size:.82rem;gap:.3rem}
+  .solo-row .chip{padding:.2em .6em;font-size:.78rem}
+  .menu-sub{gap:.3rem}
+  .menu-sub .btn.small,.menu-sub .coin-chip{font-size:.76rem;padding:.3em .62em}
+  .menu-rules{font-size:.72rem}
+  .sound-bar{display:none}
+  .menu-foot{bottom:.2rem;font-size:.68rem;gap:.2rem;padding:0 .4rem}
+  .foot-btn{font-size:.68rem}
+  #scr-game{padding:.3rem .6rem .25rem}
+  .game-top{padding-right:3rem}
+  .opps{padding:.15rem .2rem .5rem;gap:.45rem}
+  .opp{padding:.22rem .5rem .22rem .28rem}
+  .opp .ava{width:1.9rem;height:1.9rem;font-size:1.05rem}
+  #deckPile .card,#discardPile .card{--cw:clamp(46px,17vh,68px)}
+  #hand{padding:.45rem .6rem .35rem;min-height:calc(clamp(46px,13vh,66px)*1.5 + .8rem)}
+  #hand .card{--cw:clamp(44px,13vh,64px)}
+  #scr-game.big-hand #hand .card{--cw:clamp(58px,16vh,84px)}
+  .my-area{border-radius:22px 22px 0 0}
+  .my-row{min-height:1.9rem}
+  .pile-lbl{display:none}
+  .host-bar{margin-bottom:.2rem}
+  .overlay{align-items:flex-start;overflow-y:auto;padding:.4rem;-webkit-overflow-scrolling:touch}
+  .color-card,.result-card,.rules-card,.opt-card,.perso-card,.stats-card,.tuto-card,.list-card,.wn-card,.confirm-card,.reconnect-card{margin:auto;max-height:none}
+  .color-grid{gap:.5rem}
+  .color-pick{padding:.6rem;font-size:1rem}
+}
 </style>
 </head>
 <body>
@@ -797,7 +835,7 @@ body.day .foot-btn{color:#1d3a6b}
       <h2 class="title">Multi</h2>
 
       <div id="lobbyConnect">
-        <label class="field"><span>Ton pseudo</span><input id="nameInput" maxlength="14" placeholder="Joueur" autocomplete="off"></label>
+        <label class="field"><span>Ton pseudo <small class="field-hint">12 caractères max.</small></span><input id="nameInput" maxlength="12" placeholder="Joueur" autocomplete="off"></label>
         <div class="lobby-grid">
           <div class="box">
             <h3>Créer une salle</h3>
@@ -1058,11 +1096,20 @@ body.day .foot-btn{color:#1d3a6b}
   </div>
 </div>
 
+<div id="notice" class="overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="color-card confirm-card notice-card">
+    <div id="noticeIco" class="notice-ico">📡</div>
+    <h3 id="noticeTitle">Connexion perdue</h3>
+    <p id="noticeTxt"></p>
+    <div class="opt-btns"><button id="noticeOk" class="btn red" type="button">OK</button></div>
+  </div>
+</div>
+
 <div id="reconnect" class="overlay hidden">
   <div class="color-card reconnect-card">
     <div class="reconnect-spin" aria-hidden="true">📡</div>
     <h3>Connexion perdue</h3>
-    <p id="reconnectTxt">Reconnexion à la salle…</p>
+    <p id="reconnectTxt">Connexion avec l'hôte perdue. Reconnexion…</p>
     <button id="btnReconnectCancel" class="btn ghost small" type="button">Quitter la salle</button>
   </div>
 </div>
@@ -1074,11 +1121,11 @@ body.day .foot-btn{color:#1d3a6b}
 'use strict';
 const SELF_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.8.0';
-const UNO_SELF_HASH = '85a47669-53om';
+const UNO_VERSION = '1.9.0';
+const UNO_SELF_HASH = '9f87443c-576k';
 const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
 const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
-const UNO_CHANGELOG = {"1.8.0":["Bandeau « Quoi de neuf ? » : lis les changements avant d'installer.","Vérification des mises à jour en cours de partie, avec un bouton 🎁 dans la partie.","Bouton « Vérifier les mises à jour » dans le menu.","Retour automatique à la version précédente si la nouvelle version ne démarre pas.","Message clair quand GitHub est injoignable.","Écran de chargement pendant l'installation d'une mise à jour."],"1.7.0":["Pièces à gagner en jouant et éléments à débloquer : avatars, thèmes, dos de cartes.","8 succès à débloquer.","Classement local des 10 meilleures manches."],"1.6.0":["Bots Facile, Normal et Expert avec prénoms et avatars variés.","Mode défi : gagner avec un nombre de cartes limité.","Tutoriel interactif au premier lancement.","Statistiques locales : parties, manches, meilleur score."]};
+const UNO_CHANGELOG = {"1.9.0":["Les messages flottants passent devant l'écran de victoire.","Un double-clic sur une carte ne joue plus la carte par erreur.","Pseudo limité à 12 caractères, sans caractères spéciaux.","Menus, partie et fenêtres adaptés aux petits écrans en paysage.","Message clair quand l'hôte ferme la salle ou perd la connexion."],"1.8.0":["Bandeau « Quoi de neuf ? » : lis les changements avant d'installer.","Vérification des mises à jour en cours de partie, avec un bouton 🎁 dans la partie.","Bouton « Vérifier les mises à jour » dans le menu.","Retour automatique à la version précédente si la nouvelle version ne démarre pas.","Message clair quand GitHub est injoignable.","Écran de chargement pendant l'installation d'une mise à jour."],"1.7.0":["Pièces à gagner en jouant et éléments à débloquer : avatars, thèmes, dos de cartes.","8 succès à débloquer.","Classement local des 10 meilleures manches."],"1.6.0":["Bots Facile, Normal et Expert avec prénoms et avatars variés.","Mode défi : gagner avec un nombre de cartes limité.","Tutoriel interactif au premier lancement.","Statistiques locales : parties, manches, meilleur score."]};
 function parseChangelog(txt){ const m = String(txt).match(/const UNO_CHANGELOG = (\{[\s\S]*?\});/); if(!m) return {}; try{ const o = JSON.parse(m[1]); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
 function b64Utf8(b64){
   const bin = atob(String(b64).replace(/\s+/g,''));
@@ -1182,6 +1229,9 @@ if(boot()) return;
 /* ===== OUTILS ===== */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAME_MAX = 12;
+function sanitizeName(v){ return String(v||'').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').slice(0, NAME_MAX); }
+function cleanName(v){ const s = sanitizeName(v).trim(); return s || 'Joueur'; }
 const COLORS = ['red','yellow','green','blue'];
 const COLOR_FR = {red:'Rouge', yellow:'Jaune', green:'Vert', blue:'Bleu'};
 const COLOR_HEX = {red:'#ff3b4e', yellow:'#ffc61a', green:'#27c26c', blue:'#2f7bff'};
@@ -1769,6 +1819,7 @@ let soloBots = 3;
 let pickerOpen = false;
 let colorPendingCard = null;
 let lastResultKey = '';
+let lastSelAt = 0, lastActKey = '', lastActAt = 0;
 let lastRoundSeen = null;
 let lastMyTurn = false;
 let selectedCardId = null;
@@ -1781,7 +1832,7 @@ let lastSideSeen = null;
 let flipAnimT = null;
 let gameLog = [];
 let logOpen = false;
-let myName = store.get('uno.name') || '';
+let myName = sanitizeName(store.get('uno.name') || '').trim();
 let myAvatar = store.get('uno.avatar') || '';
 if(AV_EMOJI.indexOf(myAvatar) < 0) myAvatar = AV_EMOJI[0];
 let myColor = store.get('uno.color') || '';
@@ -2309,6 +2360,11 @@ function onColorPick(color){
 
 /* ===== ACTIONS JOUEUR ===== */
 function sendAction(a){
+  if(!a) return;
+  const now = Date.now();
+  const key = a.type + ':' + (a.cardId || '') + ':' + (a.color || '') + ':' + (a.swapTarget || '');
+  if(key === lastActKey && now - lastActAt < 380) return;
+  lastActKey = key; lastActAt = now;
   if(appMode==='guest'){
     if(multi.conn && multi.conn.open){ try{ multi.conn.send({t:'act', a}); }catch(e){} }
     return;
@@ -2347,13 +2403,16 @@ function humanCardClick(id){
   }
   if(selectedCardId !== id){
     selectedCardId = id;
+    lastSelAt = Date.now();
     renderGame(v, []);
     return;
   }
+  if(Date.now() - lastSelAt < 380) return;
   confirmSelection();
 }
 function humanDraw(){
   const v = gameView; if(!v || v.phase!=='play') return;
+  if(lastActKey === 'draw:::' && Date.now() - lastActAt < 380) return;
   if(!v.players[v.current] || v.players[v.current].id!==v.myId){ toast("Ce n'est pas ton tour"); return; }
   if(v.hasDrawn){ toast('Tu as déjà pioché'); return; }
   selectedCardId = null;
@@ -2453,12 +2512,12 @@ function genCode(){
 }
 function normCode(v){ return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4); }
 function randId(n){ const cs='abcdefghijklmnopqrstuvwxyz0123456789'; let s=''; for(let i=0;i<(n||8);i++) s+=cs[Math.floor(Math.random()*cs.length)]; return s; }
-function cleanName(v){ return String(v||'').trim().slice(0,14) || 'Joueur'; }
 function setStatus(txt, cls){ const el = $('#lobbyStatus'); if(el){ el.textContent = txt || ''; el.className = 'status ' + (cls||''); } }
 function getName(){
   const input = $('#nameInput');
-  const v = ((input && input.value) || '').trim().slice(0,14);
-  myName = v || 'Joueur';
+  const s = sanitizeName((input && input.value) || '');
+  if(input) input.value = s.trim();
+  myName = cleanName(s);
   store.set('uno.name', myName);
   return myName;
 }
@@ -2959,6 +3018,14 @@ function guestFail(msg){
   const ni = $('#nameInput'); if(ni && name) ni.value = name;
   setStatus(msg, 'err');
 }
+function showNotice(title, txt, ico){
+  const el = $('#notice'); if(!el) return;
+  const t = $('#noticeTitle'); if(t) t.textContent = title;
+  const x = $('#noticeTxt'); if(x) x.textContent = txt || '';
+  const i = $('#noticeIco'); if(i) i.textContent = ico || '📡';
+  el.classList.remove('hidden');
+}
+function closeNotice(){ const el = $('#notice'); if(el) el.classList.add('hidden'); }
 function guestEnd(msg, kind){
   if(multi.gDead) return;
   multi.gDead = true; guestFinish(); stopReconnect();
@@ -2966,7 +3033,12 @@ function guestEnd(msg, kind){
   if(appMode==='guest') appMode = null;
   clearRejoin();
   hideResult(); show('menu');
-  if(msg) toast(msg, kind || '');
+  closeNotice();
+  if(msg){
+    if(kind === 'host-closed') showNotice("L'hôte a fermé la salle", msg, '🚪');
+    else if(kind === 'host-lost') showNotice("Connexion avec l'hôte perdue", msg, '📡');
+    else toast(msg, kind || '');
+  }
 }
 function onGuestData(d){
   if(d.t==='joined'){
@@ -2993,7 +3065,7 @@ function onGuestData(d){
   } else if(d.t==='kicked'){
     guestEnd(d.msg || "L'hôte t'a expulsé de la salle", 'warn');
   } else if(d.t==='closed'){
-    guestEnd("L'hôte a fermé la salle");
+    guestEnd('La partie est terminée. Tu peux rejoindre une autre salle depuis le menu.', 'host-closed');
   }
 }
 async function joinRoom(opts){
@@ -3056,7 +3128,7 @@ function guestLost(){
   multi.reconnecting = true; multi.rejoin = info; multi.reconnectTries = 0; multi.busy = false;
   const bj = $('#btnJoin'); if(bj) bj.disabled = false;
   multi.lastChat = 0;
-  const t = $('#reconnectTxt'); if(t) t.textContent = 'Connexion perdue. Reconnexion à la salle '+info.code+'…';
+  const t = $('#reconnectTxt'); if(t) t.textContent = "Connexion avec l'hôte perdue. Reconnexion à la salle "+info.code+'…';
   const r = $('#reconnect'); if(r) r.classList.remove('hidden');
   toggleChat(false); closeConfirm();
   multi.reconnectTimer = setTimeout(tryReconnect, 900);
@@ -3072,10 +3144,10 @@ function tryReconnect(){
   multi.reconnectTries++;
   if(multi.reconnectTries > RECONNECT_MAX){
     stopReconnect();
-    guestEnd('Connexion perdue : impossible de rejoindre la salle', 'err');
+    guestEnd("L'hôte ne répond plus : sa connexion est peut-être perdue. La partie est terminée.", 'host-lost');
     return;
   }
-  const t = $('#reconnectTxt'); if(t) t.textContent = 'Reconnexion à la salle '+info.code+'… (essai '+multi.reconnectTries+'/'+RECONNECT_MAX+')';
+  const t = $('#reconnectTxt'); if(t) t.textContent = "Connexion avec l'hôte perdue. Nouvelle tentative "+multi.reconnectTries+'/'+RECONNECT_MAX+'…';
   tryConnectAgain(info);
 }
 async function tryConnectAgain(info){
@@ -3126,7 +3198,7 @@ async function tryConnectAgain(info){
       if(d.t==='joined'){ clearTimeout(to); ok(d, false); }
       else if(d.t==='spec'){ clearTimeout(to); ok(d, true); }
       else if(d.t==='full'){ failEnd(d.msg || 'Salle complète.', 'warn'); }
-      else if(d.t==='closed'){ failEnd("L'hôte a fermé la salle", 'warn'); }
+      else if(d.t==='closed'){ failEnd('La partie est terminée. Tu peux rejoindre une autre salle depuis le menu.', 'host-closed'); }
       else if(d.t==='kicked'){ failEnd(d.msg || "L'hôte t'a expulsé de la salle", 'err'); }
     });
     conn.on('close', ()=>{
@@ -3785,6 +3857,8 @@ function bind(){
   });
   $('#btnCreate').addEventListener('click', ()=>hostRoom());
   $('#btnJoin').addEventListener('click', ()=>joinRoom());
+  const ni0 = $('#nameInput');
+  if(ni0) ni0.addEventListener('input', ()=>{ const v = sanitizeName(ni0.value).replace(/^\s+/, ''); if(ni0.value !== v) ni0.value = v; });
   const ci = $('#codeInput');
   ci.addEventListener('input', ()=>{ ci.value = normCode(ci.value); });
   ci.addEventListener('keydown', e=>{ if(e.key==='Enter') joinRoom(); });
@@ -3819,6 +3893,8 @@ function bind(){
   $('#confirmOk').addEventListener('click', acceptConfirm);
   $('#confirmNo').addEventListener('click', closeConfirm);
   $('#confirmBox').addEventListener('click', e=>{ if(e.target===$('#confirmBox')) closeConfirm(); });
+  $('#noticeOk').addEventListener('click', closeNotice);
+  $('#notice').addEventListener('click', e=>{ if(e.target===$('#notice')) closeNotice(); });
   $('#btnReconnectCancel').addEventListener('click', ()=>{ if(appMode==='guest'){ multi.reconnecting = false; stopReconnect(); guestEnd(''); } });
   $('#btnChat').addEventListener('click', ()=>toggleChat());
   $('#btnLobbyChat').addEventListener('click', ()=>toggleChat());
