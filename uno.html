@@ -417,10 +417,24 @@ input:focus{box-shadow:0 0 0 4px rgba(255,198,26,.65)}
 'use strict';
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
 const UNO_VERSION = '1.1.0';
-const UNO_SELF_HASH = '4cc27ab3-1vxc';
-const UPDATE_URLS = ['https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html', 'https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html'];
+const UNO_SELF_HASH = 'b01dc421-1wdo';
+const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
+const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
+function b64Utf8(b64){
+  const bin = atob(String(b64).replace(/\s+/g,''));
+  const bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
 async function fetchRemote(){
   let lastErr = null;
+  try{
+    const res = await fetch(UPDATE_API + '?t=' + Date.now(), {cache:'no-store'});
+    if(res.ok){
+      const j = await res.json();
+      if(j && j.content){ const txt = b64Utf8(j.content); if(txt.indexOf('rx-uno-app') >= 0) return txt; }
+    }
+  }catch(e){ lastErr = e; }
   for(const base of UPDATE_URLS){
     try{
       const res = await fetch(base + '?t=' + Date.now(), {cache:'no-store'});
