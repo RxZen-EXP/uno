@@ -801,6 +801,98 @@ body.day .foot-btn{color:#1d3a6b}
 .btn.offline{filter:saturate(.35) brightness(.82)}
 @media (max-width:400px){.rules-illus .card{--cw:29px}.ri-txt{font-size:.78rem}}
 @media (max-height:700px){.rules-illus .card{--cw:30px}}
+/* ===== LOT 11 : CARTOON, ANIMATIONS ET LISIBILITE DES TOURS ===== */
+/* --- Cartes : look cartoon, reflet doux (plus de bande diagonale) --- */
+.card{box-shadow:0 0 0 2px rgba(9,11,40,.55),0 5px 0 rgba(9,11,40,.42),0 10px 18px rgba(0,0,0,.36)}
+.card::after{background:radial-gradient(120% 90% at 18% 6%,rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 55%)}
+.card .oval{box-shadow:inset 0 -4px 0 rgba(0,0,0,.13),inset 0 2px 0 rgba(255,255,255,.95),0 0 0 calc(var(--cw)*.03) rgba(255,255,255,.5),0 3px 6px rgba(0,0,0,.2)}
+.card.wild{background:radial-gradient(circle at 50% 42%,#3b4394 0%,#22275e 50%,#12153a 100%)}
+.card.wild::before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg,rgba(255,255,255,.13) 0 9deg,transparent 9deg 30deg);animation:wildSpin 26s linear infinite;pointer-events:none;z-index:0}
+@keyframes wildSpin{to{transform:rotate(360deg)}}
+.card.back{--bk-bg:conic-gradient(from 0deg at 50% 42%,rgba(255,255,255,.09) 0 9deg,transparent 9deg 30deg),radial-gradient(circle at 50% 36%,#3f479c 0%,#252b6c 52%,#111338 100%)}
+#hand .card.playable{box-shadow:0 0 0 3px #ffe06a,0 0 0 5px rgba(9,11,40,.6),0 6px 0 rgba(9,11,40,.45),0 12px 24px rgba(0,0,0,.42)}
+#hand .card.playable:hover{box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(9,11,40,.6),0 8px 0 rgba(9,11,40,.45),0 18px 28px rgba(0,0,0,.46)}
+#hand .card.drawn{box-shadow:0 0 0 4px #4f93ff,0 0 0 6px rgba(9,11,40,.6),0 6px 0 rgba(9,11,40,.45),0 12px 24px rgba(79,147,255,.5)}
+#hand .card.sel{box-shadow:0 0 0 4px #fff,0 0 0 7px #ffc61a,0 8px 0 rgba(9,11,40,.45),0 16px 28px rgba(0,0,0,.5)}
+/* --- Defausse nette : pas de cartes fantomes penchees, atterrissage sans rotation --- */
+.discard-pile .ghost{display:none}
+.discard-pile .card.landed{animation:landPop .34s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes landPop{0%{transform:translateY(-28px) scale(1.14);opacity:.35}58%{transform:translateY(3px) scale(.96);opacity:1}100%{transform:translateY(0) scale(1)}}
+#discardPile::after{content:"";position:absolute;left:50%;bottom:-9px;width:84%;height:12px;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.42);filter:blur(5px);z-index:0;pointer-events:none}
+/* --- Table et etiquettes --- */
+#table::before{background:radial-gradient(ellipse at 50% 34%,rgba(255,255,255,.13),rgba(8,10,34,.46) 72%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),inset 0 12px 34px rgba(0,0,0,.36),0 0 80px rgba(0,0,0,.3)}
+.pile-lbl{background:rgba(8,10,34,.42);padding:.14em .65em;border-radius:999px;font-size:.72rem;letter-spacing:.06em}
+body.day .pile-lbl{background:rgba(255,255,255,.55);color:#12305e;text-shadow:none}
+/* --- Adversaire actif : halo anime et bulle de reflexion --- */
+.opps{padding-bottom:1.45rem}
+.opp.active{z-index:6;transform:translateY(4px) scale(1.03);animation:oppPulse 1.35s ease-in-out infinite}
+@keyframes oppPulse{0%,100%{box-shadow:0 0 0 3px #ffc61a,0 8px 22px rgba(255,198,26,.3)}50%{box-shadow:0 0 0 4px #ffe06a,0 10px 30px rgba(255,198,26,.6)}}
+.opp.active .ava{animation:avaBob .9s ease-in-out infinite}
+@keyframes avaBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.07)}}
+.opp.is-bot.active::after{content:"🤔 réfléchit…";bottom:-22px;padding:.08em .6em;border-radius:999px;background:rgba(9,11,40,.92);color:#ffe06a;font-size:.64rem;font-weight:800;letter-spacing:.01em;text-shadow:none;box-shadow:0 0 0 2px rgba(255,198,26,.45);animation:thinkGlow 1.2s ease-in-out infinite;white-space:nowrap}
+@keyframes thinkGlow{0%,100%{opacity:1}50%{opacity:.55}}
+.mini-cards.bump{animation:cntBump .34s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cntBump{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
+/* --- Bandeau du tour --- */
+#turnBar.turnPop{animation:turnPop .3s cubic-bezier(.2,1.4,.4,1)}
+#turnBar.me.turnPop{animation:pulseSoft 1.4s infinite,turnPop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes turnPop{0%{transform:scale(.9);opacity:.5}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+/* --- Bandeau d'action (une info a la fois) --- */
+#table{padding-top:2.75rem}
+#table > .game-callout{position:absolute;left:50%;top:.2rem;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:.5rem;max-width:min(93vw,420px);padding:.34rem .9rem .34rem .4rem;border-radius:22px;background:linear-gradient(180deg,rgba(26,31,84,.97),rgba(12,15,44,.97));box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.16);pointer-events:none;text-align:left}
+.game-callout.pop{animation:gcPop .3s cubic-bezier(.2,1.45,.4,1) both}
+@keyframes gcPop{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.88)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.game-callout .gc-ava{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;flex:0 0 auto;background:var(--av,#e8293f);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.7)}
+.game-callout .gc-txt{display:flex;flex-direction:column;gap:.05rem;min-width:0;line-height:1.15}
+.game-callout .gc-txt b{font-size:.92rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-callout .gc-sub{font-size:.74rem;font-weight:700;color:#ffe06a;line-height:1.2}
+.game-callout .gc-sub.warn{color:#ff9aa4}
+.game-callout .gc-dot{width:1.15rem;height:1.15rem;flex:0 0 auto;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),0 0 0 2px rgba(255,255,255,.85);margin-left:auto}
+.game-callout.uno{background:linear-gradient(180deg,#ffe06a,#ffb300)}
+.game-callout.uno .gc-txt b,.game-callout.uno .gc-sub{color:#2b1c00}
+/* --- Pastille de couleur --- */
+.color-orb.pop{animation:orbPop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes orbPop{0%{transform:scale(.75)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* --- Effets --- */
+.fx-land-ring{position:absolute;left:-50px;top:-50px;width:100px;height:100px;border-radius:24%;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 22px rgba(255,224,106,.7);animation:fxLandRing .5s ease-out both}
+@keyframes fxLandRing{0%{transform:scale(.74);opacity:.95}100%{transform:scale(1.22);opacity:0}}
+.fx-frost{background:radial-gradient(ellipse at 50% 48%,rgba(200,240,255,.3),rgba(120,200,255,.08) 42%,transparent 66%);animation:fxFrost .8s ease both}
+@media (max-height:600px) and (orientation:portrait){
+  #deckPile .card,#discardPile .card{--cw:clamp(50px,13.5vh,72px)}
+  #deckLbl{display:none}
+  .orb-row{gap:.25rem;font-size:.68rem}
+  .orb-row .dir-badge{font-size:.62rem;padding:.1em .45em .1em .24em}
+  .orb-row .color-orb{width:1.3rem;height:1.3rem}
+  .opps{padding-bottom:1.2rem}
+  .opp.is-bot.active::after{bottom:-18px}
+  .my-row{gap:.3rem .45rem}
+  .me-bubble{font-size:.76rem;padding:.14rem .5rem .14rem .2rem;gap:.3rem}
+  .me-bubble .ava{width:1.5rem;height:1.5rem;font-size:.85rem}
+  #btnSort,#btnBig{font-size:.78rem;padding:.34em .55em}
+  #btnUno{font-size:1rem;padding:.36em 1em}
+  #table{padding-top:2rem}
+  #table > .game-callout{top:.08rem;padding:.2rem .7rem .2rem .32rem;gap:.35rem;border-radius:16px}
+  .game-callout .gc-ava{width:1.4rem;height:1.4rem;font-size:.82rem}
+  .game-callout .gc-txt b{font-size:.8rem}
+  .game-callout .gc-sub{font-size:.66rem}
+  .game-callout .gc-dot{width:.9rem;height:.9rem}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .opps{padding-bottom:1.05rem}
+  .opp.is-bot.active::after{bottom:-17px;font-size:.55rem;padding:.02em .45em}
+  #table{padding-top:0;padding-left:min(31vw,240px)}
+  #table > .game-callout{left:.45rem;top:50%;transform:translateY(-50%);max-width:calc(min(31vw,240px) - 1rem);padding:.25rem .65rem .25rem .3rem;gap:.35rem;border-radius:16px;align-items:flex-start}
+  #table > .game-callout.pop{animation:gcPopL .3s cubic-bezier(.2,1.45,.4,1) both}
+  #table > .game-callout .gc-txt b{white-space:normal;font-size:.74rem}
+  @keyframes gcPopL{0%{opacity:0;transform:translateY(-50%) translateX(-12px) scale(.9)}100%{opacity:1;transform:translateY(-50%) translateX(0) scale(1)}}
+  .game-callout .gc-ava{width:1.3rem;height:1.3rem;font-size:.76rem}
+  .game-callout .gc-sub{font-size:.6rem}
+  .game-callout .gc-dot{width:.85rem;height:.85rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .opp.active,.opp.active .ava,.opp.is-bot.active::after,.card.wild::before,.mini-cards.bump,.color-orb.pop{animation:none}
+  .game-callout.pop,#table > .game-callout.pop,#turnBar.turnPop,#turnBar.me.turnPop{animation:none}
+}
 </style>
 </head>
 <body>
@@ -918,6 +1010,7 @@ body.day .foot-btn{color:#1d3a6b}
         <div id="discardPile" class="discard-pile"></div>
         <div class="orb-row"><span id="colorOrb" class="color-orb"></span><span id="colorLbl">Couleur</span><span id="dirBadge" class="dir-badge" title="Sens du jeu"><span class="db-ico" aria-hidden="true">↻</span><span id="dirTxt">Horaire</span></span><span id="sideBadge" class="dir-badge side-badge hidden" title="Côté des cartes"><span class="sb-ico" aria-hidden="true">☀️</span><span id="sideTxt">Clair</span></span><span id="stackBadge" class="dir-badge stack-badge hidden" title="Cartes à prendre (cumul)"></span></div>
       </div>
+      <div id="gameCallout" class="game-callout hidden" role="status" aria-live="polite"></div>
     </div>
     <div class="my-area">
       <div class="my-row">
@@ -1155,11 +1248,11 @@ body.day .foot-btn{color:#1d3a6b}
 'use strict';
 const SELF_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.10.0';
-const UNO_SELF_HASH = '860e26a1-5fo7';
+const UNO_VERSION = '1.11.0';
+const UNO_SELF_HASH = 'cb69d51f-5rqe';
 const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
 const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
-const UNO_CHANGELOG = {"1.10.0":["Tournoi local : 3 tours contre les bots (Facile, Normal, Expert) et succès Champion du tournoi.","Règles illustrées avec des cartes : poser, +2/+4, Skip/Reverse, Joker, Flip, 7-0.","Bouton Partager sur l'écran de résultat (partage mobile ou copie du score).","Mode hors-ligne : solo, tournoi, défis, perso, stats et succès marchent sans Internet ; multi et mises à jour affichent un message clair."],"1.9.0":["Les messages flottants passent devant l'écran de victoire.","Un double-clic sur une carte ne joue plus la carte par erreur.","Pseudo limité à 12 caractères, sans caractères spéciaux.","Menus, partie et fenêtres adaptés aux petits écrans en paysage.","Message clair quand l'hôte ferme la salle ou perd la connexion."],"1.8.0":["Bandeau « Quoi de neuf ? » : lis les changements avant d'installer.","Vérification des mises à jour en cours de partie, avec un bouton 🎁 dans la partie.","Bouton « Vérifier les mises à jour » dans le menu.","Retour automatique à la version précédente si la nouvelle version ne démarre pas.","Message clair quand GitHub est injoignable.","Écran de chargement pendant l'installation d'une mise à jour."],"1.7.0":["Pièces à gagner en jouant et éléments à débloquer : avatars, thèmes, dos de cartes.","8 succès à débloquer.","Classement local des 10 meilleures manches."],"1.6.0":["Bots Facile, Normal et Expert avec prénoms et avatars variés.","Mode défi : gagner avec un nombre de cartes limité.","Tutoriel interactif au premier lancement.","Statistiques locales : parties, manches, meilleur score."]};
+const UNO_CHANGELOG = {"1.11.0":["Cartes, table et avatars plus cartoon : contours marqués, reflets doux, dos de cartes ensoleillé.","Animations plus fluides : cartes qui glissent dans la main, atterrissage rebondissant, halo sur le joueur actif et bulle « réfléchit… » pour les bots.","Bandeau d'action unique : une info claire par coup (qui joue quoi, qui pioche, qui passe), fini les messages empilés.","Plus de bande blanche penchée sur les cartes ni de cartes fantômes derrière la défausse.","Les bots jouent moins vite : 2,3 s en Facile, 1,85 s en Normal et 1,35 s en Expert."],"1.10.0":["Tournoi local : 3 tours contre les bots (Facile, Normal, Expert) et succès Champion du tournoi.","Règles illustrées avec des cartes : poser, +2/+4, Skip/Reverse, Joker, Flip, 7-0.","Bouton Partager sur l'écran de résultat (partage mobile ou copie du score).","Mode hors-ligne : solo, tournoi, défis, perso, stats et succès marchent sans Internet ; multi et mises à jour affichent un message clair."],"1.9.0":["Les messages flottants passent devant l'écran de victoire.","Un double-clic sur une carte ne joue plus la carte par erreur.","Pseudo limité à 12 caractères, sans caractères spéciaux.","Menus, partie et fenêtres adaptés aux petits écrans en paysage.","Message clair quand l'hôte ferme la salle ou perd la connexion."],"1.8.0":["Bandeau « Quoi de neuf ? » : lis les changements avant d'installer.","Vérification des mises à jour en cours de partie, avec un bouton 🎁 dans la partie.","Bouton « Vérifier les mises à jour » dans le menu.","Retour automatique à la version précédente si la nouvelle version ne démarre pas.","Message clair quand GitHub est injoignable.","Écran de chargement pendant l'installation d'une mise à jour."],"1.7.0":["Pièces à gagner en jouant et éléments à débloquer : avatars, thèmes, dos de cartes.","8 succès à débloquer.","Classement local des 10 meilleures manches."],"1.6.0":["Bots Facile, Normal et Expert avec prénoms et avatars variés.","Mode défi : gagner avec un nombre de cartes limité.","Tutoriel interactif au premier lancement.","Statistiques locales : parties, manches, meilleur score."]};
 function parseChangelog(txt){ const m = String(txt).match(/const UNO_CHANGELOG = (\{[\s\S]*?\});/); if(!m) return {}; try{ const o = JSON.parse(m[1]); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
 function b64Utf8(b64){
   const bin = atob(String(b64).replace(/\s+/g,''));
@@ -1316,7 +1409,7 @@ function toast(txt, kind, ms){
   t.className = 'toast ' + (kind||'');
   t.textContent = txt;
   box.appendChild(t);
-  while(box.children.length > 4) box.firstChild.remove();
+  while(box.children.length > 2) box.firstChild.remove();
   setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(), 320); }, ms || 2300);
 }
 
@@ -1785,9 +1878,10 @@ function pickBotPool(n){
   });
 }
 function botDelay(s, grace){
+  /* Les bots prennent le temps de "réfléchir" pour qu'on comprenne chaque coup. */
   const lvl = (s && s.rules && s.rules.botLevel) || 'normal';
-  const base = lvl==='expert' ? 650 : lvl==='facile' ? 1350 : 1000;
-  return grace ? Math.max(base, 2200) : base;
+  const base = lvl==='expert' ? 1350 : lvl==='facile' ? 2300 : 1850;
+  return grace ? Math.max(base, 3000) : base;
 }
 function botAction(s, pid){
   const lvl = (s.rules && s.rules.botLevel) || 'normal';
@@ -1865,6 +1959,7 @@ let swapPendingCard = null;
 let swapOpen = false;
 let lastSideSeen = null;
 let flipAnimT = null;
+let lastDiscKey = '', lastTurnText = '', lastColorSeen = '', lastCounts = {}, calloutT = null, resultT = null;
 let gameLog = [];
 let logOpen = false;
 let myName = sanitizeName(store.get('uno.name') || '').trim();
@@ -1889,6 +1984,7 @@ function show(name){
   });
   syncChatUI();
   syncUpdBanner();
+  if(name !== 'game') hideCallout();
 }
 
 /* ===== RENDU DES CARTES ===== */
@@ -2061,24 +2157,110 @@ function fxPlayCard(e, v){
   if(from && to) flyCard(e.card, from, to, {dur:360});
   playCardFx(e.card);
 }
+function fxLand(){
+  if(screen !== 'game' || fxReduced()) return;
+  clearTimeout(fxLand.t);
+  fxLand.t = setTimeout(()=>{ if(screen === 'game') fxAt('fx-land', '<b class="fx-land-ring"></b>', 560); }, 310);
+}
+/* --- Bandeau d'action : un seul message clair à la fois --- */
+function colorCss(c){ return c==='wild' ? 'conic-gradient(#e8293f 0 25%,#ffc61a 0 50%,#17a455 0 75%,#1e5fe0 0)' : (COLOR_HEX[c] || '#5a6199'); }
+function cardCss(c){ return !c ? '#5a6199' : (c.color === 'wild' ? colorCss('wild') : (COLOR_HEX[c.color] || '#5a6199')); }
+function showCallout(o){
+  const el = $('#gameCallout'); if(!el || !o) return;
+  el.className = 'game-callout' + (o.kind ? ' ' + o.kind : '');
+  el.innerHTML = '<span class="gc-ava" style="--av:'+(o.col||'#5a6199')+'">'+(o.em||'🃏')+'</span>'
+    + '<span class="gc-txt"><b>'+esc(o.txt||'')+'</b>'+(o.sub ? '<span class="gc-sub'+(o.warn?' warn':'')+'">'+esc(o.sub)+'</span>' : '')+'</span>'
+    + (o.dot ? '<i class="gc-dot" style="background:'+o.dot+'"></i>' : '');
+  void el.offsetWidth; el.classList.add('pop');
+  clearTimeout(calloutT);
+  calloutT = setTimeout(()=>{ const x = $('#gameCallout'); if(x) x.classList.add('hidden'); }, o.ms || 2300);
+}
+function hideCallout(){ clearTimeout(calloutT); const x = $('#gameCallout'); if(x){ x.classList.add('hidden'); x.innerHTML = ''; } }
+function meFr(t){
+  return String(t)
+    .replace(/^Toi passe son tour/, 'Tu passes ton tour')
+    .replace(/^Toi repasse/, 'Tu repasses')
+    .replace(/^Toi pioche (\d+) cartes et passe/, 'Tu pioches $1 cartes et passes')
+    .replace(/^Toi échange sa main avec (\S+) !/, 'Tu échanges ta main avec $1 !')
+    .replace(/^Toi pioche une carte injouable : tour passé/, 'Carte injouable : passe ton tour')
+    .replace(/^Toi pioche sans trouver de carte jouable : tour passé/, 'Aucune carte jouable : passe ton tour')
+    .replace(/^Toi /, 'Tu ');
+}
 function handleEvents(ev, v){
-  const nameOf = id => { const p = v.players.find(x=>x.id===id); return p ? p.name : '?'; };
+  const rules = v.rules || DEFAULT_RULES;
+  const act = pid => {
+    const i = v.players.findIndex(x=>x.id===pid);
+    const p = v.players[i];
+    if(!p) return {name:'?', em:'🤔', col:'#5a6199', me:false};
+    const a = avatarFor(p, i, rules);
+    return {name: p.id===v.myId ? 'Toi' : p.name, em:a.em, col:a.col, me:p.id===v.myId};
+  };
+  let lead = null, subs = [], warn = false;
+  const addSub = (t, w) => { t = meFr(t); if(!t) return; if(subs.indexOf(t) < 0) subs.push(t); if(w) warn = true; };
   for(const e of ev){
     if(e.type==='play'){
-      toast(nameOf(e.pid)+' joue : '+cardName(e.card));
-      addLog(nameOf(e.pid)+' joue '+cardName(e.card), 'play');
+      const a = act(e.pid);
+      lead = {txt: a.me ? ('Tu joues ' + cardName(e.card)) : (a.name + ' joue ' + cardName(e.card)), em:a.em, col:a.col, dot:cardCss(e.card)};
+      addLog(a.name+' joue '+cardName(e.card), 'play');
       Sound.sfx(e.card.value==='skip' ? 'skip' : e.card.value==='rev' ? 'reverse' : 'play');
       fxPlayCard(e, v);
     }
-    else if(e.type==='draw'){ toast(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte'); addLog(e.pid===v.myId ? 'Tu pioches une carte' : nameOf(e.pid)+' pioche une carte', 'draw'); Sound.sfx('draw'); fxDraw(e, v, 1); }
-    else if(e.type==='uno'){ toast(nameOf(e.pid)+' dit UNO !', 'uno'); addLog(nameOf(e.pid)+' dit UNO !', 'uno'); Sound.sfx('uno'); if(e.pid===v.myId) roundUnoOk = true; }
-    else if(e.type==='penalty'){ toast(nameOf(e.pid)+' a oublié de dire UNO : +2 cartes !', 'warn'); addLog(nameOf(e.pid)+' oublie UNO : +2 cartes', 'warn'); Sound.sfx('penalty'); fxDraw(e, v, 2, true); if(e.pid===v.myId) roundUnoPen = true; }
-    else if(e.type==='msg'){ toast(e.txt); addLog(e.txt, 'sys'); }
-    else if(e.type==='stack'){ const t = (e.pid===v.myId ? 'Tu dois prendre ' : e.name+' doit prendre ')+e.total+' carte'+(e.total>1?'s':'')+' (ou cumuler un +2/+4)'; toast(t, 'warn'); addLog(t, 'warn'); Sound.sfx('draw'); }
-    else if(e.type==='drawN'){ const t = (e.pid===v.myId ? 'Tu pioches ' : nameOf(e.pid)+' pioche ') + e.n + ' carte' + (e.n>1?'s':''); if(e.card) addLog(t+' (carte jouable)', 'draw'); else addLog(t, 'draw'); toast(t); Sound.sfx('draw'); fxDraw(e, v, e.n); }
-    else if(e.type==='flip'){ const t = e.side==='d' ? '🔄 Flip ! Les cartes passent côté sombre' : '🔄 Flip ! Les cartes repassent côté clair'; toast(t, 'uno'); addLog(t, 'sys'); Sound.sfx('reverse'); }
-    else if(e.type==='color'){ Sound.sfx('color'); addLog('Couleur : '+COLOR_FR[e.color], 'color'); }
-    else if(e.type==='win'){ Sound.sfx(e.pid===v.myId ? 'win' : 'lose'); addLog(nameOf(e.pid)+' gagne la manche (+'+e.pts+' pts)', 'win'); }
+    else if(e.type==='draw'){
+      const a = act(e.pid);
+      const t = a.me ? 'Tu pioches une carte' : a.name+' pioche une carte';
+      addLog(t, 'draw'); Sound.sfx('draw'); fxDraw(e, v, 1);
+      if(!lead) lead = {txt:t, em:a.em, col:a.col}; else addSub(t);
+    }
+    else if(e.type==='drawN'){
+      const a = act(e.pid);
+      const t = (a.me ? 'Tu pioches ' : a.name+' pioche ') + e.n + ' carte' + (e.n>1?'s':'');
+      if(e.card) addLog(t+' (carte jouable)', 'draw'); else addLog(t, 'draw');
+      Sound.sfx('draw'); fxDraw(e, v, e.n);
+      if(!lead) lead = {txt:t, em:a.em, col:a.col}; else addSub(t);
+      if(e.penalty) addSub('Pénalité : ' + (a.me ? 'tu passes ton tour' : 'tour passé'), true);
+      else if(e.card) addSub(a.me ? 'Carte jouable : tu peux la poser' : 'Carte jouable : il peut la poser');
+    }
+    else if(e.type==='uno'){
+      const a = act(e.pid);
+      const t = a.me ? 'Tu dis UNO !' : a.name+' dit UNO !';
+      addLog(t, 'uno'); Sound.sfx('uno'); if(e.pid===v.myId) roundUnoOk = true;
+      if(!lead) lead = {txt:t, em:a.em, col:a.col, kind:'uno'}; else addSub(t);
+    }
+    else if(e.type==='penalty'){
+      const a = act(e.pid);
+      addLog(a.name+' oublie UNO : +2 cartes', 'warn'); Sound.sfx('penalty'); fxDraw(e, v, 2);
+      if(e.pid===v.myId) roundUnoPen = true;
+      addSub(a.me ? 'Tu as oublié UNO : +2 cartes !' : a.name+' a oublié UNO : +2 cartes !', true);
+    }
+    else if(e.type==='msg'){ addLog(e.txt, 'sys'); addSub(e.txt); }
+    else if(e.type==='stack'){
+      const a = act(e.pid);
+      const t = (a.me ? 'Tu dois prendre ' : a.name+' doit prendre ') + e.total + ' carte' + (e.total>1?'s':'') + ' (ou cumuler un +2/+4)';
+      addLog(t, 'warn'); Sound.sfx('draw'); addSub(t, true);
+    }
+    else if(e.type==='flip'){
+      const t = e.side==='d' ? '🔄 Flip ! Les cartes passent côté sombre' : '🔄 Flip ! Les cartes repassent côté clair';
+      addLog(t, 'sys'); Sound.sfx('reverse');
+      if(!lead) lead = {txt:t, em:'🔄', col:'#7a3be0', kind:'uno'}; else addSub(t);
+    }
+    else if(e.type==='color'){
+      const a = act(e.pid);
+      Sound.sfx('color'); addLog('Couleur : '+COLOR_FR[e.color], 'color');
+      if(!lead) lead = {txt: a.me ? ('Tu choisis ' + COLOR_FR[e.color].toLowerCase()) : (a.name+' choisit '+COLOR_FR[e.color].toLowerCase()), em:a.em, col:a.col, dot:colorCss(e.color)};
+      else addSub('Couleur : '+COLOR_FR[e.color]);
+    }
+    else if(e.type==='win'){
+      const a = act(e.pid);
+      Sound.sfx(e.pid===v.myId ? 'win' : 'lose');
+      addLog(a.name+' gagne la manche (+'+e.pts+' pts)', 'win');
+      if(!lead) lead = {txt: a.me ? '🏆 Tu gagnes la manche !' : '🏆 '+a.name+' gagne la manche !', em:a.em, col:a.col, kind:'uno'};
+    }
+  }
+  if(lead){
+    lead.sub = subs.join(' · ');
+    lead.warn = warn;
+    if(!lead.ms) lead.ms = 1600 + Math.min(2, subs.length) * 400;
+    showCallout(lead);
   }
 }
 function renderGame(v, ev){
@@ -2089,9 +2271,11 @@ function renderGame(v, ev){
   const myTurn = v.phase!=='gameover' && !!curP && curP.id===me;
   const rules = v.rules || DEFAULT_RULES;
   const isSpec = !v.players.some(p=>p.id===me);
+  const wasRoundOver = roundOverSeen;
   if(v.phase === 'gameover') roundOverSeen = true;
   else if(roundOverSeen){ roundOverSeen = false; roundUnoOk = false; roundUnoPen = false; }
-  if(v.round !== lastRoundSeen){ lastRoundSeen = v.round; roundUnoOk = false; roundUnoPen = false; selectedCardId = null; closeSwapPicker(); gameLog = []; addLog('Manche '+v.round, 'head'); if(rulesSummary(rules) !== 'Règles classiques') addLog('Options : '+rulesSummary(rules), 'sys'); Sound.sfx('deal'); }
+  const roundJustStarted = v.round !== lastRoundSeen || (v.phase !== 'gameover' && wasRoundOver);
+  if(roundJustStarted){ lastRoundSeen = v.round; roundUnoOk = false; roundUnoPen = false; selectedCardId = null; closeSwapPicker(); gameLog = []; lastCounts = {}; lastDiscKey = ''; lastColorSeen = ''; addLog('Manche '+v.round, 'head'); if(rulesSummary(rules) !== 'Règles classiques') addLog('Options : '+rulesSummary(rules), 'sys'); Sound.sfx('deal'); }
   if(v.side !== lastSideSeen){
     lastSideSeen = v.side;
     if(rules.flip){
@@ -2113,20 +2297,24 @@ function renderGame(v, ev){
   let tt;
   if(v.phase==='gameover') tt = v.matchWinner ? 'Partie terminée' : 'Manche terminée';
   else if(myTurn) tt = v.phase==='chooseColor' ? 'Choisis une couleur' : (selectedCardId ? 'Valide ou annule ta carte' : (pend>0 ? 'Cumul +'+pend+' : joue ou pioche' : (v.hasDrawn ? 'Joue la carte piochée… ou passe' : 'À toi de jouer !')));
-  else tt = (isSpec ? '👀 ' : '')+'Tour de '+(curP ? curP.name : '…')+'…';
-  const tb = $('#turnBar'); tb.textContent = tt; tb.classList.toggle('me', !!myTurn && v.phase!=='gameover');
+  else tt = (isSpec ? '👀 ' : '⏳ ')+'Au tour de '+(curP ? curP.name : '…')+'…';
+  const tb = $('#turnBar'); tb.textContent = tt;
+  tb.classList.toggle('me', !!myTurn && v.phase!=='gameover');
+  if(tt !== lastTurnText){ lastTurnText = tt; tb.classList.remove('turnPop'); void tb.offsetWidth; tb.classList.add('turnPop'); }
 
   let oh = '';
   v.players.forEach((p,i)=>{
     if(p.id===me) return;
     const isAct = v.phase!=='gameover' && !!curP && curP.id===p.id;
     const cnt = v.counts[p.id] != null ? v.counts[p.id] : 0;
+    const bump = lastCounts[p.id] !== undefined && lastCounts[p.id] !== cnt;
+    lastCounts[p.id] = cnt;
     const uncalled = v.unoPending===p.id && !v.unoCalled[p.id];
     const ava = avatarFor(p, i, rules);
-    oh += '<div class="opp '+(isAct?'active':'')+' '+(cnt===1?'one':'')+'" data-pid="'+esc(p.id)+'">'
+    oh += '<div class="opp '+(isAct?'active ':'')+(p.isBot?'is-bot ':'')+(cnt===1?'one':'')+'" data-pid="'+esc(p.id)+'">'
       + '<div class="ava" style="--av:'+ava.col+'">'+ava.em+'</div>'
       + '<div class="opp-info"><span class="opp-name">'+esc(p.name)+(p.isBot?' <em>IA</em>':'')+(rules.teams?'<span class="team-tag t'+(i%2)+'">Éq. '+(i%2?'B':'A')+'</span>':'')+'</span>'
-      + '<div class="mini-cards"><span class="mini-stack"><i></i><i></i><i></i></span>'+cnt+' carte'+(cnt>1?'s':'')+'</div></div>'
+      + '<div class="mini-cards'+(bump?' bump':'')+'"><span class="mini-stack"><i></i><i></i><i></i></span>'+cnt+' carte'+(cnt>1?'s':'')+'</div></div>'
       + (cnt===1?'<span class="uno-tag">UNO!</span>':'')
       + (uncalled?'<span class="uno-tag warn">UNO ?</span>':'')
       + (appMode==='host' && !p.isBot ? '<button type="button" class="opp-kick" data-kick="'+esc(p.id)+'" title="Expulser '+esc(p.name)+'" aria-label="Expulser '+esc(p.name)+'">✖</button>' : '')
@@ -2145,12 +2333,19 @@ function renderGame(v, ev){
   const top = v.top;
   const disc = $('#discardPile');
   const topChanged = !!top && top.id !== lastTopId;
-  disc.innerHTML = '<div class="card back ghost g1'+(darkSide?' dark':'')+'"></div><div class="card back ghost g2'+(darkSide?' dark':'')+'"></div>' + cardFace(top, topChanged ? 'landed' : '');
+  const discKey = top ? top.id + '|' + (darkSide ? 'd' : 'l') : '';
+  if(discKey !== lastDiscKey || !disc.firstElementChild){
+    lastDiscKey = discKey;
+    disc.innerHTML = cardFace(top, topChanged ? 'landed' : '');
+    if(topChanged) fxLand();
+  }
   lastTopId = top ? top.id : null;
 
   const orb = $('#colorOrb');
   if(v.activeColor){ orb.style.setProperty('--orb', COLOR_HEX[v.activeColor]); orb.textContent=''; $('#colorLbl').textContent = COLOR_FR[v.activeColor]; }
   else { orb.style.setProperty('--orb', '#4a4f8a'); orb.textContent='?'; $('#colorLbl').textContent = 'Couleur'; }
+  const colorKey = v.activeColor || '';
+  if(colorKey !== lastColorSeen){ lastColorSeen = colorKey; if(colorKey){ orb.classList.remove('pop'); void orb.offsetWidth; orb.classList.add('pop'); } }
   const db = $('#dirBadge');
   if(db){ const ico = db.querySelector('.db-ico'); if(ico) ico.textContent = v.dir === 1 ? '↻' : '↺'; const dt = $('#dirTxt'); if(dt) dt.textContent = v.dir === 1 ? 'Horaire' : 'Anti-horaire'; db.classList.toggle('rev', v.dir !== 1); db.title = v.dir === 1 ? 'Sens du jeu : horaire (flèches qui tournent)' : 'Sens du jeu : anti-horaire (flèches qui tournent à l\'envers)'; }
   const tableEl = $('#table'); if(tableEl) tableEl.classList.toggle('rev', v.dir !== 1);
@@ -2180,6 +2375,10 @@ function renderGame(v, ev){
 
   const handEl = $('#hand');
   const hand = sortHand(v.myHand);
+  const prevHandRects = new Map();
+  if(!roundJustStarted && handEl.children.length){
+    handEl.querySelectorAll('.card').forEach(el=>{ const id = el.getAttribute('data-id'); if(id) prevHandRects.set(id, el.getBoundingClientRect()); });
+  }
   handEl.innerHTML = hand.map(c=>{
     const can = playableIds.has(c.id);
     const dim = myTurn && v.phase==='play' && !can;
@@ -2188,6 +2387,24 @@ function renderGame(v, ev){
     return cardFace(c, (can?'playable ':'') + (dim?'dim ':'') + (drawn?'drawn ':'') + (sel?'sel':''));
   }).join('');
   layoutHand();
+  if(!fxReduced()){
+    handEl.querySelectorAll('.card').forEach((el, idx)=>{
+      const id = el.getAttribute('data-id');
+      if(prevHandRects.size){
+        const old = prevHandRects.get(id);
+        if(old){
+          if(el.classList.contains('sel')) return;
+          const nw = el.getBoundingClientRect();
+          const dx = Math.round(old.left - nw.left), dy = Math.round(old.top - nw.top);
+          if(Math.abs(dx) > 1 || Math.abs(dy) > 1) el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0px,0px)'}], {duration:240, easing:'cubic-bezier(.2,.85,.3,1)'});
+        } else {
+          el.animate([{opacity:0,transform:'translateY(16px) scale(.82)'},{opacity:1,transform:'none'}], {duration:280, delay:idx*35, easing:'cubic-bezier(.2,1.35,.4,1)', fill:'backwards'});
+        }
+      } else if(roundJustStarted){
+        el.animate([{opacity:0,transform:'translateY(26px) scale(.8)'},{opacity:1,transform:'none'}], {duration:320, delay:idx*55, easing:'cubic-bezier(.2,1.4,.4,1)', fill:'backwards'});
+      }
+    });
+  }
 
   const selActive = !!selectedCardId && playableIds.has(selectedCardId);
   const ca = $('#cardActions'); if(ca) ca.classList.toggle('hidden', !selActive);
@@ -2213,13 +2430,21 @@ function renderGame(v, ev){
   if(pickerOpen && !needPick && !colorPendingCard) closeColorPicker();
   if(swapOpen && !(myTurn && v.phase==='play' && swapPendingCard && v.myHand.some(c=>c.id===swapPendingCard))) closeSwapPicker();
 
+  if(roundJustStarted && !(ev && ev.length)){
+    const subTxt = (appMode==='solo' && tour.on ? '🏆 '+tour.stages[tour.stage].name+' · ' : '') + (myTurn ? (v.phase==='chooseColor' ? 'Choisis une couleur' : 'À toi de jouer !') : (isSpec ? 'La manche commence' : 'Au tour de '+(curP ? curP.name : '…')));
+    showCallout({ em:'🃏', col:'#5a6199', txt:'Manche '+v.round+(rules.target>1?' / '+rules.target:''), sub:subTxt, ms:2200 });
+  }
   if(ev && ev.length) handleEvents(ev, v);
   syncChatUI();
   const nowMyTurn = myTurn && v.phase==='play';
   if(nowMyTurn && !lastMyTurn) Sound.sfx('turn');
   lastMyTurn = nowMyTurn;
 
-  if(v.phase==='gameover'){ selectedCardId = null; showResult(v); } else hideResult();
+  if(v.phase==='gameover'){
+    selectedCardId = null;
+    if(!$('#result').classList.contains('hidden')) showResult(v);
+    else { clearTimeout(resultT); resultT = setTimeout(()=>{ if(gameView === v && v.phase==='gameover') showResult(v); }, 760); }
+  } else hideResult();
 }
 
 function burstConfetti(){
@@ -2332,7 +2557,7 @@ function showResult(v){
   burstConfetti();
   box.classList.remove('hidden');
 }
-function hideResult(){ const b = $('#result'); if(b){ b.classList.add('hidden'); } lastResultKey = ''; lastResultView = null; }
+function hideResult(){ clearTimeout(resultT); const b = $('#result'); if(b){ b.classList.add('hidden'); } lastResultKey = ''; lastResultView = null; }
 
 /* ===== SELECTEUR DE COULEUR ===== */
 const PICKER_FR = {red:'Rouge', yellow:'Jaune', green:'Vert', blue:'Bleu'};
@@ -2520,7 +2745,7 @@ function scheduleBot(){
     const r = applyAction(s, p.id, botAction(s, p.id));
     if(r.ok){ renderSoloState(r.ev); scheduleBot(); }
     else { renderSoloState([]); scheduleBot(); }
-  }, humanPending ? 2400 : botDelay(s, false));
+  }, humanPending ? 3000 : botDelay(s, false));
 }
 function roundOpts(s){
   const wi = Math.max(0, s.players.findIndex(p=>p.id===s.winner));
