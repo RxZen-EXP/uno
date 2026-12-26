@@ -889,9 +889,59 @@ body.day .pile-lbl{background:rgba(255,255,255,.55);color:#12305e;text-shadow:no
   .game-callout .gc-sub{font-size:.6rem}
   .game-callout .gc-dot{width:.85rem;height:.85rem}
 }
+/* ===== LOT 12 : DEFI DU JOUR, REACTIONS DES BOTS, CONFORT ===== */
+.menu-sub .btn.daily{background:linear-gradient(180deg,rgba(255,224,106,.3),rgba(255,154,46,.2));box-shadow:0 4px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,224,106,.55);color:#ffe9a8}
+.daily-line{color:#ffe9a8}
+body.day .menu-sub .btn.daily{color:#4a2400}
+body.day .daily-line{color:#4a2400}
+.sound-tog{width:1.9rem;height:1.9rem;border-radius:50%;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);font-size:.92rem;line-height:1;display:grid;place-items:center;flex:0 0 auto;padding:0}
+.sound-tog.off{opacity:.45;filter:grayscale(1)}
+/* --- Bulle de reaction des bots --- */
+.opp-say{position:absolute;left:-.3rem;top:-.72rem;background:#fff;color:#1b1f45;font-weight:800;font-size:.68rem;padding:.14em .58em;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.55);z-index:7;pointer-events:none;animation:sayPop .28s cubic-bezier(.2,1.5,.4,1) both}
+.opp-say::after{content:"";position:absolute;left:.85rem;bottom:-3px;width:8px;height:8px;background:#fff;transform:rotate(45deg);border-radius:2px}
+@keyframes sayPop{0%{opacity:0;transform:translateY(6px) scale(.7)}100%{opacity:1;transform:none}}
+/* --- Aucune carte jouable : la pioche saute aux yeux --- */
+#deckPile.must-draw{animation:deckPulse .9s ease-in-out infinite,deckNudge .9s ease-in-out infinite}
+@keyframes deckNudge{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(0)}}
+/* --- Nouveaux elements a debloquer --- */
+.theme-grid{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+.back-grid{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+body[data-back="flamme"] .card.back:not(.dark):not(.mini), .card.back.bk-flamme{--bk-bg:repeating-linear-gradient(135deg,rgba(255,220,120,.14) 0 7px,transparent 7px 14px),linear-gradient(160deg,#4a1206,#b3260a 55%,#ff8a1e);--bk-oval:radial-gradient(circle at 35% 28%,#fff6c0,#ffc61a 50%,#ff5a1e);--bk-logo:#4a1206;--bk-ring:rgba(255,255,255,.9)}
+body[data-theme="bonbon"] #bg{background:radial-gradient(1200px 800px at 18% 8%,#ff7ab6 0%,#a94bd8 46%,#3a156e 100%)}
+body[data-theme="bonbon"] #bg span:nth-child(1){background:#ff4f93}
+body[data-theme="bonbon"] #bg span:nth-child(2){background:#4fd0ff}
+body[data-theme="bonbon"] #bg span:nth-child(3){background:#ffd84a}
+body[data-theme="bonbon"] #bg span:nth-child(4){background:#9b5cff}
+body[data-theme="bonbon"] #bg span:nth-child(5){background:#5fe3ff}
+body[data-theme="bonbon"] #table::before{background:radial-gradient(ellipse at 50% 38%,rgba(255,220,245,.22),rgba(50,14,90,.6) 72%);box-shadow:inset 0 0 0 2px rgba(255,210,240,.32),inset 0 10px 34px rgba(0,0,0,.38),0 0 70px rgba(255,122,182,.25)}
+body.day[data-theme="bonbon"] #bg{background:radial-gradient(1200px 800px at 18% 8%,#ffe1ef 0%,#ffb3d6 46%,#b99bf5 100%)}
+/* --- Menu compact sur petits ecrans en portrait --- */
+@media (max-height:600px) and (orientation:portrait){
+  .menu-wrap{gap:.32rem;padding:.45rem .8rem 1.55rem;justify-content:flex-start}
+  .logo{font-size:clamp(2.6rem,13vh,3.6rem)}
+  .logo-cards{display:none}
+  .tagline{margin-top:.2rem;font-size:.82rem}
+  .menu-btns{gap:.4rem;width:min(320px,94vw)}
+  .solo-row{font-size:.8rem;gap:.3rem}
+  .solo-row .chip{padding:.18em .55em;font-size:.76rem}
+  .menu-btns .btn.big{font-size:1.08rem;padding:.42em 1.1em}
+  .menu-sub{gap:.3rem}
+  .menu-sub .btn.small{font-size:.74rem;padding:.32em .6em}
+  .menu-sub .btn.daily{font-size:.72rem;padding:.3em .55em}
+  .coin-chip{font-size:.74rem;padding:.24em .6em}
+  .menu-rules{font-size:.68rem;line-height:1.2}
+  .sound-bar{padding:.25rem .7rem;font-size:.78rem}
+  .sound-bar input[type=range]{height:6px}
+  .sound-tog{width:1.6rem;height:1.6rem;font-size:.8rem}
+  .menu-foot{bottom:.2rem;font-size:.64rem;gap:.2rem}
+  .foot-btn{font-size:.64rem}
+  #turnBar{white-space:normal;line-height:1.1}
+}
+@media (max-width:380px){#turnBar{white-space:normal;line-height:1.12}}
 @media (prefers-reduced-motion:reduce){
   .opp.active,.opp.active .ava,.opp.is-bot.active::after,.card.wild::before,.mini-cards.bump,.color-orb.pop{animation:none}
   .game-callout.pop,#table > .game-callout.pop,#turnBar.turnPop,#turnBar.me.turnPop{animation:none}
+  .opp-say,#deckPile.must-draw{animation:none}
 }
 </style>
 </head>
@@ -935,11 +985,13 @@ body.day .pile-lbl{background:rgba(255,255,255,.55);color:#12305e;text-shadow:no
           <button id="btnAch" class="btn ghost small">🏆 Succès</button>
           <button id="btnRecords" class="btn ghost small">🥇 Records</button>
           <button id="btnTournoi" class="btn ghost small">🏆 Tournoi</button>
+          <button id="btnDaily" class="btn ghost small daily" title="Une partie solo identique pour tous, chaque jour">📅 Défi du jour</button>
           <button id="btnCoins" class="coin-chip" type="button" title="Tes pièces — clique pour débloquer des éléments">🪙 <b class="coin-count">0</b></button>
         </div>
         <div id="menuRules" class="menu-rules">Partie : Règles classiques</div>
+        <div id="dailyLine" class="menu-rules daily-line"></div>
       </div>
-      <div class="sound-bar"><span>🔈</span><input id="volSlider" type="range" min="0" max="100" value="60" aria-label="Volume"><span id="volLbl">60%</span></div>
+      <div class="sound-bar"><span>🔈</span><input id="volSlider" type="range" min="0" max="100" value="60" aria-label="Volume"><span id="volLbl">60%</span><button id="btnMusic" class="sound-tog" type="button" title="Couper la musique de fond" aria-label="Activer ou couper la musique de fond" aria-pressed="true">🎵</button></div>
       <footer class="menu-foot"><span id="verLabel">v1.0.0</span><span>·</span><span id="updState">…</span><span>·</span><button id="btnCheckUpd" class="foot-btn" type="button">Vérifier les mises à jour</button></footer>
     </div>
   </section>
@@ -1218,6 +1270,8 @@ body.day .pile-lbl{background:rgba(255,255,255,.55);color:#12305e;text-shadow:no
       <li><b>Points</b> : chiffres = leur valeur, Skip/Reverse/+2 = 20 pts, Jokers = 50 pts. Le gagnant marque les points des cartes qui restent aux autres.</li>
       <li><b>Options</b> (bouton ⚙️ Options) : cumul +2/+4 (un +2 ou +4 renvoyé au suivant), règle du 7-0 (un 7 échange ta main avec un joueur, un 0 fait tourner les mains), effet de la 1re carte, « pas de merci » (piocher jusqu'à une carte jouable), 2 contre 2 (4 joueurs, le premier sans cartes fait gagner son équipe), cartes de départ (5, 7 ou 9) et manches gagnantes (1, 3 ou 5).</li>
       <li><b>UNO Flip</b> : chaque carte a un côté clair et un côté sombre. Un Flip retourne toutes les cartes et tu rejoues. Côté sombre : les +2 deviennent +5 et les Jokers +4 deviennent des Jokers +6.</li>
+      <li><b>Défi du jour</b> (bouton 📅) : une partie solo avec des règles imposées, la même pour tout le monde ce jour-là. Gagne-la pour un bonus de pièces. Ton meilleur score du jour est enregistré.</li>
+      <li><b>Raccourcis en partie</b> : <b>U</b> = crier UNO, <b>D</b> = piocher, <b>Entrée</b> = jouer la carte sélectionnée, <b>Échap</b> = annuler.</li>
     </ul>
     <button id="btnRulesClose" class="btn red">Compris !</button>
   </div>
@@ -1248,11 +1302,11 @@ body.day .pile-lbl{background:rgba(255,255,255,.55);color:#12305e;text-shadow:no
 'use strict';
 const SELF_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 /* ===== MISE A JOUR AUTO (GitHub) ===== */
-const UNO_VERSION = '1.11.0';
-const UNO_SELF_HASH = 'cb69d51f-5rqe';
+const UNO_VERSION = '1.12.0';
+const UNO_SELF_HASH = 'd1b5b224-65ty';
 const UPDATE_API = 'https://api.github.com/repos/RxZen-EXP/uno/contents/uno.html';
 const UPDATE_URLS = ['https://raw.githubusercontent.com/RxZen-EXP/uno/main/uno.html', 'https://cdn.jsdelivr.net/gh/RxZen-EXP/uno@main/uno.html'];
-const UNO_CHANGELOG = {"1.11.0":["Cartes, table et avatars plus cartoon : contours marqués, reflets doux, dos de cartes ensoleillé.","Animations plus fluides : cartes qui glissent dans la main, atterrissage rebondissant, halo sur le joueur actif et bulle « réfléchit… » pour les bots.","Bandeau d'action unique : une info claire par coup (qui joue quoi, qui pioche, qui passe), fini les messages empilés.","Plus de bande blanche penchée sur les cartes ni de cartes fantômes derrière la défausse.","Les bots jouent moins vite : 2,3 s en Facile, 1,85 s en Normal et 1,35 s en Expert."],"1.10.0":["Tournoi local : 3 tours contre les bots (Facile, Normal, Expert) et succès Champion du tournoi.","Règles illustrées avec des cartes : poser, +2/+4, Skip/Reverse, Joker, Flip, 7-0.","Bouton Partager sur l'écran de résultat (partage mobile ou copie du score).","Mode hors-ligne : solo, tournoi, défis, perso, stats et succès marchent sans Internet ; multi et mises à jour affichent un message clair."],"1.9.0":["Les messages flottants passent devant l'écran de victoire.","Un double-clic sur une carte ne joue plus la carte par erreur.","Pseudo limité à 12 caractères, sans caractères spéciaux.","Menus, partie et fenêtres adaptés aux petits écrans en paysage.","Message clair quand l'hôte ferme la salle ou perd la connexion."],"1.8.0":["Bandeau « Quoi de neuf ? » : lis les changements avant d'installer.","Vérification des mises à jour en cours de partie, avec un bouton 🎁 dans la partie.","Bouton « Vérifier les mises à jour » dans le menu.","Retour automatique à la version précédente si la nouvelle version ne démarre pas.","Message clair quand GitHub est injoignable.","Écran de chargement pendant l'installation d'une mise à jour."],"1.7.0":["Pièces à gagner en jouant et éléments à débloquer : avatars, thèmes, dos de cartes.","8 succès à débloquer.","Classement local des 10 meilleures manches."],"1.6.0":["Bots Facile, Normal et Expert avec prénoms et avatars variés.","Mode défi : gagner avec un nombre de cartes limité.","Tutoriel interactif au premier lancement.","Statistiques locales : parties, manches, meilleur score."]};
+const UNO_CHANGELOG = {"1.12.0":["Corrections : une action refusée ne déclenche plus la pénalité UNO, le UNO pré-appelé n'est plus offert après une pioche, et la règle du 7-0 ne permet plus d'échanger avec un coéquipier.","Défi du jour : chaque jour, une partie solo identique pour tous avec des règles imposées, un record du jour et un bonus de pièces à la première victoire.","Les bots réagissent avec une petite bulle (😏, 😱, 😅) quand ils jouent un +2/+4 ou prennent des cartes.","Aucune carte jouable : le bandeau l'indique et la pioche clignote. Raccourcis clavier : U (UNO), D (piocher), Entrée (jouer), Échap (annuler).","6 nouveaux succès, un thème Bonbon, un dos de cartes Flamme et un avatar dragon à débloquer.","Statistiques enrichies (meilleure série, parties jouées), bouton 🎵 pour la musique, confirmation avant de quitter une partie, et bot qui prend le relais en multi si un joueur absent tarde à jouer."],"1.11.0":["Cartes, table et avatars plus cartoon : contours marqués, reflets doux, dos de cartes ensoleillé.","Animations plus fluides : cartes qui glissent dans la main, atterrissage rebondissant, halo sur le joueur actif et bulle « réfléchit… » pour les bots.","Bandeau d'action unique : une info claire par coup (qui joue quoi, qui pioche, qui passe), fini les messages empilés.","Plus de bande blanche penchée sur les cartes ni de cartes fantômes derrière la défausse.","Les bots jouent moins vite : 2,3 s en Facile, 1,85 s en Normal et 1,35 s en Expert."],"1.10.0":["Tournoi local : 3 tours contre les bots (Facile, Normal, Expert) et succès Champion du tournoi.","Règles illustrées avec des cartes : poser, +2/+4, Skip/Reverse, Joker, Flip, 7-0.","Bouton Partager sur l'écran de résultat (partage mobile ou copie du score).","Mode hors-ligne : solo, tournoi, défis, perso, stats et succès marchent sans Internet ; multi et mises à jour affichent un message clair."],"1.9.0":["Les messages flottants passent devant l'écran de victoire.","Un double-clic sur une carte ne joue plus la carte par erreur.","Pseudo limité à 12 caractères, sans caractères spéciaux.","Menus, partie et fenêtres adaptés aux petits écrans en paysage.","Message clair quand l'hôte ferme la salle ou perd la connexion."],"1.8.0":["Bandeau « Quoi de neuf ? » : lis les changements avant d'installer.","Vérification des mises à jour en cours de partie, avec un bouton 🎁 dans la partie.","Bouton « Vérifier les mises à jour » dans le menu.","Retour automatique à la version précédente si la nouvelle version ne démarre pas.","Message clair quand GitHub est injoignable.","Écran de chargement pendant l'installation d'une mise à jour."],"1.7.0":["Pièces à gagner en jouant et éléments à débloquer : avatars, thèmes, dos de cartes.","8 succès à débloquer.","Classement local des 10 meilleures manches."],"1.6.0":["Bots Facile, Normal et Expert avec prénoms et avatars variés.","Mode défi : gagner avec un nombre de cartes limité.","Tutoriel interactif au premier lancement.","Statistiques locales : parties, manches, meilleur score."]};
 function parseChangelog(txt){ const m = String(txt).match(/const UNO_CHANGELOG = (\{[\s\S]*?\});/); if(!m) return {}; try{ const o = JSON.parse(m[1]); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
 function b64Utf8(b64){
   const bin = atob(String(b64).replace(/\s+/g,''));
@@ -1362,13 +1416,13 @@ function cleanName(v){ const s = sanitizeName(v).trim(); return s || 'Joueur'; }
 const COLORS = ['red','yellow','green','blue'];
 const COLOR_FR = {red:'Rouge', yellow:'Jaune', green:'Vert', blue:'Bleu'};
 const COLOR_HEX = {red:'#ff3b4e', yellow:'#ffc61a', green:'#27c26c', blue:'#2f7bff'};
-const AV_EMOJI = ['🐼','🦊','🐸','🐙','🦄','🐯','🐶','🐱','🐵','🐰','🐨','🐷','🦁','🐧','🐢','🦉'];
+const AV_EMOJI = ['🐼','🦊','🐸','🐙','🦄','🐯','🐶','🐱','🐵','🐰','🐨','🐷','🦁','🐧','🐢','🦉','🐲'];
 const AV_COLORS = ['#e8293f','#2f7bff','#17a455','#f0a800','#9b5cff','#ff7a2f','#00b8c8','#e05fa8'];
-const THEMES = ['classique','foret','plage','espace','neon'];
-const THEME_LABEL = {classique:'Classique', foret:'Forêt', plage:'Plage', espace:'Espace', neon:'Néon'};
-const THEME_SW = {classique:['#2b2f86','#141743'], foret:['#1d5c3a','#2fbf6b'], plage:['#ff9a6b','#1f7fb8'], espace:['#2a1d6b','#05061a'], neon:['#7b2fff','#00f0ff']};
-const CARD_BACKS = ['classic','diamant','etoiles','rayures'];
-const CARD_BACK_LABEL = {classic:'Classique', diamant:'Diamant', etoiles:'Étoiles', rayures:'Rayures'};
+const THEMES = ['classique','foret','plage','espace','neon','bonbon'];
+const THEME_LABEL = {classique:'Classique', foret:'Forêt', plage:'Plage', espace:'Espace', neon:'Néon', bonbon:'Bonbon'};
+const THEME_SW = {classique:['#2b2f86','#141743'], foret:['#1d5c3a','#2fbf6b'], plage:['#ff9a6b','#1f7fb8'], espace:['#2a1d6b','#05061a'], neon:['#7b2fff','#00f0ff'], bonbon:['#ff7ab6','#7b2fff']};
+const CARD_BACKS = ['classic','diamant','etoiles','rayures','flamme'];
+const CARD_BACK_LABEL = {classic:'Classique', diamant:'Diamant', etoiles:'Étoiles', rayures:'Rayures', flamme:'Flamme'};
 function cleanAv(v){ v = String(v||''); return AV_EMOJI.indexOf(v) >= 0 ? v : ''; }
 function cleanCol(v){ v = String(v||''); return AV_COLORS.indexOf(v) >= 0 ? v : ''; }
 function avatarFor(p, i, rules){
@@ -1417,6 +1471,7 @@ function toast(txt, kind, ms){
 const Sound = (function(){
   let ctx = null, master = null, musicGain = null, musicTimer = null, step = 0, musicOn = false, active = true, wasUnlocked = false;
   let muted = store.get('uno.muted') === '1';
+  let musicOff = store.get('uno.music') === '0';
   let vol = store.get('uno.vol') != null ? parseFloat(store.get('uno.vol')) : 0.6;
   if(!isFinite(vol)) vol = 0.6;
   vol = Math.max(0, Math.min(1, vol));
@@ -1504,6 +1559,7 @@ const Sound = (function(){
     step++;
   }
   function startMusic(){
+    if(musicOff) return;
     const c = ensure(); if(!c || musicOn) return;
     musicOn = true;
     resume();
@@ -1515,11 +1571,20 @@ const Sound = (function(){
   function setMuted(m){ muted = !!m; store.set('uno.muted', muted ? '1' : '0'); apply(); if(typeof syncSoundUI === 'function') syncSoundUI(); }
   function setVol(v){ v = parseFloat(v); if(!isFinite(v)) return; vol = Math.max(0, Math.min(1, v)); store.set('uno.vol', String(vol)); apply(); if(typeof syncSoundUI === 'function') syncSoundUI(); }
   function setActive(on){ active = !!on; if(!active) stopMusic(); else if(wasUnlocked) startMusic(); }
-  return { sfx, unlock, setMuted, setVol, setActive, get muted(){ return muted; }, get vol(){ return vol; } };
+  function setMusic(on){ musicOff = !on; store.set('uno.music', musicOff ? '0' : '1'); if(musicOff) stopMusic(); else if(wasUnlocked && active) startMusic(); if(typeof syncSoundUI === 'function') syncSoundUI(); }
+  return { sfx, unlock, setMuted, setVol, setActive, setMusic, get muted(){ return muted; }, get vol(){ return vol; }, get musicOn(){ return !musicOff; } };
 })();
 
 /* ===== MOTEUR UNO ===== */
 let _cid = 0;
+/* Hasard du moteur : Math.random par defaut, ou generateur reproductible pour le Defi du jour. */
+let _rng = Math.random;
+function rnd(){ return _rng(); }
+function setRnd(fn){ _rng = typeof fn === 'function' ? fn : Math.random; }
+function seedRnd(seed){
+  let a = seed >>> 0;
+  setRnd(function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; });
+}
 function newCard(color, value){ return {id:'c'+(++_cid), color, value}; }
 function buildDeck(flip){
   const d = [];
@@ -1544,7 +1609,7 @@ function buildDeck(flip){
   for(let i=0;i<4;i++){ d.push(newCard('wild','wild'), newCard('wild','+4')); }
   return d;
 }
-function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 function cardPoints(c){ if(c.color==='wild') return 50; return typeof c.value==='number' ? c.value : 20; }
 function topCard(s){ return s.discard[s.discard.length-1]; }
 function canPlay(s, card){
@@ -1660,7 +1725,7 @@ function applySevenZero(s, pid, card, a, ev, pi){
   const n = s.players.length;
   if(card.value === 7){
     let ti = s.players.findIndex(p=>p.id === a.swapTarget);
-    if(ti < 0 || ti === pi){
+    if(ti < 0 || ti === pi || (s.rules.teams && teamOf(s, ti) === teamOf(s, pi))){
       const cands = [];
       for(let i=0;i<n;i++){ if(i===pi) continue; if(s.rules.teams && teamOf(s,i)===teamOf(s,pi)) continue; cands.push(i); }
       const list = cands.length ? cands : s.players.map((p,i)=>i).filter(i=>i!==pi);
@@ -1700,8 +1765,32 @@ function applyAction(s, pid, a){
     return {ok:false, err:'UNO pas possible maintenant'};
   }
 
-  // pénalité UNO oublié (seulement quand un autre joueur agit)
-  if(s.unoPending && !s.unoCalled[s.unoPending] && s.unoPending!==pid){
+  // 1) Verifier l'action AVANT toute modification : une action refusee ne doit rien changer (ni penalite UNO).
+  if(a.type!=='color' && a.type!=='draw' && a.type!=='pass' && a.type!=='play') return {ok:false, err:'Action inconnue'};
+  if(s.phase!=='play' && s.phase!=='chooseColor') return {ok:false, err:'Action impossible'};
+  if(curP.id!==pid) return {ok:false, err:'Pas ton tour'};
+  let card = null;
+  if(s.phase==='chooseColor'){
+    if(a.type!=='color') return {ok:false, err:'Action impossible'};
+    if(!COLORS.includes(a.color)) return {ok:false, err:'Couleur invalide'};
+  } else if(a.type==='color'){
+    return {ok:false, err:'Action impossible'};
+  } else if(a.type==='draw'){
+    if(s.hasDrawn) return {ok:false, err:'Tu as déjà pioché'};
+  } else if(a.type==='pass'){
+    if(!s.hasDrawn) return {ok:false, err:"Tu n'as pas pioché"};
+  } else {
+    card = s.hands[pid].find(c=>c.id===a.cardId);
+    if(!card) return {ok:false, err:'Carte absente'};
+    if(s.hasDrawn && card.id!==s.drawnCardId) return {ok:false, err:'Tu peux seulement jouer la carte piochée'};
+    if(!canPlay(s, card)) return {ok:false, err:'Carte injouable'};
+    if(s.pendingDraw>0 && !isStackable(card.value, s.pendingType)) return {ok:false, err:'Cumul en cours : joue un +2/+4 ou pioche '+s.pendingDraw+' cartes'};
+  }
+
+  // 2) Penalite UNO oublie : seulement quand un autre joueur agit. Si le joueur rejoue avant, la chance est passee.
+  if(s.unoPending === pid){
+    s.unoPending = null;
+  } else if(s.unoPending && !s.unoCalled[s.unoPending]){
     const bad = s.unoPending;
     s.unoPending = null;
     s.hands[bad].push(...drawCards(s,2));
@@ -1711,8 +1800,6 @@ function applyAction(s, pid, a){
   }
 
   if(s.phase==='chooseColor'){
-    if(curP.id!==pid) return {ok:false, err:'Pas ton tour'};
-    if(!COLORS.includes(a.color)) return {ok:false, err:'Couleur invalide'};
     s.activeColor = a.color;
     s.phase = 'play';
     ev.push({type:'color', pid, color:a.color});
@@ -1720,12 +1807,10 @@ function applyAction(s, pid, a){
     s.hasDrawn = false; s.drawnCardId = null;
     return {ok:true, ev};
   }
-  if(s.phase!=='play') return {ok:false, err:'Action impossible'};
-  if(curP.id!==pid) return {ok:false, err:'Pas ton tour'};
   const hand = s.hands[pid];
 
   if(a.type==='draw'){
-    if(s.hasDrawn) return {ok:false, err:'Tu as déjà pioché'};
+    s.unoPre[pid] = false;
     if(s.pendingDraw>0){
       const pn = s.pendingDraw; s.pendingDraw = 0; s.pendingType = null;
       const got = drawCards(s, pn);
@@ -1757,17 +1842,11 @@ function applyAction(s, pid, a){
     return {ok:true, ev};
   }
   if(a.type==='pass'){
-    if(!s.hasDrawn) return {ok:false, err:"Tu n'as pas pioché"};
-    s.hasDrawn = false; s.drawnCardId = null;
+    s.hasDrawn = false; s.drawnCardId = null; s.unoPre[pid] = false;
     s.current = adv(s, s.current, 1);
     return {ok:true, ev};
   }
   if(a.type==='play'){
-    const card = hand.find(c=>c.id===a.cardId);
-    if(!card) return {ok:false, err:'Carte absente'};
-    if(s.hasDrawn && card.id!==s.drawnCardId) return {ok:false, err:'Tu peux seulement jouer la carte piochée'};
-    if(!canPlay(s, card)) return {ok:false, err:'Carte injouable'};
-    if(s.pendingDraw>0 && !isStackable(card.value, s.pendingType)) return {ok:false, err:'Cumul en cours : joue un +2/+4 ou pioche '+s.pendingDraw+' cartes'};
     hand.splice(hand.indexOf(card), 1);
     s.discard.push(card);
     s.hasDrawn = false; s.drawnCardId = null;
@@ -1799,10 +1878,11 @@ function applyAction(s, pid, a){
       for(const p of s.players){
         if(s.hands[p.id].length===1){ if(!s.unoCalled[p.id]){ s.unoCalled[p.id] = true; ev.push({type:'uno', pid:p.id}); } }
         else s.unoCalled[p.id] = false;
+        s.unoPre[p.id] = false;
       }
     } else if(hand.length===1){
       s.unoPending = pid;
-      s.unoCalled[pid] = !!s.unoPre[pid] || (!!s.players[pi].isBot && Math.random()<0.85);
+      s.unoCalled[pid] = !!s.unoPre[pid] || (!!s.players[pi].isBot && rnd()<0.85);
       s.unoPre[pid] = false;
       if(s.unoCalled[pid]) ev.push({type:'uno', pid});
     }
@@ -1850,8 +1930,8 @@ function canPlayView(v, card){
 function bestColor(hand){
   const cnt = {};
   for(const c of hand) if(c.color!=='wild') cnt[c.color] = (cnt[c.color]||0)+1;
-  let best = COLORS[Math.floor(Math.random()*4)], bv = -1;
-  for(const c of COLORS){ const v = (cnt[c]||0) + Math.random()*0.6; if(v>bv){ bv=v; best=c; } }
+  let best = COLORS[Math.floor(rnd()*4)], bv = -1;
+  for(const c of COLORS){ const v = (cnt[c]||0) + rnd()*0.6; if(v>bv){ bv=v; best=c; } }
   return best;
 }
 function botSwapTarget(s, pid){
@@ -1885,7 +1965,7 @@ function botDelay(s, grace){
 }
 function botAction(s, pid){
   const lvl = (s.rules && s.rules.botLevel) || 'normal';
-  const rndColor = ()=> COLORS[Math.floor(Math.random()*COLORS.length)];
+  const rndColor = ()=> COLORS[Math.floor(rnd()*COLORS.length)];
   const hand = s.hands[pid];
   if(s.phase==='chooseColor') return {type:'color', color: lvl==='facile' ? rndColor() : bestColor(hand)};
   const okCard = c => canPlayNow(s, c);
@@ -1897,7 +1977,7 @@ function botAction(s, pid){
   const playable = hand.filter(okCard);
   if(!playable.length) return {type:'draw'};
   if(lvl==='facile'){
-    const pick = playable[Math.floor(Math.random()*playable.length)];
+    const pick = playable[Math.floor(rnd()*playable.length)];
     const act = {type:'play', cardId:pick.id};
     if(pick.color==='wild') act.color = rndColor();
     if(pick.value===7 && s.rules.sevenZero) act.swapTarget = botSwapTarget(s, pid);
@@ -1960,6 +2040,7 @@ let swapOpen = false;
 let lastSideSeen = null;
 let flipAnimT = null;
 let lastDiscKey = '', lastTurnText = '', lastColorSeen = '', lastCounts = {}, calloutT = null, resultT = null;
+let botSpeech = {}, botSpeechT = null;
 let gameLog = [];
 let logOpen = false;
 let myName = sanitizeName(store.get('uno.name') || '').trim();
@@ -1972,7 +2053,7 @@ if(THEMES.indexOf(myTheme) < 0) myTheme = 'classique';
 let myBack = store.get('uno.back') || 'classic';
 if(CARD_BACKS.indexOf(myBack) < 0) myBack = 'classic';
 let myDay = store.get('uno.daynight') === 'jour' ? 'jour' : 'nuit';
-const solo = {state:null, timer:null, challengeOn:false, challengeLimit:7, challengeFailed:false};
+const solo = {state:null, timer:null, challengeOn:false, challengeLimit:7, challengeFailed:false, daily:null};
 const tour = {on:false, stage:0, stages:[{name:'Quart de finale', bots:1, level:'facile'}, {name:'Demi-finale', bots:2, level:'normal'}, {name:'Finale', bots:3, level:'expert'}], champion:false, eliminated:false, qualified:false};
 const multi = {mode:null, peer:null, conn:null, conns:{}, specs:{}, code:'', players:[], state:null, started:false, busy:false, timer:null, myId:'host', name:'', token:'', rules:Object.assign({}, DEFAULT_RULES), kicked:{}, lastChat:0, gDead:false, gJoined:false, gCode:'', gName:'', gToken:'', gResuming:false, gTimer:null, reconnecting:false, rejoin:null, reconnectTries:0, reconnectTimer:null};
 
@@ -2197,6 +2278,7 @@ function handleEvents(ev, v){
   };
   let lead = null, subs = [], warn = false;
   const addSub = (t, w) => { t = meFr(t); if(!t) return; if(subs.indexOf(t) < 0) subs.push(t); if(w) warn = true; };
+  const say = (pid, arr) => { const p = v.players.find(x=>x.id===pid); if(p && p.isBot) botSay(pid, arr[gameLog.length % arr.length]); };
   for(const e of ev){
     if(e.type==='play'){
       const a = act(e.pid);
@@ -2204,10 +2286,13 @@ function handleEvents(ev, v){
       addLog(a.name+' joue '+cardName(e.card), 'play');
       Sound.sfx(e.card.value==='skip' ? 'skip' : e.card.value==='rev' ? 'reverse' : 'play');
       fxPlayCard(e, v);
+      if(!a.me && (e.card.value==='+2' || e.card.value==='+4' || e.card.value==='+5' || e.card.value==='+6')) say(e.pid, ['Hé hé !', 'Ça pique !', 'Et hop !']);
+      else if(!a.me && e.card.value==='skip') say(e.pid, ['Et hop, sauté !', '😎']);
     }
     else if(e.type==='draw'){
       const a = act(e.pid);
       const t = a.me ? 'Tu pioches une carte' : a.name+' pioche une carte';
+      if(e.pid===v.myId) roundDrew = true;
       addLog(t, 'draw'); Sound.sfx('draw'); fxDraw(e, v, 1);
       if(!lead) lead = {txt:t, em:a.em, col:a.col}; else addSub(t);
     }
@@ -2215,6 +2300,8 @@ function handleEvents(ev, v){
       const a = act(e.pid);
       const t = (a.me ? 'Tu pioches ' : a.name+' pioche ') + e.n + ' carte' + (e.n>1?'s':'');
       if(e.card) addLog(t+' (carte jouable)', 'draw'); else addLog(t, 'draw');
+      if(e.pid===v.myId) roundDrew = true;
+      if(e.penalty) say(e.pid, ['Aïe…', '😱', 'Pas cool !']);
       Sound.sfx('draw'); fxDraw(e, v, e.n);
       if(!lead) lead = {txt:t, em:a.em, col:a.col}; else addSub(t);
       if(e.penalty) addSub('Pénalité : ' + (a.me ? 'tu passes ton tour' : 'tour passé'), true);
@@ -2229,14 +2316,14 @@ function handleEvents(ev, v){
     else if(e.type==='penalty'){
       const a = act(e.pid);
       addLog(a.name+' oublie UNO : +2 cartes', 'warn'); Sound.sfx('penalty'); fxDraw(e, v, 2);
-      if(e.pid===v.myId) roundUnoPen = true;
+      if(e.pid===v.myId){ roundUnoPen = true; roundDrew = true; } else say(e.pid, ['Oups…', '😅']);
       addSub(a.me ? 'Tu as oublié UNO : +2 cartes !' : a.name+' a oublié UNO : +2 cartes !', true);
     }
     else if(e.type==='msg'){ addLog(e.txt, 'sys'); addSub(e.txt); }
     else if(e.type==='stack'){
       const a = act(e.pid);
       const t = (a.me ? 'Tu dois prendre ' : a.name+' doit prendre ') + e.total + ' carte' + (e.total>1?'s':'') + ' (ou cumuler un +2/+4)';
-      addLog(t, 'warn'); Sound.sfx('draw'); addSub(t, true);
+      addLog(t, 'warn'); say(e.pid, ['Heu…', '😰', 'Encore ?!']); Sound.sfx('draw'); addSub(t, true);
     }
     else if(e.type==='flip'){
       const t = e.side==='d' ? '🔄 Flip ! Les cartes passent côté sombre' : '🔄 Flip ! Les cartes repassent côté clair';
@@ -2275,7 +2362,8 @@ function renderGame(v, ev){
   if(v.phase === 'gameover') roundOverSeen = true;
   else if(roundOverSeen){ roundOverSeen = false; roundUnoOk = false; roundUnoPen = false; }
   const roundJustStarted = v.round !== lastRoundSeen || (v.phase !== 'gameover' && wasRoundOver);
-  if(roundJustStarted){ lastRoundSeen = v.round; roundUnoOk = false; roundUnoPen = false; selectedCardId = null; closeSwapPicker(); gameLog = []; lastCounts = {}; lastDiscKey = ''; lastColorSeen = ''; addLog('Manche '+v.round, 'head'); if(rulesSummary(rules) !== 'Règles classiques') addLog('Options : '+rulesSummary(rules), 'sys'); Sound.sfx('deal'); }
+  if(roundJustStarted){ lastRoundSeen = v.round; roundUnoOk = false; roundUnoPen = false; roundDrew = false; roundMaxHand = 0; botSpeech = {}; clearTimeout(botSpeechT); selectedCardId = null; closeSwapPicker(); gameLog = []; lastCounts = {}; lastDiscKey = ''; lastColorSeen = ''; addLog('Manche '+v.round, 'head'); if(rulesSummary(rules) !== 'Règles classiques') addLog('Options : '+rulesSummary(rules), 'sys'); Sound.sfx('deal'); }
+  if(!isSpec && v.myHand.length > roundMaxHand) roundMaxHand = v.myHand.length;
   if(v.side !== lastSideSeen){
     lastSideSeen = v.side;
     if(rules.flip){
@@ -2293,10 +2381,11 @@ function renderGame(v, ev){
     }
   }
   if(selectedCardId && !playableIds.has(selectedCardId)) selectedCardId = null;
-  $('#roundLabel').textContent = 'Manche '+v.round + (rules.target>1 ? ' / '+rules.target : '') + (appMode==='solo' && solo.challengeOn ? ' · 🎯 ≤'+solo.challengeLimit : '') + (appMode==='solo' && tour.on ? ' · 🏆 '+tour.stages[tour.stage].name : '');
+  const mustDraw = myTurn && v.phase==='play' && !v.hasDrawn && playableIds.size===0;
+  $('#roundLabel').textContent = 'Manche '+v.round + (rules.target>1 ? ' / '+rules.target : '') + (appMode==='solo' && solo.challengeOn ? ' · 🎯 ≤'+solo.challengeLimit : '') + (appMode==='solo' && tour.on ? ' · 🏆 '+tour.stages[tour.stage].name : '') + (appMode==='solo' && solo.daily ? ' · 📅 Défi du jour' : '');
   let tt;
   if(v.phase==='gameover') tt = v.matchWinner ? 'Partie terminée' : 'Manche terminée';
-  else if(myTurn) tt = v.phase==='chooseColor' ? 'Choisis une couleur' : (selectedCardId ? 'Valide ou annule ta carte' : (pend>0 ? 'Cumul +'+pend+' : joue ou pioche' : (v.hasDrawn ? 'Joue la carte piochée… ou passe' : 'À toi de jouer !')));
+  else if(myTurn) tt = v.phase==='chooseColor' ? 'Choisis une couleur' : (selectedCardId ? 'Valide ou annule ta carte' : (v.hasDrawn ? 'Joue la carte piochée… ou passe' : (mustDraw ? (pend>0 ? 'Cumul +'+pend+' : pioche !' : 'Aucune carte : pioche !') : 'À toi de jouer !')));
   else tt = (isSpec ? '👀 ' : '⏳ ')+'Au tour de '+(curP ? curP.name : '…')+'…';
   const tb = $('#turnBar'); tb.textContent = tt;
   tb.classList.toggle('me', !!myTurn && v.phase!=='gameover');
@@ -2318,6 +2407,7 @@ function renderGame(v, ev){
       + (cnt===1?'<span class="uno-tag">UNO!</span>':'')
       + (uncalled?'<span class="uno-tag warn">UNO ?</span>':'')
       + (appMode==='host' && !p.isBot ? '<button type="button" class="opp-kick" data-kick="'+esc(p.id)+'" title="Expulser '+esc(p.name)+'" aria-label="Expulser '+esc(p.name)+'">✖</button>' : '')
+      + (botSpeech[p.id] ? '<span class="opp-say">'+esc(botSpeech[p.id].txt)+'</span>' : '')
       + '</div>';
   });
   $('#opps').innerHTML = oh;
@@ -2325,6 +2415,7 @@ function renderGame(v, ev){
   const deck = $('#deckPile');
   const canDraw = myTurn && v.phase==='play' && !v.hasDrawn;
   deck.classList.toggle('can-draw', canDraw);
+  deck.classList.toggle('must-draw', mustDraw);
   deck.innerHTML = '<div class="card back'+(darkSide?' dark':'')+'"><span class="logo-mini">UNO</span></div><span class="deck-count'+(v.deckCount<=5?' low':'')+'">'+v.deckCount+'</span>';
   const dl = $('#deckLbl');
   if(dl) dl.textContent = (pend>0 ? 'Prendre '+pend : (canDraw ? 'Piocher' : 'Pioche')) + ' · ' + v.deckCount + ' carte' + (v.deckCount>1 ? 's' : '');
@@ -2431,7 +2522,7 @@ function renderGame(v, ev){
   if(swapOpen && !(myTurn && v.phase==='play' && swapPendingCard && v.myHand.some(c=>c.id===swapPendingCard))) closeSwapPicker();
 
   if(roundJustStarted && !(ev && ev.length)){
-    const subTxt = (appMode==='solo' && tour.on ? '🏆 '+tour.stages[tour.stage].name+' · ' : '') + (myTurn ? (v.phase==='chooseColor' ? 'Choisis une couleur' : 'À toi de jouer !') : (isSpec ? 'La manche commence' : 'Au tour de '+(curP ? curP.name : '…')));
+    const subTxt = (appMode==='solo' && tour.on ? '🏆 '+tour.stages[tour.stage].name+' · ' : '') + (appMode==='solo' && solo.daily ? '📅 '+solo.daily.name+' · ' : '') + (myTurn ? (v.phase==='chooseColor' ? 'Choisis une couleur' : 'À toi de jouer !') : (isSpec ? 'La manche commence' : 'Au tour de '+(curP ? curP.name : '…')));
     showCallout({ em:'🃏', col:'#5a6199', txt:'Manche '+v.round+(rules.target>1?' / '+rules.target:''), sub:subTxt, ms:2200 });
   }
   if(ev && ev.length) handleEvents(ev, v);
@@ -2487,6 +2578,20 @@ function showResult(v){
     else if(won){ tour.champion = true; tourRes = {kind:'champ'}; }
     else { tour.eliminated = true; tourRes = {kind:'out', stage:tour.stages[tour.stage].name}; }
   }
+  let dailyRes = null;
+  if(appMode==='solo' && solo.daily && !isSpec){
+    const won = v.winner === me;
+    const d = getDaily(); if(d.d !== solo.daily.key){ d.d = solo.daily.key; d.best = 0; d.won = false; d.tries = 0; }
+    if(won){
+      const first = !d.won, beat = v.roundScore > d.best;
+      d.won = true; if(beat) d.best = v.roundScore;
+      saveDaily(d); renderDailyLine();
+      dailyRes = {first, beat, best:d.best, score:v.roundScore};
+    } else {
+      d.tries = (d.tries || 0) + 1; saveDaily(d); renderDailyLine();
+      dailyRes = {lost:true, best:d.best};
+    }
+  }
   let title;
   if(isSpec){
     const wTeam = v.players.findIndex(p=>p.id===v.winner)%2 ? 'B' : 'A';
@@ -2507,9 +2612,11 @@ function showResult(v){
   }
   let chOk = null;
   if(appMode==='solo' && solo.challengeOn){ chOk = !solo.challengeFailed && v.winner === me; sub += chOk ? ' · 🎯 Défi réussi !' : ' · 🎯 Défi raté'; }
+  if(dailyRes) sub += dailyRes.lost ? ' · 📅 Défi du jour raté' : ' · 📅 Défi du jour réussi !';
   $('#resultSub').textContent = sub;
   recordStats(v, rules, chOk);
   const prog = recordProgress(v, rules, chOk);
+  if(prog && dailyRes && !dailyRes.lost && dailyRes.first){ addCoins(60); prog.coins += 60; }
   const rows = v.players.map((p,i)=>({p,i,s:v.scores[p.id]||0})).sort((a,b)=>b.s-a.s);
   $('#resultScores').innerHTML = rows.map(r=>{
     const comp = rules.teams ? 'T'+(r.i%2) : r.p.id;
@@ -2528,6 +2635,7 @@ function showResult(v){
       else if(tourRes.kind === 'champ') bits.push('<div class="ra-line tour">🏆🏆 Champion du tournoi local !</div>');
       else bits.push('<div class="ra-line tour ko">❌ Éliminé en ' + tourRes.stage.toLowerCase() + ' — réessaie !</div>');
     }
+    if(dailyRes && !dailyRes.lost) bits.push('<div class="ra-line tour">📅 ' + (dailyRes.beat ? 'Nouveau record du jour : ' + dailyRes.score + ' pts !' : 'Record du jour : ' + dailyRes.best + ' pts') + (dailyRes.first ? ' · +60 🪙' : '') + '</div>');
     ra.innerHTML = bits.join('');
     ra.classList.toggle('hidden', !bits.length);
   }
@@ -2548,7 +2656,8 @@ function showResult(v){
   const again = $('#btnAgain');
   again.classList.toggle('hidden', !canAgain);
   if(canAgain){
-    if(appMode==='solo' && tour.on) again.textContent = (tour.champion || tour.eliminated) ? '🔁 Rejouer le tournoi' : 'Tour suivant ▶';
+    if(appMode==='solo' && solo.daily) again.textContent = '📅 Réessayer';
+    else if(appMode==='solo' && tour.on) again.textContent = (tour.champion || tour.eliminated) ? '🔁 Rejouer le tournoi' : 'Tour suivant ▶';
     else again.textContent = appMode==='solo' ? (v.matchWinner ? 'Rejouer' : 'Manche suivante') : (v.matchWinner ? '▶ Rejouer (tous)' : '▶ Manche suivante');
   }
   again.classList.toggle('next', canAgain && appMode==='host');
@@ -2608,7 +2717,8 @@ function confirmSelection(){
 function openSwapPicker(){
   const v = gameView; if(!v){ swapPendingCard = null; return; }
   const rules = v.rules || DEFAULT_RULES;
-  const list = v.players.map((p,i)=>({p,i})).filter(x=>x.p.id!==v.myId);
+  const mi = v.players.findIndex(p=>p.id===v.myId);
+  const list = v.players.map((p,i)=>({p,i})).filter(x=>x.p.id!==v.myId && !(rules.teams && mi >= 0 && (x.i % 2) === (mi % 2)));
   $('#swapList').innerHTML = list.map(x=>{
     const cnt = v.counts[x.p.id] != null ? v.counts[x.p.id] : 0;
     const ava = avatarFor(x.p, x.i, rules);
@@ -2718,7 +2828,7 @@ function renderSoloState(ev){
 }
 function startSolo(n){
   appMode = 'solo'; clearTimeout(solo.timer);
-  tour.on = false;
+  tour.on = false; solo.daily = null; setRnd(null); botSpeech = {};
   const rules = cleanRules(getSoloRules());
   if(rules.teams) n = 3;
   const bots = pickBotPool(3);
@@ -2756,7 +2866,10 @@ function soloRestart(){
   const s = solo.state; if(!s) return;
   solo.challengeFailed = false;
   const players = s.players.map(p=>({id:p.id,name:p.name,isBot:p.isBot,av:p.av||'',col:p.col||''}));
-  solo.state = newRound(players, roundOpts(s));
+  if(solo.daily){
+    seedRnd(dailySeed(solo.daily.key));
+    solo.state = newRound(players, {rules:s.rules, round:1, scores:{}, starter:Math.floor(rnd()*players.length)});
+  } else solo.state = newRound(players, roundOpts(s));
   lastTopId = null; lastSideSeen = null; selectedCardId = null; closeColorPicker(); closeSwapPicker();
   renderSoloState([]);
   scheduleBot();
@@ -2771,6 +2884,7 @@ function openTournoi(){ renderTourStages(); $('#tournoi').classList.remove('hidd
 function closeTournoi(){ $('#tournoi').classList.add('hidden'); }
 function startTourStage(){
   appMode = 'solo'; clearTimeout(solo.timer);
+  solo.daily = null; setRnd(null); botSpeech = {};
   const st = tour.stages[tour.stage];
   const rules = cleanRules(Object.assign({}, getSoloRules(), {teams:false, target:1, botLevel:st.level}));
   const bots = pickBotPool(st.bots);
@@ -2793,6 +2907,100 @@ function tourAgain(){
   else if(tour.qualified && tour.stage < tour.stages.length - 1){ tour.stage++; }
   tour.qualified = false;
   startTourStage();
+}
+
+/* ===== LOT 12 : DEFI DU JOUR, REACTIONS DES BOTS, CONFORT ===== */
+/* --- Reactions des bots : petite bulle au-dessus de l'avatar --- */
+function botSay(pid, txt){
+  if(!pid || !txt || screen !== 'game' || fxReduced()) return;
+  const t = String(txt);
+  botSpeech = {};
+  botSpeech[pid] = {txt:t};
+  const host = document.querySelector('#opps .opp[data-pid="' + String(pid).replace(/["\\]/g, '') + '"]');
+  if(host){
+    host.querySelectorAll('.opp-say').forEach(x=>{ try{ x.remove(); }catch(e){} });
+    const b = document.createElement('span');
+    b.className = 'opp-say';
+    b.textContent = t;
+    host.appendChild(b);
+  }
+  clearTimeout(botSpeechT);
+  botSpeechT = setTimeout(()=>{
+    botSpeech = {};
+    document.querySelectorAll('#opps .opp-say').forEach(x=>{ try{ x.remove(); }catch(e){} });
+  }, 2300);
+}
+/* --- Defi du jour : la meme partie solo pour tout le monde, chaque jour --- */
+function dailyKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function dailySeed(key){
+  let h = 0x811c9dc5;
+  const s = 'uno-daily-' + key;
+  for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h >>> 0;
+}
+function dailyPlan(){
+  const key = dailyKey();
+  let h = 0x811c9dc5;
+  for(let i=0;i<key.length;i++){ h ^= key.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const modes = [
+    {name:'Cumul royal', desc:'Cumul +2/+4 · Bots Experts', rules:{stack:true, sevenZero:false, flip:false, drawTillPlay:false, teams:false, startCards:7, botLevel:'expert'}},
+    {name:'Nuit du Flip', desc:'UNO Flip · Bots Normaux', rules:{stack:false, sevenZero:false, flip:true, drawTillPlay:false, teams:false, startCards:7, botLevel:'normal'}},
+    {name:'Pas de merci', desc:"Pioche jusqu'à jouer · Bots Normaux", rules:{stack:false, sevenZero:false, flip:false, drawTillPlay:true, teams:false, startCards:7, botLevel:'normal'}},
+    {name:'Sept zéro', desc:'Règle du 7-0 · Bots Normaux', rules:{stack:false, sevenZero:true, flip:false, drawTillPlay:false, teams:false, startCards:7, botLevel:'normal'}},
+    {name:'Main légère', desc:'5 cartes · Cumul · Bots Faciles', rules:{stack:true, sevenZero:false, flip:false, drawTillPlay:false, teams:false, startCards:5, botLevel:'facile'}},
+    {name:'Tempête Flip', desc:'UNO Flip · Cumul · Bots Experts', rules:{stack:true, sevenZero:false, flip:true, drawTillPlay:false, teams:false, startCards:7, botLevel:'expert'}}
+  ];
+  const m = modes[h % modes.length];
+  return {key, name:m.name, desc:m.desc, rules: cleanRules(Object.assign({firstAction:true, target:1}, m.rules))};
+}
+function getDaily(){
+  let d = null; try{ d = JSON.parse(store.get('uno.daily') || 'null'); }catch(e){ d = null; }
+  if(!d || typeof d !== 'object') d = {};
+  return {d:String(d.d || ''), best:Math.max(0, Math.round(+d.best) || 0), won:!!d.won, tries:Math.max(0, Math.round(+d.tries) || 0)};
+}
+function saveDaily(d){ store.set('uno.daily', JSON.stringify(d)); }
+function renderDailyLine(){
+  const el = $('#dailyLine'); if(!el) return;
+  const plan = dailyPlan(), d = getDaily();
+  const st = d.d === plan.key ? (d.won ? 'réussi ✓ · record ' + d.best + ' pts' : (d.best ? 'record ' + d.best + ' pts' : 'pas encore réussi')) : 'pas encore tenté';
+  el.textContent = '📅 Défi du jour : ' + plan.name + ' (' + plan.desc + ') · ' + st;
+}
+function startDaily(){
+  const plan = dailyPlan();
+  appMode = 'solo'; clearTimeout(solo.timer); tour.on = false; botSpeech = {};
+  solo.daily = plan; solo.challengeOn = false; solo.challengeFailed = false;
+  seedRnd(dailySeed(plan.key));
+  const rules = cleanRules(plan.rules);
+  const bots = pickBotPool(3);
+  const all = [{id:'me',name:'Toi',isBot:false,av:myAvatar,col:myColor}].concat(bots.map((b,i)=>({id:'b'+i,name:b.name,isBot:true,av:b.av,col:b.col})));
+  solo.state = newRound(all, {rules, round:1, scores:{}, starter:Math.floor(rnd()*all.length)});
+  gameView = null; lastTopId = null; lastRoundSeen = null; lastMyTurn = false; lastSideSeen = null;
+  hideResult(); closeColorPicker(); closeSwapPicker(); show('game');
+  renderSoloState([]);
+  scheduleBot();
+  setTimeout(()=>toast('📅 Défi du jour : ' + plan.name + ' — ' + plan.desc, 'uno', 3800), 600);
+}
+/* --- Raccourcis clavier en partie --- */
+function onGameKey(e){
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(screen !== 'game') return;
+  const t = e.target;
+  if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  const key = String(e.key || '').toLowerCase();
+  const inBtn = !!(t && t.closest && t.closest('button'));
+  if(key === 'escape'){
+    if(pickerOpen || swapOpen || selectedCardId){ e.preventDefault(); cancelSelection(); }
+    else if(logOpen) toggleLog(false);
+    return;
+  }
+  if(document.querySelector('.overlay:not(.hidden)')) return;
+  if(!gameView) return;
+  if(key === 'u'){ const b = $('#btnUno'); if(b && !b.classList.contains('hidden')){ e.preventDefault(); humanUno(); } }
+  else if(key === 'd' || key === 'p'){ const d = $('#deckPile'); if(d && d.classList.contains('can-draw')){ e.preventDefault(); humanDraw(); } }
+  else if(key === 'enter' || key === ' '){ if(selectedCardId && !inBtn){ e.preventDefault(); confirmSelection(); } }
 }
 
 /* ===== MULTI (PeerJS / WebRTC) ===== */
@@ -3100,7 +3308,7 @@ function handleHello(conn, d){
     const oldPeer = lp.peer;
     if(oldPeer && oldPeer!==conn.peer){ const old = multi.conns[oldPeer]; delete multi.conns[oldPeer]; if(old){ try{ old.conn.close(); }catch(e){} } }
     multi.conns[conn.peer] = {conn, id:lp.id, seen:Date.now()};
-    lp.peer = conn.peer; lp.absent = false;
+    lp.peer = conn.peer; lp.absent = false; lp.absentAt = 0;
     const hav = cleanAv(d.av), hcol = cleanCol(d.col);
     if(hav) lp.av = hav;
     if(hcol) lp.col = hcol;
@@ -3160,7 +3368,7 @@ function handleGuestGone(conn){
   delete multi.conns[conn.peer];
   const lp = multi.players.find(p=>p.id===entry.id);
   if(!lp || lp.peer !== conn.peer || lp.bot) return;
-  lp.peer = ''; lp.absent = true;
+  lp.peer = ''; lp.absent = true; lp.absentAt = Date.now();
   if(multi.started && multi.state){
     hostBroadcast([{type:'msg', txt:lp.name+" ne répond plus…"}]);
   } else {
@@ -3189,7 +3397,7 @@ function hostBotReplace(pid){
   const lp = multi.players.find(p=>p.id===pid);
   if(!lp || lp.isHost || lp.bot) return;
   if(lp.peer && multi.conns[lp.peer]){ const c = multi.conns[lp.peer].conn; delete multi.conns[lp.peer]; try{ c.close(); }catch(e){} }
-  lp.peer = ''; lp.absent = false; lp.bot = true;
+  lp.peer = ''; lp.absent = false; lp.bot = true; lp.absentAt = 0;
   if(multi.started && multi.state){
     const gp = multi.state.players.find(p=>p.id===pid);
     if(gp){ gp.isBot = true; gp.name = lp.name; }
@@ -3537,6 +3745,12 @@ function multiHeartbeat(){
       if(now - (e.seen||0) > 12000){ const c = e.conn; handleGuestGone(c); try{ c.close(); }catch(_){} continue; }
       try{ if(e.conn.open) e.conn.send({t:'ping'}); }catch(_){}
     }
+    /* Joueur absent dont c'est le tour : un bot prend le relais apres 15 s (le joueur peut revenir avec le meme jeton). */
+    if(multi.started && multi.state && multi.state.phase !== 'gameover'){
+      const cp = multi.state.players[multi.state.current];
+      const lp = cp && !cp.isBot ? multi.players.find(p=>p.id === cp.id) : null;
+      if(lp && lp.absent && !lp.bot && lp.absentAt && now - lp.absentAt > 15000) hostBotReplace(lp.id);
+    }
   } else if(appMode==='guest' && multi.mode==='guest' && multi.gJoined && !multi.reconnecting){
     if(now - (multi.hostSeen||0) > 14000){ guestLost(); return; }
     try{ if(multi.conn && multi.conn.open) multi.conn.send({t:'ping'}); }catch(_){}
@@ -3591,12 +3805,18 @@ function leaveMulti(){
   if(bc) bc.disabled = false;
   if(bj) bj.disabled = false;
 }
-function quitGame(){
+function quitGame(force){
+  if(!force && screen==='game' && gameView && gameView.phase!=='gameover'){
+    const inMulti = appMode==='host' || appMode==='guest';
+    openConfirm(inMulti ? 'Quitter la salle ?' : 'Quitter la partie ?', inMulti ? 'Tu quitteras la salle : la partie continue sans toi.' : 'La manche en cours sera perdue.', 'Quitter', ()=>quitGame(true));
+    return;
+  }
   closeColorPicker(); closeSwapPicker(); hideResult();
   selectedCardId = null; toggleLog(false);
   lastRoundSeen = null; lastMyTurn = false; lastSideSeen = null;
   if(appMode==='solo'){
-    clearTimeout(solo.timer); solo.state = null; appMode = null; gameView = null; tour.on = false;
+    clearTimeout(solo.timer); solo.state = null; appMode = null; gameView = null; tour.on = false; solo.daily = null; setRnd(null); botSpeech = {};
+    renderDailyLine();
     show('menu');
   } else if(appMode==='host' || appMode==='guest'){
     leaveMulti(); show('menu'); showLobbyConnectView(); setStatus('');
@@ -3756,6 +3976,8 @@ function syncSoundUI(){
   if(s){ const pct = Math.round(Sound.vol*100); s.value = String(pct); s.style.setProperty('--fill', pct+'%'); }
   const l = $('#volLbl');
   if(l) l.textContent = Sound.muted ? 'muet' : Math.round(Sound.vol*100)+'%';
+  const mb = $('#btnMusic');
+  if(mb){ mb.classList.toggle('off', !Sound.musicOn); mb.setAttribute('aria-pressed', Sound.musicOn ? 'true' : 'false'); mb.title = Sound.musicOn ? 'Couper la musique de fond' : 'Activer la musique de fond'; }
 }
 
 /* ===== OPTIONS DE PARTIE (LOT 3) ===== */
@@ -3818,7 +4040,7 @@ function selectBotsChip(n){
 function getStats(){
   let s = null; try{ s = JSON.parse(store.get('uno.stats') || 'null'); }catch(e){ s = null; }
   s = s || {};
-  return {matches:+s.matches||0, matchWins:+s.matchWins||0, rounds:+s.rounds||0, roundWins:+s.roundWins||0, bestScore:+s.bestScore||0, challenges:+s.challenges||0, challengeWins:+s.challengeWins||0};
+  return {matches:+s.matches||0, matchWins:+s.matchWins||0, rounds:+s.rounds||0, roundWins:+s.roundWins||0, bestScore:+s.bestScore||0, challenges:+s.challenges||0, challengeWins:+s.challengeWins||0, streak:+s.streak||0, bestStreak:+s.bestStreak||0};
 }
 function saveStats(s){ store.set('uno.stats', JSON.stringify(s)); }
 function recordStats(v, rules, chOk){
@@ -3829,7 +4051,11 @@ function recordStats(v, rules, chOk){
   const myComp = rules.teams ? 'T'+(mi%2) : me;
   st.rounds++;
   if(v.winner === me){ st.roundWins++; if(v.roundScore > st.bestScore) st.bestScore = v.roundScore; }
-  if(v.matchWinner){ st.matches++; if(v.matchWinner === myComp) st.matchWins++; }
+  if(v.matchWinner){
+    st.matches++;
+    if(v.matchWinner === myComp){ st.matchWins++; st.streak = (st.streak || 0) + 1; if(st.streak > (st.bestStreak || 0)) st.bestStreak = st.streak; }
+    else st.streak = 0;
+  }
   if(chOk !== null && chOk !== undefined){ st.challenges++; if(chOk) st.challengeWins++; }
   saveStats(st);
 }
@@ -3841,8 +4067,10 @@ function renderStats(){
     ['🏆 Parties gagnées', s.matchWins + (s.matches ? ' / ' + s.matches : '')],
     ['🎉 Manches gagnées', s.roundWins + (s.rounds ? ' / ' + s.rounds : '')],
     ['💯 Meilleur score', s.bestScore + ' pts'],
+    ['🔥 Meilleure série', s.bestStreak + ' partie' + (s.bestStreak > 1 ? 's' : '')],
     ['🎯 Défis réussis', s.challengeWins + (s.challenges ? ' / ' + s.challenges : '')],
-    ['📈 Taux de victoire', pct(s.matchWins, s.matches)]
+    ['📈 Taux de victoire', pct(s.matchWins, s.matches)],
+    ['🎮 Parties jouées', String(s.matches)]
   ];
   g.innerHTML = items.map(x=>'<div class="stat-box"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('');
 }
@@ -3930,9 +4158,9 @@ function tutoClick(e){
 
 /* ===== LOT 7 : PIECES, SUCCES, RECORDS ===== */
 const LOCKED = {
-  av: {'🦄':120, '🐯':80, '🦁':100, '🐧':70, '🐢':60, '🦉':90},
-  theme: {foret:60, plage:100, espace:150, neon:220},
-  back: {diamant:50, etoiles:80, rayures:110}
+  av: {'🦄':120, '🐯':80, '🦁':100, '🐧':70, '🐢':60, '🦉':90, '🐲':140},
+  theme: {foret:60, plage:100, espace:150, neon:220, bonbon:180},
+  back: {diamant:50, etoiles:80, rayures:110, flamme:90}
 };
 const ACH = [
   {id:'first_win', icon:'🏅', name:'Première victoire', desc:'Gagner une manche.', coins:20},
@@ -3943,7 +4171,13 @@ const ACH = [
   {id:'score200', icon:'💥', name:'Gros score', desc:'Marquer 200 points ou plus dans une manche.', coins:40},
   {id:'friends', icon:'🎉', name:'Entre potes', desc:'Gagner une manche en multi avec au moins un autre joueur humain.', coins:30},
   {id:'full', icon:'🎪', name:'Table pleine', desc:'Gagner une manche à 4 joueurs ou plus.', coins:50},
-  {id:'tour_champ', icon:'🏆', name:'Champion du tournoi', desc:'Gagner les 3 tours du tournoi local.', coins:80}
+  {id:'tour_champ', icon:'🏆', name:'Champion du tournoi', desc:'Gagner les 3 tours du tournoi local.', coins:80},
+  {id:'daily', icon:'📅', name:'Défi du jour', desc:'Gagner le défi du jour.', coins:40},
+  {id:'clean', icon:'✨', name:'Main propre', desc:'Gagner une manche sans piocher ni pénalité.', coins:40},
+  {id:'comeback', icon:'🪨', name:'Gros comeback', desc:'Gagner une manche après avoir eu 10 cartes en main ou plus.', coins:50},
+  {id:'flipmaster', icon:'🌗', name:'Maître du Flip', desc:'Gagner une manche en mode UNO Flip.', coins:40},
+  {id:'team', icon:'🤜', name:"Esprit d'équipe", desc:'Gagner une partie en 2 contre 2.', coins:40},
+  {id:'marathon', icon:'🏃', name:'Marathonien', desc:'Jouer 15 manches.', coins:30}
 ];
 function buildRulesIllus(){
   const box = $('#rulesIllus'); if(!box || box.dataset.built) return;
@@ -3979,7 +4213,7 @@ async function shareScore(){
   toast(ok ? '📋 Score copié ! Colle-le dans ta discussion.' : 'Partage indisponible sur cet appareil', ok ? '' : 'warn', 3000);
 }
 const ACH_BY_ID = {}; ACH.forEach(a=>{ ACH_BY_ID[a.id] = a; });
-let roundUnoOk = false, roundUnoPen = false, roundOverSeen = false;
+let roundUnoOk = false, roundUnoPen = false, roundOverSeen = false, roundDrew = false, roundMaxHand = 0;
 function getCoins(){ const n = parseInt(store.get('uno.coins') || '0', 10); return isFinite(n) && n > 0 ? n : 0; }
 function syncCoinUI(){ document.querySelectorAll('.coin-count').forEach(el=>{ el.textContent = String(getCoins()); }); }
 function setCoins(n){ n = Math.max(0, Math.round(n) || 0); store.set('uno.coins', String(n)); syncCoinUI(); }
@@ -4050,6 +4284,7 @@ function recordProgress(v, rules, chOk){
   if(matchWon) earned += 50;
   if(chOk === true) earned += 40;
   if(appMode === 'solo' && tour.on){ if(roundWon) earned += 30; if(tour.champion) earned += 60; }
+  if(appMode === 'solo' && solo.daily && roundWon) earned += 35;
   const humans = v.players.filter(p=>!p.isBot).length;
   if(roundWon){
     const nm = rules.teams ? 'Équipe ' + (mi % 2 ? 'B' : 'A') : (appMode === 'solo' ? 'Toi' : (v.players[mi] && v.players[mi].name) || 'Joueur');
@@ -4067,6 +4302,12 @@ function recordProgress(v, rules, chOk){
   if(roundWon && (appMode === 'host' || appMode === 'guest') && humans >= 2) cand.push('friends');
   if(roundWon && v.players.length >= 4) cand.push('full');
   if(roundWon && tour.champion) cand.push('tour_champ');
+  if(appMode === 'solo' && solo.daily && roundWon) cand.push('daily');
+  if(roundWon && !roundDrew && !roundUnoPen) cand.push('clean');
+  if(roundWon && roundMaxHand >= 10) cand.push('comeback');
+  if(roundWon && rules.flip) cand.push('flipmaster');
+  if(matchWon && rules.teams) cand.push('team');
+  if(st.rounds >= 15) cand.push('marathon');
   const unlocked = [];
   cand.forEach(id=>{ if(unlockAch(id)){ unlocked.push(id); earned += ACH_BY_ID[id].coins; } });
   return {coins:earned, unlocked};
@@ -4277,7 +4518,7 @@ function bind(){
     if(inv && appMode!=='guest' && appMode!=='host') startInvite(inv);
   });
 
-  $('#btnQuit').addEventListener('click', quitGame);
+  $('#btnQuit').addEventListener('click', ()=>quitGame());
   $('#btnLog').addEventListener('click', ()=>toggleLog());
   $('#btnLogClose').addEventListener('click', ()=>toggleLog(false));
   $('#btnSort').addEventListener('click', cycleSort);
@@ -4311,12 +4552,15 @@ function bind(){
   });
   $('#btnShare').addEventListener('click', shareScore);
   $('#btnTournoi').addEventListener('click', openTournoi);
+  $('#btnDaily').addEventListener('click', startDaily);
+  $('#btnMusic').addEventListener('click', ()=>{ Sound.setMusic(!Sound.musicOn); if(Sound.musicOn) Sound.sfx('click'); });
+  document.addEventListener('keydown', onGameKey);
   $('#tourStart').addEventListener('click', ()=>{ closeTournoi(); startTournament(); });
   $('#tourClose').addEventListener('click', closeTournoi);
   $('#tournoi').addEventListener('click', e=>{ if(e.target===$('#tournoi')) closeTournoi(); });
   window.addEventListener('offline', ()=>{ netOffline = true; if(!updateInfo){ const st = $('#updState'); if(st) st.textContent = '📴 hors ligne'; } syncNetUI(); });
   window.addEventListener('online', ()=>{ netOffline = false; if(!updateInfo){ const st = $('#updState'); if(st) st.textContent = '…'; checkUpdate({silent:true}); } syncNetUI(); });
-  $('#btnMenu').addEventListener('click', quitGame);
+  $('#btnMenu').addEventListener('click', ()=>quitGame());
   $('#bannerBtn').addEventListener('click', installUpdate);
   $('#bannerNews').addEventListener('click', openWhatsNew);
   $('#wnClose').addEventListener('click', ()=>$('#whatsNew').classList.add('hidden'));
@@ -4351,6 +4595,7 @@ syncSoundUI();
 updateSortBtn();
 applyBigHand();
 renderMenuRules();
+renderDailyLine();
 if(store.get('uno.tut') !== '1' && !store.get('uno.rejoin') && !/[#&?]join=/i.test(location.hash + ' ' + location.search)) setTimeout(()=>{ const t = $('#tuto'); if(t && t.classList.contains('hidden')) openTuto(); }, 500);
 syncNetUI();
 checkUpdate();
